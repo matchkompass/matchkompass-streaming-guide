@@ -15,6 +15,7 @@ import { useBilling } from "@/hooks/useBilling";
 import { useCatalog } from "@/hooks/useCatalog";
 import { byShortName, getClubCompetitions } from "@/lib/clubs";
 import { count, list } from "@/lib/combinationText";
+import { leagueCoverage } from "@/lib/comparison";
 import { providerLabel } from "@/lib/providerColor";
 import { GUIDES } from "@/lib/guides";
 import { isNation } from "@/lib/nations";
@@ -40,6 +41,7 @@ const CompetitionDetail = () => {
   const name = league ? LEAGUE_SLUG_TO_NAME[league.league_slug] ?? league.league.trim() : "";
   const titled = league ? withSeason(league.league_slug, name) : "";
   const playing = !!league && isInSeason(league.league_slug);
+  const shown = !!league && providers.some(provider => leagueCoverage(provider, league).covered > 0);
   const guide = playing ? GUIDES[league.league_slug] : undefined;
   const participants = league ? clubs.filter(club => getClubCompetitions(club).includes(league.league_slug)) : [];
   const intro = !league || loading ? ""
@@ -59,11 +61,12 @@ const CompetitionDetail = () => {
         <SEOHead
           title={channels
             ? `${titled} live: Sendeplan, Sender & Preise | MatchStream`
-            : `${titled} live streamen: Sender & Preise | MatchStream`}
+            : shown ? `${titled} live streamen: Sender & Preise | MatchStream`
+            : `${titled} im Fernsehen und Stream | MatchStream`}
           description={channels
             ? `${titled}: Welches Spiel läuft wo? Sendeplan für ${channels}, alle Abos mit Preis und was es kostenlos im Fernsehen gibt.`
             : guide ? `${titled}: Wer zeigt welche Spiele live? Sender, Termine, was kostenlos im Fernsehen läuft und alle Abos mit Preis.`
-            : playing ? `Wer zeigt ${titled} live? ${intro} Alle Abos mit Preis.`
+            : playing ? `Wer zeigt ${titled} live? ${intro}${shown ? " Alle Abos mit Preis." : ""}`
             : `${name}: ${intro} Übersicht über Vereine und Anbieter.`}
           canonical={`https://matchstream.de/competition/${league.league_slug}`}
           noindex={!playing}
