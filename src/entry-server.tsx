@@ -5,6 +5,7 @@ import { collected, JSON_LD_ID } from "./components/SEOHead";
 import { clubsQuery } from "./hooks/useClubs";
 import { leaguesQuery } from "./hooks/useLeaguesEnhanced";
 import { providersQuery } from "./hooks/useStreamingEnhanced";
+import { SUPABASE_URL } from "./integrations/supabase/client";
 import { getClubCompetitions } from "./lib/clubs";
 import { createQueryClient, load, QUERIES } from "./lib/queries";
 import { llmsText, sitemapXml } from "./lib/siteFiles";
@@ -13,6 +14,8 @@ import { navItems } from "./nav-items";
 
 // Rechtstexte stehen bewusst nicht in der Sitemap
 const LEGAL = ["/impressum", "/datenschutz", "/agb", "/barrierefreiheit", "/widerrufsrecht"];
+
+const DATABASE_ORIGIN = new URL(SUPABASE_URL).origin;
 
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -47,6 +50,7 @@ export const prerender = async (template: string) => {
     if (!head) throw new Error(`${path} hat keine Kopfdaten`);
     if (/werden geladen|wird geladen/.test(body)) throw new Error(`${path} ist nicht fertig gerendert`);
     const tags = [
+      used.size > 0 && `<link rel="preconnect" href="${DATABASE_ORIGIN}" crossorigin />`,
       `<title>${escape(head.title)}</title>`,
       ...head.metas.filter(([, , content]) => content).map(([attribute, key, content]) => `<meta ${attribute}="${key}" content="${escape(content ?? "")}" />`),
       head.canonical && `<link rel="canonical" href="${escape(head.canonical)}" />`,
