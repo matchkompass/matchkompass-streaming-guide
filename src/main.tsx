@@ -8,7 +8,7 @@ import { positions } from './lib/positions'
 
 // Die Seite steht schon fertig im HTML. React übernimmt sie mit denselben Daten vom letzten Build, also ohne sichtbaren
 // Wechsel und ohne auf die Datenbank zu warten. Die aktuellen Preise lädt es danach selbst nach.
-const root = document.getElementById("root")!;
+let root: HTMLElement;
 const client = createQueryClient();
 
 // Findet ein Bedienelement nach der Übernahme wieder: gleiche Stelle, gleiche Beschriftung
@@ -47,8 +47,7 @@ const start = () => {
   const { pressed, entered } = earlyInput();
   const focused = remember(document.activeElement);
   // Wer schon beim #abschnitt liest, bleibt dort. Ein zweiter Sprung risse zurück.
-  const section = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-  if (section && window.scrollY > 0 && !root.classList.contains("wait")) positions.set(window.history.state?.key ?? "default", window.scrollY);
+  if (root.querySelector(":target") && window.scrollY > 0 && !root.classList.contains("wait")) positions.set(window.history.state?.key ?? "default", window.scrollY);
 
   flushSync(() => createRoot(root).render(<BrowserRouter><App client={client} /></BrowserRouter>));
 
@@ -71,17 +70,20 @@ const start = () => {
   delete (root as HTMLElement & { early?: Event[] }).early;
 };
 
-// Das Programm lädt mit „async“ und kann vor dem Ende der Seite da sein
-const parsed = new Promise<unknown>(resolve => {
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", resolve, { once: true });
-  else resolve(undefined);
-});
-
-// Kommt der Stand vom Build nicht an, startet React trotzdem und zeigt, dass es lädt
-const file = root.dataset.snapshot;
-const snapshot = file ? fetch(file).then(answer => answer.ok ? answer.json() as Promise<Snapshot> : undefined).catch(() => undefined) : undefined;
-Promise.race([snapshot, new Promise<undefined>(resolve => { setTimeout(resolve, file ? 3000 : 0); })]).then(async loaded => {
-  await parsed;
-  loaded?.queries.forEach(([queryKey, data]) => client.setQueryData(queryKey, data, { updatedAt: loaded.updatedAt }));
+const takeOver = async () => {
+  root = document.getElementById("root")!;
+  const file = root.dataset.snapshot;
+  if (file) {
+    // Kommt der Stand vom Build nicht an, startet React nach 3 Sekunden trotzdem und zeigt, dass es lädt
+    const loaded = await Promise.race([
+      fetch(file).then(answer => answer.ok ? answer.json() as Promise<Snapshot> : undefined).catch(() => undefined),
+      new Promise<undefined>(resolve => { setTimeout(resolve, 3000); }),
+    ]);
+    loaded?.queries.forEach(([queryKey, data]) => client.setQueryData(queryKey, data, { updatedAt: loaded.updatedAt }));
+  }
   start();
-});
+};
+
+// Das Programm lädt mit „async“ und ist aus dem Zwischenspeicher oft da, bevor die Seite ganz angekommen ist
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", takeOver, { once: true });
+else takeOver();
