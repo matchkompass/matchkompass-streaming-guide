@@ -34,7 +34,7 @@ const ProviderOverview = ({ leagues, providers }: { leagues: LeagueEnhanced[]; p
             <div className="flex min-w-0 flex-1 items-center gap-3 sm:flex-none">
               <ProviderBadge provider={pkg} />
               <div className="min-w-0">
-                <h3 className="text-lg font-bold leading-snug text-gray-900">
+                <h3 className="subheading">
                   <Link to={`/streaming-provider#${providerAnchor(group.name)}`} className="after:absolute after:inset-0 after:rounded-2xl hover:text-green-800 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-green-700">
                     {providerLabel(pkg)}
                   </Link>

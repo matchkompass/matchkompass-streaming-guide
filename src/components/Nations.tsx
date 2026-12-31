@@ -20,7 +20,7 @@ const Nations = ({ nations }: { nations: Club[] }) => {
               <Link to={`/club/${slug}`} className="card group flex h-full items-center gap-4 p-4 transition-colors hover:border-green-700 hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:gap-5 sm:p-5">
                 <ClubBadge slug={slug ?? ""} className="h-10 w-[3.75rem]" />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-bold text-gray-900">{name}</span>
+                  <span className="block font-medium text-gray-900">{name}</span>
                   <span className="block text-gray-700">{short}</span>
                   {next && <span className="mt-1 block text-sm text-gray-600">{next.date}: {next.what}, {next.on}</span>}
                 </span>

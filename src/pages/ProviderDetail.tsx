@@ -92,7 +92,7 @@ const ProviderDetail = () => {
                   )}
                 </section>
                 <section aria-labelledby="zeigt" className="card p-5 sm:p-7">
-                  <h2 id="zeigt" className="text-2xl font-bold tracking-tight text-gray-900">Das zeigt {provider.name}</h2>
+                  <h2 id="zeigt" className="heading">Das zeigt {provider.name}</h2>
                   <p className="mb-6 mt-1 text-gray-600">
                     {details.leagues.length ? `Spiele je Wettbewerb, Saison ${CURRENT_SEASON}` : `Für die Saison ${CURRENT_SEASON} ist kein Wettbewerb hinterlegt.`}
                   </p>
@@ -108,7 +108,7 @@ const ProviderDetail = () => {
               <aside className="space-y-4">
                 {incomplete.length > 0 && (
                   <div className="card p-5">
-                    <h2 className="font-bold text-gray-900">Was fehlt</h2>
+                    <h2 className="font-medium text-gray-900">Was fehlt</h2>
                     <ul className="mt-2 space-y-2 text-gray-700">
                       {incomplete.map(l => (
                         <li key={l.slug}>
@@ -120,14 +120,14 @@ const ProviderDetail = () => {
                 )}
                 {siblings.length > 0 && (
                   <div className="card p-5">
-                    <h2 className="font-bold text-gray-900">Andere Abos von {providerLabel(provider)}</h2>
+                    <h2 className="font-medium text-gray-900">Andere Abos von {providerLabel(provider)}</h2>
                     <ul className="mt-2 space-y-2">
                       {siblings.map(p => <li key={p.streamer_id}><Link to={`/streaming-provider/${p.slug}`} className="text-link">{p.name}</Link></li>)}
                     </ul>
                   </div>
                 )}
                 <div className="card p-5">
-                  <h2 className="font-bold text-gray-900">Reicht das für deinen Verein?</h2>
+                  <h2 className="font-medium text-gray-900">Reicht das für deinen Verein?</h2>
                   <p className="mb-4 mt-1 text-gray-700">Verein wählen und sehen, was noch fehlt.</p>
                   <Link to="/wizard" className="btn-outline w-full">Abo-Finder starten</Link>
                 </div>

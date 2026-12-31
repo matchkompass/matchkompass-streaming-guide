@@ -44,7 +44,7 @@ const ClubSearch = ({ clubs, label, onSelect, leagues = [], onSelectLeague, prov
   return (
     <Command shouldFilter={false} label={label} className="relative">
       <label>
-        <span className={compact ? "sr-only" : "font-semibold text-gray-900"}>{label}</span>
+        <span className={compact ? "sr-only" : "text-sm font-medium text-gray-900"}>{label}</span>
         <span className={`${compact ? "" : "mt-2"} flex items-center gap-2.5 rounded-xl border-2 border-green-700/30 bg-white px-4 transition-colors hover:border-green-700/60 focus-within:border-green-700 focus-within:ring-4 focus-within:ring-green-700/15`}>
           <Search className="h-5 w-5 shrink-0 text-green-700" aria-hidden />
           <Command.Input

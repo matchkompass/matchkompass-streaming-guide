@@ -98,13 +98,13 @@ const ClubDetail = () => {
               </section>
               <aside className="space-y-4">
                 <div className="card p-5">
-                  <h2 className="font-bold text-gray-900">Hast du schon ein Abo?</h2>
+                  <h2 className="font-medium text-gray-900">Hast du schon ein Abo?</h2>
                   <p className="mb-4 mt-1 text-gray-700">Der Abo-Finder rechnet es an. Dort kannst du auch ein zweites Team dazunehmen oder Wettbewerbe abwählen.</p>
                   <Link to={`/wizard?club=${club.slug}${billing === "yearly" ? "&laufzeit=12" : ""}`} className="btn-outline w-full">Im Abo-Finder öffnen</Link>
                 </div>
                 {guides.length > 0 && (
                   <div className="card p-5">
-                    <h2 className="font-bold text-gray-900">Welches Spiel läuft wo?</h2>
+                    <h2 className="font-medium text-gray-900">Welches Spiel läuft wo?</h2>
                     <ul className="mt-2 space-y-2">
                       {guides.map(c => <li key={c}><Link to={`/competition/${c}#sendeplan`} className="text-link">Sendeplan {LEAGUE_SLUG_TO_NAME[c]}</Link></li>)}
                     </ul>
@@ -115,7 +115,7 @@ const ClubDetail = () => {
                   <div className="card p-5">
                     {facts.length > 0 && (
                       <>
-                        <h2 className="font-bold text-gray-900">Steckbrief</h2>
+                        <h2 className="font-medium text-gray-900">Steckbrief</h2>
                         <dl className="mt-1 divide-y divide-gray-100 text-gray-600">
                           {facts.map(([label, value]) => (
                             <div key={label} className="flex justify-between gap-4 py-2">

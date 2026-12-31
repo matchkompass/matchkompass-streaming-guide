@@ -303,7 +303,7 @@ const DetailVergleich = () => {
       <div className="page page-wide">
         <Header />
         <main className="wrap min-h-screen pt-5">
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">Streaming-Vergleich {CURRENT_SEASON}</h1>
+          <h1 className="heading">Streaming-Vergleich {CURRENT_SEASON}</h1>
           {error ? <DataError /> : <p role="status" className="mt-4 text-gray-700">Anbieter und Preise werden geladen.</p>}
         </main>
         <Footer />
@@ -321,7 +321,7 @@ const DetailVergleich = () => {
       <Header />
       <main>
       <div className="wrap pb-16 pt-5">
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">Streaming-Vergleich {CURRENT_SEASON}</h1>
+        <h1 className="heading">Streaming-Vergleich {CURRENT_SEASON}</h1>
         <div className="card-focus mt-3 p-3 sm:p-4">
           <ComparisonSearch
             clubs={clubs}
@@ -353,7 +353,7 @@ const DetailVergleich = () => {
                 const savings = (monthlyPrice * 12) - (yearlyPrice * 12);
 
                 const tabs = [
-                  { id: 'coverage', label: 'Abdeckung', icon: Trophy },
+                  { id: 'coverage', label: 'Spiele', icon: Trophy },
                   { id: 'prices', label: 'Preise', icon: CreditCard },
                   { id: 'features', label: 'Features', icon: Monitor },
                   { id: 'sports', label: 'Mehr Sport', icon: Sparkles },
@@ -370,14 +370,14 @@ const DetailVergleich = () => {
                             ? <img src={provider.logo_url} alt="" className="h-11 w-11 shrink-0 rounded-xl object-contain" />
                             : <ProviderBadge provider={provider} />}
                           <div>
-                            <h2 className="font-bold leading-snug text-gray-900">{provider.name}</h2>
+                            <h2 className="font-medium leading-snug text-gray-900">{provider.name}</h2>
                           </div>
                         </div>
                         <div className="shrink-0 whitespace-nowrap text-right">
-                          <div className="text-xl font-bold text-green-700 leading-tight">
+                          <div className="price leading-tight text-green-700">
                             {formatEuro(monthlyPrice)}
                           </div>
-                          <div className="text-[11px] text-gray-600 uppercase tracking-wider font-semibold">Pro Monat</div>
+                          <div className="text-xs text-gray-600 font-medium">Pro Monat</div>
                           {yearlyOnly(provider) && <div className="text-xs text-gray-600">12 Monate Laufzeit</div>}
                         </div>
                       </div>
@@ -407,11 +407,11 @@ const DetailVergleich = () => {
 
                     <CardContent className="pb-4">
                       <div className="flex gap-2 mb-4">
-                        <Button asChild className="flex-1 bg-green-700 hover:bg-green-800 text-white font-bold h-12 shadow-lg active:scale-95 transition-all text-sm"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
+                        <Button asChild className="flex-1 bg-green-700 hover:bg-green-800 text-white font-medium h-12 shadow-lg active:scale-95 transition-all text-sm"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                         <Button
                           variant="outline"
                           aria-expanded={isExpanded}
-                          className="h-12 border-gray-200 px-6 font-semibold text-gray-700 hover:bg-gray-50 hover:text-gray-900"
+                          className="h-12 border-gray-200 px-6 font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900"
                           onClick={() => {
                             if (!isExpanded) {
                               setActiveTabs(prev => ({ ...prev, [provider.streamer_id]: 'coverage' }));
@@ -439,7 +439,7 @@ const DetailVergleich = () => {
                                   }`}
                               >
                                 <tab.icon className={`w-3.5 h-3.5 mb-0.5 ${activeTab === tab.id ? 'text-green-700' : 'text-gray-600'}`} />
-                                <span className="text-[11px] font-bold uppercase tracking-tight">{tab.label}</span>
+                                <span className="text-xs font-medium">{tab.label}</span>
                               </button>
                             ))}
                           </div>
@@ -450,29 +450,29 @@ const DetailVergleich = () => {
                               <div className="space-y-5">
                                 <div className="flex items-center gap-2">
                                   <CreditCard className="w-4 h-4 text-green-700" />
-                                  <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">Preise & Modalitäten</h3>
+                                  <h3 className="text-sm font-medium text-gray-800">Preise & Modalitäten</h3>
                                 </div>
                                 <div className="grid grid-cols-1 gap-3">
                                   {savings > 0 && (
                                     <div className="bg-green-50/50 rounded-lg p-3 text-green-700 border border-green-100/50 flex items-center justify-between">
                                       <div className="flex flex-col">
-                                        <span className="text-[11px] text-green-700 uppercase font-bold tracking-tight">Deine Ersparnis</span>
-                                        <span className="text-sm font-bold">{formatEuro(savings)} / Jahr</span>
+                                        <span className="text-xs text-green-700 font-medium">Deine Ersparnis</span>
+                                        <span className="text-sm font-medium">{formatEuro(savings)} / Jahr</span>
                                       </div>
                                       <TrendingUp className="w-3.5 h-3.5 text-green-700" />
                                     </div>
                                   )}
                                   <div className="bg-gray-50 rounded-xl p-4 border border-gray-100 flex justify-between items-center">
                                     <div className="flex flex-col">
-                                      <span className="text-[11px] text-gray-600 uppercase font-bold tracking-tight">Monatlich kündbar</span>
-                                      <span className="text-lg font-black text-gray-900">{yearlyOnly(provider) ? "nicht möglich" : formatEuro(monthlyPrice)}</span>
+                                      <span className="text-xs text-gray-600 font-medium">Monatlich kündbar</span>
+                                      <span className="subheading">{yearlyOnly(provider) ? "nicht möglich" : formatEuro(monthlyPrice)}</span>
                                     </div>
                                     {/^1 Monat\b/.test(provider.min_contract_duration || "1 Monat") && <Badge className="bg-green-100 text-green-700 border-green-200">Flexibel</Badge>}
                                   </div>
                                   <div className="bg-gray-50 rounded-xl p-4 border border-gray-100 flex justify-between items-center">
                                     <div className="flex flex-col">
-                                      <span className="text-[11px] text-gray-600 uppercase font-bold tracking-tight">Im Jahresabo pro Monat</span>
-                                      <span className="text-lg font-black text-gray-900">{formatEuro(yearlyPrice)}</span>
+                                      <span className="text-xs text-gray-600 font-medium">Im Jahresabo pro Monat</span>
+                                      <span className="subheading">{formatEuro(yearlyPrice)}</span>
                                       {requiredNote(provider, "yearly")}
                                     </div>
                                     <div className="text-right">
@@ -481,17 +481,17 @@ const DetailVergleich = () => {
                                   </div>
                                   <div className="grid grid-cols-2 gap-3 mt-1">
                                     <div className="bg-green-50/50 rounded-xl p-3 border border-green-100/50">
-                                      <div className="text-[11px] text-green-700 uppercase font-bold">Mindestlaufzeit</div>
-                                      <div className="text-sm font-bold text-gray-800">{provider.min_contract_duration || '1 Monat'}</div>
+                                      <div className="text-xs text-green-700 font-medium">Mindestlaufzeit</div>
+                                      <div className="text-sm font-medium text-gray-800">{provider.min_contract_duration || '1 Monat'}</div>
                                     </div>
                                     <div className="bg-blue-50/50 rounded-xl p-3 border border-blue-100/50">
-                                      <div className="text-[11px] text-blue-700 uppercase font-bold">Kosten pro Spiel{gameLabel}</div>
+                                      <div className="text-xs text-blue-700 font-medium">Kosten pro Spiel{gameLabel}</div>
                                       {gameHint}
-                                      {gameCost(provider, "text-sm font-bold text-gray-800")}
+                                      {gameCost(provider, "text-sm font-medium text-gray-800")}
                                     </div>
                                   </div>
                                 </div>
-                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-bold h-11 text-sm mt-4"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
+                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-medium h-11 text-sm mt-4"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                               </div>
                             )}
 
@@ -500,14 +500,14 @@ const DetailVergleich = () => {
                               <div className="space-y-6">
                                 <div className="flex items-center gap-2">
                                   <Trophy className="w-4 h-4 text-green-700" />
-                                  <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">Gezeigte Spiele</h3>
+                                  <h3 className="text-sm font-medium text-gray-800">Gezeigte Spiele</h3>
                                 </div>
                                 {LEAGUE_GROUPS
                                   .map(category => ({ ...category, leagues: category.leagues.filter(slug => !hasSelection || selectedLeagues.includes(slug)) }))
                                   .filter(category => category.leagues.length > 0)
                                   .map(category => (
                                   <div key={category.id} className="space-y-3 pl-2 border-l-2 border-gray-100">
-                                    <h4 className="text-[11px] font-black text-gray-600 uppercase tracking-widest flex items-center gap-2">
+                                    <h4 className="text-xs font-medium text-gray-600 flex items-center gap-2">
                                       <div className="w-1.5 h-1.5 bg-green-700 rounded-full" />
                                       {category.label}
                                     </h4>
@@ -520,7 +520,7 @@ const DetailVergleich = () => {
                                           <div key={slug} className="flex items-center justify-between gap-3 text-xs py-2 px-3 bg-white border border-gray-50 rounded-lg shadow-sm">
                                             <span className="text-gray-700 font-medium"><LeagueName slug={slug} /></span>
                                             <div className="flex items-center gap-2">
-                                              <span className={`font-bold ${shown ? 'text-green-700' : 'text-gray-600'}`}>{text}</span>
+                                              <span className={`font-medium ${shown ? 'text-green-700' : 'text-gray-600'}`}>{text}</span>
                                               {shown ? (
                                                 <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center">
                                                   <Check aria-hidden className="w-3 h-3 text-green-700 stroke-[4px]" />
@@ -535,7 +535,7 @@ const DetailVergleich = () => {
                                     </div>
                                   </div>
                                 ))}
-                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-bold h-11 text-sm mt-2"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
+                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-medium h-11 text-sm mt-2"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                               </div>
                             )}
 
@@ -544,7 +544,7 @@ const DetailVergleich = () => {
                               <div className="space-y-5">
                                 <div className="flex items-center gap-2">
                                   <Monitor className="w-4 h-4 text-green-700" />
-                                  <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">Funktionen und Qualität</h3>
+                                  <h3 className="text-sm font-medium text-gray-800">Funktionen und Qualität</h3>
                                 </div>
                                 <div className="grid grid-cols-1 gap-3">
                                   {[
@@ -558,7 +558,7 @@ const DetailVergleich = () => {
                                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${feat.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
                                           <feat.icon className="w-4 h-4" />
                                         </div>
-                                        <span className="text-xs font-bold text-gray-700">{feat.label}</span>
+                                        <span className="text-xs font-medium text-gray-700">{feat.label}</span>
                                       </div>
                                       {feat.active ? (
                                         <Check className="w-5 h-5 text-green-700 stroke-[3px]" />
@@ -568,7 +568,7 @@ const DetailVergleich = () => {
                                     </div>
                                   ))}
                                 </div>
-                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-bold h-11 text-sm mt-4"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
+                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-medium h-11 text-sm mt-4"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                               </div>
                             )}
 
@@ -577,14 +577,14 @@ const DetailVergleich = () => {
                               <div className="space-y-5">
                                 <div className="flex items-center gap-2">
                                   <Sparkles className="w-4 h-4 text-green-700" />
-                                  <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wide">Weitere Sportangebote</h3>
+                                  <h3 className="text-sm font-medium text-gray-800">Weitere Sportangebote</h3>
                                 </div>
                                 {furtherOffers.length > 0 ? (
                                   <div className="grid grid-cols-2 gap-2 pl-2">
                                     {furtherOffers.map(sport => (
                                       <div key={sport} className="flex items-center gap-2 bg-white p-3 rounded-lg border border-gray-50 shadow-sm">
                                         <div className="w-2 h-2 rounded-full bg-green-700" />
-                                        <span className="text-xs font-bold text-gray-700">{sport}</span>
+                                        <span className="text-xs font-medium text-gray-700">{sport}</span>
                                       </div>
                                     ))}
                                   </div>
@@ -594,7 +594,7 @@ const DetailVergleich = () => {
                                     <p className="text-xs text-gray-600 font-medium">Keine weiteren Sportangebote bekannt</p>
                                   </div>
                                 )}
-                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-bold h-11 text-sm mt-6"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
+                                <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white font-medium h-11 text-sm mt-6"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                               </div>
                             )}
                           </div>
@@ -625,7 +625,7 @@ const DetailVergleich = () => {
                               {provider.logo_url
                                 ? <img src={provider.logo_url} alt="" className="h-9 w-9 shrink-0 rounded-lg object-contain" />
                                 : <ProviderBadge provider={provider} className="h-9 w-9 text-base" />}
-                              <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-gray-900">{provider.name}</span>
+                              <span className="min-w-0 flex-1 text-sm font-medium leading-snug text-gray-900">{provider.name}</span>
                               <button
                                 type="button"
                                 onClick={() => togglePin(provider.streamer_id)}
@@ -671,7 +671,7 @@ const DetailVergleich = () => {
                         <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
                           {yearlyOnly(provider) ? <span className="text-xs text-gray-600">nicht möglich</span> : (
                             <>
-                              <span className="text-sm font-semibold text-green-700">{formatEuro(parsePrice(provider.monthly_price))}</span>
+                              <span className="text-sm font-medium text-green-700">{formatEuro(parsePrice(provider.monthly_price))}</span>
                               {requiredNote(provider)}
                             </>
                           )}
@@ -684,7 +684,7 @@ const DetailVergleich = () => {
                       <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">12 Monate Laufzeit</th>
                       {displayProviders.map(provider => (
                         <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
-                          <span className="text-sm font-semibold">
+                          <span className="text-sm font-medium">
                             {formatEuro(parsePrice(provider.yearly_price))}
                           </span>
                           {requiredNote(provider, "yearly")}
@@ -705,7 +705,7 @@ const DetailVergleich = () => {
                       <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Kosten pro Spiel{gameLabel}{gameHint}</th>
                       {displayProviders.map(provider => (
                         <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
-                          {gameCost(provider, "text-sm font-semibold text-gray-900")}
+                          {gameCost(provider, "text-sm font-medium text-gray-900")}
                         </td>
                       ))}
                     </tr>
@@ -806,7 +806,7 @@ const DetailVergleich = () => {
 
                     {/* Final CTA Section */}
                     <tr>
-                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-semibold border-r text-sm text-left sticky left-0 z-10">Angebot</th>
+                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Angebot</th>
                       {displayProviders.map(provider => (
                         <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
                           <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white text-sm py-2"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
@@ -823,7 +823,7 @@ const DetailVergleich = () => {
         {best.length > 0 && (
           <section aria-labelledby="guenstigste" className="card mt-8 max-w-4xl p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h2 id="guenstigste" className="scroll-mt-6 text-xl font-bold tracking-tight text-gray-900">{subject === "deine Auswahl" ? "Günstigste Abos für deine Auswahl" : `Günstigste Abos: ${subject}`}</h2>
+              <h2 id="guenstigste" className="scroll-mt-6 heading">{subject === "deine Auswahl" ? "Günstigste Abos für deine Auswahl" : `Günstigste Abos: ${subject}`}</h2>
               <Link to={`/wizard${query}`} className="text-link text-sm">Im Abo-Finder öffnen</Link>
             </div>
             <PriceOptions options={best} />

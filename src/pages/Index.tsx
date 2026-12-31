@@ -44,7 +44,7 @@ const Section = ({ id, title, intro, more, children }: { id: string; title: stri
   <section aria-labelledby={id} className="mt-16">
     <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
       <div>
-        <h2 id={id} className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">{title}</h2>
+        <h2 id={id} className="heading">{title}</h2>
         {intro && <p className="mt-2 max-w-prose text-gray-700">{intro}</p>}
       </div>
       {more && <Link to={more.to} className="text-link">{more.label}</Link>}
@@ -111,7 +111,7 @@ const Index = () => {
                       <Link to={`/competition/${league.league_slug}`} className="card group flex h-full items-center gap-3 p-3 transition-colors sm:gap-4 sm:p-4 hover:border-green-700 hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
                         <LeagueFlag slug={league.league_slug} className="h-5 w-[1.875rem] sm:h-6 sm:w-9" />
                         <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-semibold leading-snug text-gray-900 sm:text-base">{LEAGUE_SLUG_TO_NAME[league.league_slug]}</span>
+                          <span className="block text-sm font-medium leading-snug text-gray-900 sm:text-base">{LEAGUE_SLUG_TO_NAME[league.league_slug]}</span>
                           <span className="block text-sm text-gray-600">{league["number of games"]} Spiele</span>
                         </span>
                         <ChevronRight aria-hidden className="hidden h-5 w-5 shrink-0 text-gray-400 group-hover:text-green-700 sm:block" />
@@ -164,7 +164,7 @@ const Index = () => {
               {REASONS.map(({ Icon, title, text }) => (
                 <li key={title} className="card p-5 sm:p-6">
                   <Icon aria-hidden className="h-7 w-7 text-green-700" strokeWidth={1.75} />
-                  <h3 className="mt-4 text-lg font-bold text-gray-900">{title}</h3>
+                  <h3 className="mt-4 subheading">{title}</h3>
                   <p className="mt-1.5 text-gray-700">{text}</p>
                 </li>
               ))}

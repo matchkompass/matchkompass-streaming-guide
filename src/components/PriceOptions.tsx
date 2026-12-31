@@ -32,7 +32,7 @@ const PriceOptions = ({ options, className = "" }: { options: Options; className
               {group.map(({ billing, term, option: { price } }) => (
                 <div key={billing} className="flex items-baseline justify-between gap-6">
                   <dt className="text-sm text-gray-600">{term}</dt>
-                  <dd className="whitespace-nowrap text-xl font-bold tabular-nums text-gray-900">{formatEuro(price)}</dd>
+                  <dd className="whitespace-nowrap price">{formatEuro(price)}</dd>
                 </div>
               ))}
               </dl>

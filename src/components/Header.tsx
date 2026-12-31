@@ -20,7 +20,7 @@ const Header = () => {
         <div className="flex h-16 items-center justify-between">
           <Link to="/" className="flex shrink-0 items-center space-x-2">
             <img src="/favicon.png" alt="" className="h-8 w-8" />
-            <span className="text-xl font-bold text-green-700">MatchStream</span>
+            <span className="text-xl font-semibold text-green-700">MatchStream</span>
           </Link>
 
           <nav aria-label="Hauptmenü" className="hidden flex-1 justify-center space-x-5 md:flex lg:space-x-8">

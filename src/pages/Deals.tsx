@@ -46,7 +46,7 @@ const Deals = () => {
         <PageHead title="Deals & News" intro={`Laufende Angebote und wer in der Saison ${CURRENT_SEASON} was überträgt.`} />
         <div className="wrap space-y-14 pt-10">
           <section aria-labelledby="angebote">
-            <h2 id="angebote" className="mb-5 text-2xl font-bold tracking-tight text-gray-900">Aktuelle Angebote</h2>
+            <h2 id="angebote" className="mb-5 heading">Aktuelle Angebote</h2>
             {dealsError ? <DataError /> : dealsLoading ? (
               <p role="status" className="text-gray-700">Angebote werden geladen.</p>
             ) : deals.length > 0 ? <DealList deals={deals} /> : (
@@ -57,18 +57,18 @@ const Deals = () => {
           </section>
 
           <section aria-labelledby="rechte">
-            <h2 id="rechte" className="text-2xl font-bold tracking-tight text-gray-900">Wer überträgt was</h2>
+            <h2 id="rechte" className="heading">Wer überträgt was</h2>
             <p className="mt-2 text-gray-600">Stand {CHECKED}</p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {RIGHTS.map(({ slug, title, text }) => (
                 <article key={slug} className="card p-5 sm:p-6">
-                  <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+                  <h3 className="subheading">{title}</h3>
                   <p className="mb-5 mt-2 text-gray-700">{text}</p>
                   <div className={loading ? "min-h-[4.5rem]" : ""}><CoverageList leagues={coverage.get(slug) ?? []} linked /></div>
                 </article>
               ))}
               <article className="card p-5 sm:p-6 md:col-span-2">
-                <h3 className="text-lg font-bold text-gray-900">Ab 2027/28: Champions League wechselt zu Paramount+</h3>
+                <h3 className="subheading">Ab 2027/28: Champions League wechselt zu Paramount+</h3>
                 <p className="mt-2 max-w-prose text-gray-700">
                   DAZN gibt die Champions League nach dieser Saison ab. Dann zeigen Paramount+ und Prime Video die Spiele, DAZN überträgt Europa League und Conference League.
                 </p>

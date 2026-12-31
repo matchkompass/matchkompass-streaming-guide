@@ -25,7 +25,7 @@ import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 import NotFound from "./NotFound";
 
 const germanDate = (iso: string) => iso.split("-").reverse().join(".");
-const H2 = "mb-4 scroll-mt-6 text-2xl font-bold tracking-tight text-gray-900";
+const H2 = "mb-4 scroll-mt-6 heading";
 
 const CompetitionDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -128,7 +128,7 @@ const CompetitionDetail = () => {
                   </div>
                   <aside className="space-y-4">
                     <div className="card p-5">
-                      <h2 className="font-bold text-gray-900">{national ? "Und dein Verein?" : "Dein Verein spielt noch woanders?"}</h2>
+                      <h2 className="font-medium text-gray-900">{national ? "Und dein Verein?" : "Dein Verein spielt noch woanders?"}</h2>
                       <p className="mb-4 mt-1 text-gray-700">{national ? "Der Abo-Finder rechnet Nationalteam und Verein zusammen." : "Pokal und Europapokal laufen oft bei anderen Anbietern. Der Abo-Finder rechnet alles zusammen."}</p>
                       <Link to={`/wizard?league=${league.league_slug}${billing === "yearly" ? "&laufzeit=12" : ""}`} className="btn-outline w-full">Im Abo-Finder öffnen</Link>
                     </div>

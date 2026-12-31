@@ -18,8 +18,8 @@ import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 
 const Step = ({ number, title, text, children }: { number: number; title: string; text?: string; children?: ReactNode }) => (
   <li className="py-6 first:pt-0 last:pb-0">
-    <h2 className="flex items-center gap-3 text-lg font-bold text-gray-900">
-      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-700 text-base tabular-nums text-white">{number}</span>
+    <h2 className="flex items-center gap-3 subheading">
+      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-base tabular-nums text-green-800">{number}</span>
       {title}
     </h2>
     {text && <p className="mt-1.5 text-gray-700">{text}</p>}

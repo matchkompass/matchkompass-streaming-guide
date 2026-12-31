@@ -31,9 +31,9 @@ const PageHead = ({ title, intro, breadcrumb, badge, large, children }: PageHead
       {breadcrumb && <AppBreadcrumb items={breadcrumb} />}
       <div className={`flex items-center gap-4 md:gap-5 ${breadcrumb ? "pt-3" : ""}`}>
         {badge}
-        <h1 className={`text-balance font-bold tracking-tight text-gray-900 ${large ? "text-[2.5rem] leading-[1.08] md:text-6xl" : "text-3xl leading-tight md:text-[2.75rem]"}`}>{title}</h1>
+        <h1 className={`text-balance ${large ? "title-xl" : "title"}`}>{title}</h1>
       </div>
-      {intro && <p className={`mt-3 max-w-2xl text-pretty text-lg text-gray-700 ${large ? "md:text-xl" : ""}`}>{intro}</p>}
+      {intro && <p className="mt-3 max-w-2xl text-pretty text-lg text-gray-700">{intro}</p>}
       {children}
     </div>
   </div>

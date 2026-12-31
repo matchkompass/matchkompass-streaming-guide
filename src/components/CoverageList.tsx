@@ -22,7 +22,7 @@ const CoverageList = ({ leagues, linked, hideLegend }: CoverageListProps) => (
     {leagues.map(({ slug, covered, total, partial, parts }) => (
       <li key={slug}>
         <div className="mb-2 flex items-baseline justify-between gap-4">
-          <span className="font-semibold text-gray-900">
+          <span className="font-medium text-gray-900">
             {linked ? <Link to={`/competition/${slug}`} className={LINK}><LeagueName slug={slug} /></Link> : <LeagueName slug={slug} />}
           </span>
           <span className="text-right text-sm tabular-nums text-gray-700">

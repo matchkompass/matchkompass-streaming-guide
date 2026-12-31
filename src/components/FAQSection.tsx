@@ -48,11 +48,11 @@ const defaultFAQs: FAQ[] = [
 const FAQSection: React.FC<FAQSectionProps> = ({ faqs = defaultFAQs }) => {
   return (
     <section className="wrap pt-16">
-      <h2 className="text-2xl font-bold tracking-tight text-gray-900">Häufige Fragen</h2>
+      <h2 className="heading">Häufige Fragen</h2>
       <Accordion type="single" collapsible className="card mt-5 max-w-4xl px-5 sm:px-7">
         {faqs.map((faq, index) => (
           <AccordionItem key={index} value={`item-${index}`} className="border-gray-100 last:border-b-0">
-            <AccordionTrigger className="py-4 text-left text-base font-semibold text-gray-900 hover:text-green-800 hover:no-underline">
+            <AccordionTrigger className="py-4 text-left text-base font-medium text-gray-900 hover:text-green-800 hover:no-underline">
               {faq.question}
             </AccordionTrigger>
             <AccordionContent className="max-w-prose pb-5 text-base leading-relaxed text-gray-700">

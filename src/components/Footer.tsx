@@ -42,7 +42,7 @@ const Footer = () => {
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link to="/" className="flex items-center space-x-2 mb-4">
               <img src="/favicon.png" alt="" className="h-8 w-8" />
-              <span className="text-xl font-bold">MatchStream</span>
+              <span className="text-xl font-semibold">MatchStream</span>
             </Link>
             <p className="text-gray-400 mb-4">
               Welcher Anbieter zeigt welche Fußballspiele? MatchStream vergleicht
@@ -60,7 +60,7 @@ const Footer = () => {
 
           {/* Product Links */}
           <div>
-            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-medium text-gray-300 mb-3">
               Produkt
             </h2>
             <ul className="space-y-2">
@@ -76,7 +76,7 @@ const Footer = () => {
 
           {/* Popular Providers */}
           <div>
-            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-medium text-gray-300 mb-3">
               Anbieter
             </h2>
             <ul className="space-y-2">
@@ -92,7 +92,7 @@ const Footer = () => {
 
           {/* Leagues */}
           <div>
-            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-medium text-gray-300 mb-3">
               Ligen
             </h2>
             <ul className="space-y-2">
@@ -108,7 +108,7 @@ const Footer = () => {
 
           {/* Legal & Contact Links */}
           <div>
-            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-medium text-gray-300 mb-3">
               Rechtliches
             </h2>
             <ul className="space-y-2">

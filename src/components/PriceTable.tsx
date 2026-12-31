@@ -49,7 +49,7 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
       <BillingSwitch value={billing} onChange={setBilling} />
       {tables.map(({ name, rows }) => rows.length > 0 && (
         <div key={name ?? ""} className="mt-5">
-          {name && <h3 className="mb-3 mt-10 text-xl font-bold tracking-tight text-gray-900">{name}</h3>}
+          {name && <h3 className="mb-3 mt-10 subheading">{name}</h3>}
           <div className="card overflow-hidden">
             <table className="w-full text-left" aria-label={name}>
               <thead className="bg-gray-50 text-sm text-gray-600">
@@ -73,7 +73,7 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
                       <th scope="row" className="py-4 pl-4 pr-4 font-normal sm:pl-6">
                         <Link
                           to={`/competition/${slug}${billing === "yearly" ? "?laufzeit=12" : ""}`}
-                          className="font-semibold text-gray-900 underline decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700"
+                          className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700"
                         >
                           <LeagueName slug={slug} />
                         </Link>
@@ -84,7 +84,7 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
                         <div className="pt-1.5">{details}</div>
                         {best && <OfferButtons packages={best.packages} className="relative z-10 mt-3 max-w-sm lg:hidden" />}
                       </td>
-                      <td className="whitespace-nowrap py-4 pr-4 text-right text-lg font-bold tabular-nums text-gray-900 sm:pr-6">{best && (
+                      <td className="whitespace-nowrap py-4 pr-4 price text-right sm:pr-6">{best && (
                         <>
                           {formatEuro(best.price)}
                           <OfferButtons packages={best.packages} className="relative z-10 mt-2.5 flex-col text-center sm:hidden [&_a]:px-2" />

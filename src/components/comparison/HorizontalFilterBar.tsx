@@ -131,7 +131,7 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
             type="button"
             aria-expanded={isExpanded}
             onClick={() => setIsExpanded(!isExpanded)}
-            className="flex min-h-10 items-center gap-2.5 rounded-full border border-gray-200 bg-white px-4 text-sm font-semibold text-gray-900 transition-colors hover:border-green-700 hover:bg-green-50"
+            className="flex min-h-10 items-center gap-2.5 rounded-full border border-gray-200 bg-white px-4 text-sm font-medium text-gray-900 transition-colors hover:border-green-700 hover:bg-green-50"
           >
             <Filter className="h-4 w-4 shrink-0 text-green-700" aria-hidden />
             Filter

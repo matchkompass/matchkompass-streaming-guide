@@ -12,7 +12,7 @@ const DealList = ({ deals }: { deals: Deal[] }) => (
           <div className="flex items-center gap-4">
             <ProviderBadge provider={{ provider_name: deal.provider_name ?? "" }} />
             <div className="min-w-0">
-              <h3 className="text-lg font-bold leading-snug text-gray-900">{deal.headline?.trim() || deal.name || "Angebot"}</h3>
+              <h3 className="subheading">{deal.headline?.trim() || deal.name || "Angebot"}</h3>
               {deal.provider_name && <p className="text-sm text-gray-600">{deal.provider_name}</p>}
             </div>
           </div>
@@ -22,7 +22,7 @@ const DealList = ({ deals }: { deals: Deal[] }) => (
             <div>
               {price > 0 && (
                 <p className="flex items-baseline gap-2">
-                  <span className="text-3xl font-bold tabular-nums tracking-tight text-green-700">{formatEuro(price)}</span>
+                  <span className="price text-green-700">{formatEuro(price)}</span>
                   {before > price && <span className="text-gray-600">statt <s>{formatEuro(before)}</s></span>}
                 </p>
               )}

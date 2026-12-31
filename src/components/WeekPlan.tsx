@@ -13,7 +13,7 @@ const WeekPlan = ({ days }: { days: PlanDay[] }) => (
   <div className="card divide-y divide-gray-100">
     {days.map(({ day, note, slots }) => (
       <section key={day + (note ?? "")} className="px-5 py-5 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4 sm:px-6">
-        <h3 className="font-bold text-gray-900">
+        <h3 className="font-medium text-gray-900">
           {day}
           {note && <span className="block text-sm font-normal text-gray-600">{note}</span>}
         </h3>
@@ -21,7 +21,7 @@ const WeekPlan = ({ days }: { days: PlanDay[] }) => (
           {slots.map(({ time, what, on }) => (
             <li key={`${time}-${what}`} className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <p className="min-w-0 flex-1 basis-56 text-gray-700">
-                {time && <span className="mr-3 font-semibold tabular-nums text-gray-900">{time}</span>}
+                {time && <span className="mr-3 font-medium tabular-nums text-gray-900">{time}</span>}
                 {what}
               </p>
               <ul aria-label="Sender" className="flex flex-wrap gap-1.5">

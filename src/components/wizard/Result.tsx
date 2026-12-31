@@ -59,7 +59,7 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900">{title}</h2>
+        <h2 className="heading">{title}</h2>
         <button type="button" onClick={share} className="text-link min-h-11 text-sm">Link kopieren</button>
       </div>
 
@@ -93,7 +93,7 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
                     <span className="mt-1 block text-sm text-gray-600">{coverageText(o)}</span>
                   </span>
                   <span className="shrink-0 text-right">
-                    <span className="block text-xl font-bold tabular-nums text-gray-900 sm:text-2xl">{formatEuro(o.price)}</span>
+                    <span className="block price">{formatEuro(o.price)}</span>
                     <span className="block text-sm text-gray-600">{per}</span>
                   </span>
                 </label>
@@ -105,7 +105,7 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
                         <li key={provider.streamer_id} className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
                           <ProviderBadge provider={provider} />
                           <span className="min-w-0 flex-1 basis-36">
-                            <Link to={`/streaming-provider/${provider.slug}`} className="font-semibold text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-green-700">
+                            <Link to={`/streaming-provider/${provider.slug}`} className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-green-700">
                               {provider.name}
                             </Link>
                             {!present && <span className="block tabular-nums text-gray-600">{formatEuro(packagePrice(provider, billing))} im Monat</span>}
@@ -129,12 +129,12 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
           <AdNote className="mt-3" />
 
           <section className="card mt-6 p-5 sm:p-6">
-            <h3 className="text-lg font-bold text-gray-900">Wer zeigt was</h3>
+            <h3 className="subheading">Wer zeigt was</h3>
             <div className="mt-4"><CoverageList leagues={option.leagues} /></div>
           </section>
 
           <details className="card group mt-4">
-            <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-4 font-semibold text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 sm:px-6 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-4 font-medium text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 sm:px-6 [&::-webkit-details-marker]:hidden">
               Alle passenden Abos einzeln
               <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-sm font-medium text-green-800">{singles.length}</span>
               <ChevronDown aria-hidden className="ml-auto h-5 w-5 text-gray-500 transition-transform group-open:rotate-180" />
@@ -148,7 +148,7 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
                   </span>
                   {isOwned(single.packages[0], owned) ? <span className="font-medium text-green-800">Hast du schon</span> : (
                     <>
-                      <span className="whitespace-nowrap font-semibold tabular-nums text-gray-900">{formatEuro(single.price)}</span>
+                      <span className="whitespace-nowrap font-medium tabular-nums text-gray-900">{formatEuro(single.price)}</span>
                       <OfferButtons packages={single.packages} className="w-full sm:w-40" />
                     </>
                   )}

@@ -33,7 +33,7 @@ const AboutUs = () => {
         />
         <div className="wrap mt-9 grid gap-4 lg:grid-cols-2">
           <section aria-labelledby="rechnung" className="card p-5 sm:p-7">
-            <h2 id="rechnung" className="text-xl font-bold tracking-tight text-gray-900">So rechnen wir</h2>
+            <h2 id="rechnung" className="subheading">So rechnen wir</h2>
             <p className="mt-2 text-gray-700">
               Für jeden Wettbewerb ist hinterlegt, wie viele Spiele der Saison ein Abo zeigt. Teilen sich Anbieter einen Wettbewerb, zählen wir ihre Spiele zusammen und keines doppelt.
             </p>
@@ -41,7 +41,7 @@ const AboutUs = () => {
           </section>
 
           <section aria-labelledby="geld" className="card p-5 sm:p-7">
-            <h2 id="geld" className="text-xl font-bold tracking-tight text-gray-900">So verdienen wir Geld</h2>
+            <h2 id="geld" className="subheading">So verdienen wir Geld</h2>
             <p className="mt-2 text-gray-700">
               Manche Links zu den Anbietern sind Werbelinks. Schließt du darüber ein Abo ab, bekommen wir eine Provision. Du zahlst dadurch nicht mehr.
             </p>
@@ -52,13 +52,13 @@ const AboutUs = () => {
         </div>
 
         <section aria-labelledby="team" className="wrap mt-14">
-          <h2 id="team" className="mb-4 text-2xl font-bold tracking-tight text-gray-900">Wer dahinter steht</h2>
+          <h2 id="team" className="mb-4 heading">Wer dahinter steht</h2>
           <ul className="grid gap-4 md:grid-cols-2">
             {TEAM.map(({ name, initials, role, text }) => (
               <li key={name} className="card flex items-center gap-5 p-5 sm:p-7">
-                <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-green-100 text-xl font-bold text-green-800">{initials}</span>
+                <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-green-100 text-xl font-medium text-green-800">{initials}</span>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900">{name}</h3>
+                  <h3 className="subheading">{name}</h3>
                   <p className="text-sm font-medium text-green-800">{role}</p>
                   <p className="mt-1.5 text-gray-700">{text}</p>
                 </div>
@@ -70,7 +70,7 @@ const AboutUs = () => {
         <section aria-labelledby="werben" className="wrap mt-14">
           <div className="card grid gap-x-12 gap-y-6 p-5 sm:p-7 lg:grid-cols-2">
             <div>
-              <h2 id="werben" className="scroll-mt-6 text-xl font-bold tracking-tight text-gray-900">Werben auf MatchStream</h2>
+              <h2 id="werben" className="scroll-mt-6 subheading">Werben auf MatchStream</h2>
               <p className="mt-2 text-gray-700">
                 Wer hier ist, will Fußball sehen und sucht gerade ein Abo. Deine Anzeige steht direkt daneben, mit Bild, kurzem Text und Knopf.
               </p>
@@ -80,7 +80,7 @@ const AboutUs = () => {
               <a href="mailto:matchkompass@gmail.com?subject=Werben%20auf%20MatchStream" className="btn mt-5 w-full sm:w-auto">Werbeplatz anfragen</a>
             </div>
             <div>
-              <h3 className="font-bold text-gray-900">Diese Plätze gibt es</h3>
+              <h3 className="font-medium text-gray-900">Diese Plätze gibt es</h3>
               <ul className="mt-2 divide-y divide-gray-100">
                 {Object.values(AD_PLACES).map(place => <li key={place} className="py-2.5 text-gray-700">{place}</li>)}
               </ul>
@@ -91,7 +91,7 @@ const AboutUs = () => {
         <section aria-labelledby="kontakt" className="wrap mt-14">
           <div className="card flex flex-wrap items-center justify-between gap-x-10 gap-y-5 p-5 sm:p-7">
             <div className="max-w-2xl">
-              <h2 id="kontakt" className="text-xl font-bold tracking-tight text-gray-900">Fehler gefunden?</h2>
+              <h2 id="kontakt" className="subheading">Fehler gefunden?</h2>
               <p className="mt-1 text-gray-700">
                 Anbieter ändern Preise und Rechte oft kurzfristig. Schreib uns, wenn etwas nicht stimmt oder ein Verein fehlt. Anschrift und Verantwortliche stehen im <Link to="/impressum" className="text-link">Impressum</Link>.
               </p>

@@ -11,12 +11,12 @@ interface ClubTilesProps {
   onSelect?: (club: Club) => void;
 }
 
-const TILE = "flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-xl border border-gray-200 bg-white px-2 py-2 text-left text-[0.8125rem] font-semibold leading-tight text-gray-900 transition-colors [hyphens:auto] hover:border-green-700 hover:bg-green-50 focus-visible:outline sm:gap-2.5 sm:px-2.5 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700";
+const TILE = "flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-xl border border-gray-200 bg-white px-2 py-2 text-left text-sm font-medium leading-tight text-gray-900 transition-colors [hyphens:auto] hover:border-green-700 hover:bg-green-50 focus-visible:outline sm:gap-2.5 sm:px-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700";
 
 const ClubTiles = ({ clubs, label, className = "grid-cols-2 sm:grid-cols-3", onSelect }: ClubTilesProps) => (
   <ul className={`club-tiles grid gap-2 sm:gap-3 ${className}`} aria-label={label}>
     {byShortName(clubs).map(club => {
-      const content = <><ClubBadge slug={club.slug} /><span className="min-w-0">{shortName(club)}</span></>;
+      const content = <><ClubBadge slug={club.slug} className="h-6 w-9 sm:h-7 sm:w-[2.625rem]" /><span className="min-w-0">{shortName(club)}</span></>;
       return (
         <li key={club.club_id} className="flex min-w-0">
           {onSelect

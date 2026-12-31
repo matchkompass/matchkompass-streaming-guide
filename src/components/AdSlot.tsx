@@ -15,7 +15,7 @@ const AdSlot = ({ placement, narrow, className = "" }: { placement: AdPlacement;
     return import.meta.env.DEV && new URLSearchParams(search).has("werbeplaetze") ? (
       <aside className={`rounded-2xl border-2 border-dashed border-gray-400 bg-white p-5 text-gray-700 ${className}`}>
         <p className="text-sm">Anzeige</p>
-        <p className="mt-1 font-bold text-gray-900">Freier Werbeplatz</p>
+        <p className="mt-1 font-medium text-gray-900">Freier Werbeplatz</p>
         <p className="text-sm">{AD_PLACES[placement]}</p>
       </aside>
     ) : null;
@@ -26,7 +26,7 @@ const AdSlot = ({ placement, narrow, className = "" }: { placement: AdPlacement;
       {ad.image && <img src={ad.image} alt="" loading="lazy" className="aspect-[16/9] h-full w-full object-cover" />}
       <div className="p-5">
         <p className="text-sm text-gray-600">Anzeige von {ad.advertiser}</p>
-        <p className="mt-1 text-lg font-bold leading-snug text-gray-900">{ad.headline}</p>
+        <p className="mt-1 subheading">{ad.headline}</p>
         {ad.text && <p className="mt-1.5 text-gray-700">{ad.text}</p>}
         <a href={ad.url} target="_blank" rel="sponsored nofollow noopener" className="btn-outline mt-4">{ad.button}</a>
       </div>

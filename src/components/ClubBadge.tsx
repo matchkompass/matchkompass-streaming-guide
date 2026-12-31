@@ -25,7 +25,7 @@ const ClubBadge = ({ slug: address, plain, className = "h-7 w-[2.625rem]" }: { s
         <rect width="42" height="28" fill={ground} />
         <rect y={plain ? 18 : 23} width="42" height="10" fill={stripe} />
       </g>
-      {!plain && <text x="21" y="16.800" textAnchor="middle" fill={text} fontSize="14" fontWeight="800">{clubCode(slug)}</text>}
+      {!plain && <text x="21" y="16.800" textAnchor="middle" fill={text} fontSize="14" fontWeight="700">{clubCode(slug)}</text>}
     </svg>
   );
 };

@@ -23,7 +23,7 @@ const LegalPage = ({ title, seoTitle = title, description, path, updated, childr
     <main className="flex-1 pb-20">
       <PageHead title={title} />
       <div className="wrap mt-7">
-        <article className="card max-w-3xl p-5 leading-relaxed text-gray-800 sm:p-8 [&_h2]:mb-2 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-gray-900 [&_li]:mt-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-3 [&_ul+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
+        <article className="card max-w-3xl p-5 leading-relaxed text-gray-800 sm:p-8 [&_h2]:mb-2 [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-gray-900 [&_li]:mt-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-3 [&_ul+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
           {children}
           <p className="!mt-8 border-t border-gray-100 pt-4 text-sm text-gray-600">Stand: {updated}</p>
         </article>

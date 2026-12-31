@@ -24,7 +24,7 @@ const Bundles = ({ leagues, providers }: { leagues: LeagueEnhanced[]; providers:
     <ul className="grid gap-4 lg:grid-cols-2">
       {bundles.map(({ slugs, options }) => options.length > 0 && (
         <li key={slugs.join()} className="card flex flex-col p-5 sm:p-6">
-          <h3 className="flex items-start gap-3 text-lg font-bold leading-snug text-gray-900">
+          <h3 className="flex items-start gap-3 subheading">
             <span aria-hidden className="flex shrink-0 gap-1 pt-1">{uniqueFlags(slugs).map(slug => <LeagueFlag key={slug} slug={slug} />)}</span>
             {list(slugs.map(slug => LEAGUE_SLUG_TO_NAME[slug]))}
           </h3>

@@ -54,12 +54,12 @@ const Leagues = () => {
               </div>
               {nations.length > 0 && (
                 <section aria-labelledby="nationalteams" className="mt-14">
-                  <h2 id="nationalteams" className="mb-5 scroll-mt-6 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">Nationalteams</h2>
+                  <h2 id="nationalteams" className="mb-5 scroll-mt-6 heading">Nationalteams</h2>
                   <Nations nations={nations} />
                 </section>
               )}
               <section aria-labelledby="wettbewerbe" className="mt-14">
-                <h2 id="wettbewerbe" className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">Alle Wettbewerbe und was sie kosten</h2>
+                <h2 id="wettbewerbe" className="heading">Alle Wettbewerbe und was sie kosten</h2>
                 <p className="mb-5 mt-2 max-w-prose text-gray-700">Der volle Balken steht für alle Spiele. Die Farben zeigen, welches Abo welchen Teil davon zeigt. Ein Klick auf den Namen führt zu Teams und Alternativen.</p>
                 {loading
                   ? <p role="status" className="min-h-[60rem] text-gray-700">Wettbewerbe und Preise werden geladen.</p>

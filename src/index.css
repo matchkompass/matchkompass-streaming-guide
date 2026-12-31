@@ -120,6 +120,46 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Der Browser setzt beides sonst fett */
+  b, strong, th {
+    @apply font-medium;
+  }
+}
+
+/*
+ * Schrift: eine Familie (Systemschrift), zwei Stärken (400 Text, 500 alles andere), Maßstab ist das Menü.
+ * Rang entsteht durch Größe und Farbe, nicht durch Fettung. Nur Logo und Vereinskürzel sind kräftiger.
+ *
+ *   title-xl    36, ab Tablet 48   Startseite
+ *   title       30, ab Tablet 36   Überschrift jeder anderen Seite
+ *   heading     20, ab Tablet 24   Abschnitt
+ *   subheading  18                 Karte, Gruppe
+ *   price       20                 Preis, Ziffern gleich breit
+ *   text-base   16                 Text, Namen (font-medium)
+ *   text-sm     14                 Menü, Knöpfe, Zusatz
+ *   text-xs     12                 Tabelle, Hinweis
+ */
+@layer components {
+  .title-xl {
+    @apply text-4xl font-medium tracking-[-0.015em] text-gray-900 md:text-5xl;
+  }
+
+  .title {
+    @apply text-3xl font-medium tracking-[-0.015em] text-gray-900 md:text-4xl;
+  }
+
+  .heading {
+    @apply text-xl font-medium tracking-[-0.01em] text-gray-900 md:text-2xl;
+  }
+
+  .subheading {
+    @apply text-lg font-medium leading-snug text-gray-900;
+  }
+
+  .price {
+    @apply text-xl font-medium tabular-nums text-gray-900;
+  }
 }
 
 /* Bausteine nach dem Vorbild der Vergleichsseite */
@@ -148,12 +188,12 @@
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-green-700 px-5 font-semibold text-white transition-colors hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-green-700 px-5 text-sm font-medium text-white transition-colors hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
   }
 
   /* Zweiter Knopf neben .btn, und für Listen mit vielen Knöpfen */
   .btn-outline {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-green-700 bg-white px-4 font-semibold text-green-800 transition-colors hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-green-700 bg-white px-4 text-sm font-medium text-green-800 transition-colors hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
   }
 
   .chip {
