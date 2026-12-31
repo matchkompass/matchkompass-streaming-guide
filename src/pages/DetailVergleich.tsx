@@ -56,16 +56,16 @@ const DetailVergleich = () => {
   const { clubs, leagues, providers, loading, error } = useCatalog();
   const { selectedClubs, clubLeagues, selectedLeagues, changeClubs, changeLeagues, isDefault, showAll, clear, query } = useSelection(clubs, leagues, START);
 
-  const [otherFilters, setFilters] = useState<Omit<HorizontalFilterBarFilters, "leagues">>({
-    providers: [] as number[],
-    otherSports: [] as string[],
+  const [otherFilters, setFilters] = useState<Omit<HorizontalFilterBarFilters, "leagues">>(() => ({
+    providers: providers.map(p => p.streamer_id),
+    otherSports: [],
     features: {
       fourK: false,
       mobile: false,
       download: false,
       multiStream: false,
     },
-  });
+  }));
 
   // Die Wettbewerbe im Filter und in der Suche sind dieselbe Auswahl
   const filters = useMemo(() => ({ ...otherFilters, leagues: selectedLeagues }), [otherFilters, selectedLeagues]);
@@ -618,7 +618,7 @@ const DetailVergleich = () => {
             {/* Table */}
             {displayProviders.length === 0 ? noResults : <div className="grid w-fit max-w-full grid-cols-1">
             <StickyProviders providers={displayProviders} region={tableRegion} />
-            <div ref={tableRegion} role="region" aria-label="Vergleichstabelle, seitlich verschiebbar" tabIndex={0} className="isolate col-start-1 row-start-1 overflow-auto rounded-2xl border bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700">
+            <div ref={tableRegion} role="region" aria-label="Vergleichstabelle, seitlich verschiebbar" tabIndex={0} className="isolate col-start-1 row-start-1 scroll-pl-44 overflow-auto rounded-2xl border bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700">
               <div className="relative">
                 <table>
                   <thead>
@@ -817,7 +817,7 @@ const DetailVergleich = () => {
                       <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Angebot</th>
                       {displayProviders.map(provider => (
                         <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
-                          <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white text-sm py-2"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
+                          <Button asChild className="w-full scroll-mt-24 bg-green-700 hover:bg-green-800 text-white text-sm py-2"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                         </td>
                       ))}
                     </tr>

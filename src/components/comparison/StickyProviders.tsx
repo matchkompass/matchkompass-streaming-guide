@@ -11,6 +11,7 @@ const HEIGHT = 64; // h-16
  */
 const StickyProviders = ({ providers, region }: { providers: StreamingProviderEnhanced[]; region: RefObject<HTMLDivElement> }) => {
   const track = useRef<HTMLDivElement>(null);
+  const finger = useRef(0);
   const [widths, setWidths] = useState<number[]>([]);
   const [visible, setVisible] = useState(false);
 
@@ -27,7 +28,8 @@ const StickyProviders = ({ providers, region }: { providers: StreamingProviderEn
       setWidths(cells.map(cell => cell.getBoundingClientRect().width));
       place();
     });
-    cells.forEach(cell => observer.observe(cell));
+    // body: Dreht jemand das Tablet oder klappt oben etwas auf, rutscht die Tabelle, ohne dass sich ihre Zellen ändern
+    [...cells, document.body].forEach(element => observer.observe(element));
     window.addEventListener("scroll", place, { passive: true });
     box.addEventListener("scroll", place, { passive: true });
     return () => {
@@ -41,7 +43,13 @@ const StickyProviders = ({ providers, region }: { providers: StreamingProviderEn
     <div
       aria-hidden
       onWheel={event => { if (region.current) region.current.scrollLeft += event.deltaX; }}
-      className={`sticky top-0 z-10 col-start-1 row-start-1 h-16 self-start overflow-hidden border-x border-b bg-white shadow-md print:hidden ${visible ? "" : "invisible"}`}
+      onTouchStart={event => { finger.current = event.touches[0].clientX; }}
+      onTouchMove={event => {
+        const { clientX } = event.touches[0];
+        if (region.current) region.current.scrollLeft += finger.current - clientX;
+        finger.current = clientX;
+      }}
+      className={`touch-pan-y sticky top-0 z-10 col-start-1 row-start-1 h-16 self-start overflow-hidden border-x border-b bg-white shadow-md print:hidden ${visible ? "" : "invisible"}`}
     >
       <div ref={track} className="absolute inset-y-0 left-0 flex" style={{ paddingLeft: widths[0] }}>
         {providers.map((provider, i) => (
