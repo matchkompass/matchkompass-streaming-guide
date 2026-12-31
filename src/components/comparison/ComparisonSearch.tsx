@@ -66,7 +66,7 @@ const ComparisonSearch = ({ clubs, leagues, selectedClubs, clubLeagues, selected
               return club && (
                 <li key={slug}>
                   <button type="button" aria-label={club.name ?? name} onClick={() => add(club)} className={chip(false)}>
-                    <ClubBadge slug={slug} className="-ml-1 h-6 w-6" />
+                    <ClubBadge plain slug={slug} className="h-4 w-6" />
                     {name}
                   </button>
                 </li>

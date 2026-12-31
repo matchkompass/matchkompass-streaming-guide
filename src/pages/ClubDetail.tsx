@@ -71,7 +71,7 @@ const ClubDetail = () => {
         {club && !error && (
           <PageHead
             breadcrumb={[{ label: "Vereine & Ligen", href: "/competition" }, { label: club.name ?? "" }]}
-            badge={<ClubBadge slug={club.slug} className="h-14 w-14 md:h-[5.5rem] md:w-[5.5rem]" />}
+            badge={<ClubBadge slug={club.slug} className="h-14 w-[5.25rem] md:h-20 md:w-[7.5rem]" />}
             title={`${club.name} live sehen`}
           >
             {competitions.length > 0 && (

@@ -86,13 +86,13 @@ const Index = () => {
             <>
               <div className="card-focus mt-8 p-4 sm:p-7">
                 <SiteSearch />
-                <div className="mt-4 min-h-[36.5rem] sm:min-h-[25.5rem] lg:min-h-[12rem]">
+                <div className="mt-4 min-h-[35.5rem] sm:min-h-[24.75rem] lg:min-h-[12rem]">
                   <ClubTiles label="Vereine der Bundesliga" clubs={clubs.filter(club => club.bundesliga)} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
                 </div>
                 {nations.length > 0 && (
                   <ul aria-label="Nationalteams" className="mt-4 flex flex-wrap gap-2">
                     {nations.filter(({ slug }) => TOP_NATIONS.includes(slug ?? "")).map(({ slug, name }) => (
-                      <li key={slug}><Link to={`/club/${slug}`} className="chip-link pl-2"><ClubBadge slug={slug ?? ""} className="h-6 w-6" />{name}</Link></li>
+                      <li key={slug}><Link to={`/club/${slug}`} className="chip-link"><ClubBadge slug={slug ?? ""} className="h-4 w-6" />{name}</Link></li>
                     ))}
                     <li><Link to="/competition#nationalteams" className="chip-link">Alle Nationalteams</Link></li>
                   </ul>

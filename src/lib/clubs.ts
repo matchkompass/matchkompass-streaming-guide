@@ -1,4 +1,5 @@
 import type { Club } from "@/hooks/useClubs";
+import { CLUB_FORMS } from "./clubColors.ts";
 
 const COMPETITIONS = [
   "bundesliga", "second_bundesliga", "third_bundesliga", "dfb_pokal",
@@ -22,6 +23,43 @@ export const getClubFacts = (club: Club): [string, string][] => {
   ];
   return facts.filter((fact): fact is [string, string] => !!fact[1]);
 };
+
+// So heißt der Verein im Gespräch. Alle anderen verlieren nur Vereinsform und Jahreszahl („SC Freiburg“ wird „Freiburg“).
+const SHORT_NAMES: Record<string, string> = {
+  "fc-bayern-münchen": "Bayern", "bayer-04-leverkusen": "Leverkusen", "eintracht-frankfurt": "Frankfurt",
+  "borussia-dortmund": "Dortmund", "rb-leipzig": "Leipzig", "sv-werder-bremen": "Bremen",
+  "borussia-mönchengladbach": "Gladbach", "hamburger-sv": "Hamburg", "holstein-kiel": "Kiel", "karlsruher-sc": "Karlsruhe",
+  "hertha-bsc": "Hertha", "spvgg-greuther-fürth": "Fürth", "fortuna-düsseldorf": "Düsseldorf",
+  "eintracht-braunschweig": "Braunschweig", "arminia-bielefeld": "Bielefeld", "dynamo-dresden": "Dresden",
+  "sc-preußen-münster": "Münster", "ssv-jahn-regensburg": "Regensburg", "fc-energie-cottbus": "Cottbus",
+  "hansa-rostock": "Rostock", "rot-weiss-essen": "Essen", "sv-wehen-wiesbaden": "Wiesbaden",
+  "tsv-1860-münchen": "1860 München", "alemannia-aachen": "Aachen", "fc-erzgebirge-aue": "Aue", "waldhof-mannheim": "Mannheim",
+  "borussia-dortmund-ii": "Dortmund II", "sg-sonnenhof-grossaspach": "Großaspach", "wuerzburger-kickers": "Würzburg",
+  "manchester-city": "Man City", "manchester-united": "Man United", "newcastle-united": "Newcastle",
+  "nottingham-forest": "Nottingham", "brighton-and-hove-albion": "Brighton", "west-ham-united": "West Ham",
+  "wolverhampton-wanderers": "Wolverhampton", "tottenham-hotspur": "Tottenham", "leicester-city": "Leicester",
+  "ipswich-town": "Ipswich", "coventry-city": "Coventry", "hull-city": "Hull", "leeds-united": "Leeds",
+  "deportivo-alavés": "Alavés", "deportivo-la-coruna": "La Coruña", "rc-celta-de-vigo": "Celta Vigo",
+  "paris-saint-germain": "Paris Saint-Germain", "paris-fc": "Paris FC", "olympique-de-marseille": "Marseille",
+  "olympique-lyonnais": "Lyon", "stade-brestois": "Brest", "stade-rennais": "Rennes", "stade-de-reims": "Reims",
+  "inter-milan": "Inter Mailand", "ac-milan": "AC Mailand", "psv-eindhoven": "PSV Eindhoven",
+  "los-angeles-fc": "Los Angeles FC", "st-louis-city-sc": "St. Louis", "san-jose-earthquakes": "San José",
+  "new-england-revolution": "New England", "vancouver-whitecaps": "Vancouver", "minnesota-united-fc": "Minnesota",
+  "seattle-sounders-fc": "Seattle", "portland-timbers": "Portland", "philadelphia-union": "Philadelphia",
+  "houston-dynamo": "Houston", "colorado-rapids": "Colorado", "columbus-crew": "Columbus", "atlanta-united-fc": "Atlanta",
+  "orlando-city-sc": "Orlando", "chicago-fire-fc": "Chicago", "montreal-impact": "Montreal",
+  "istanbul-basaksehir": "Başakşehir", "caykur-rizespor": "Rizespor",
+};
+
+export const shortName = ({ slug, name }: Pick<Club, "slug" | "name">): string => {
+  const full = name ?? "";
+  if (slug && SHORT_NAMES[slug]) return SHORT_NAMES[slug];
+  const words = full.split(" ").filter(word => !CLUB_FORMS.has(word.toLowerCase()) && !/^\d+\.?$/.test(word));
+  return words.join(" ") || full;
+};
+
+/** Nach Kurznamen: Köln steht bei K, nicht unter „1. FC“ */
+export const byShortName = (clubs: Club[]): Club[] => [...clubs].sort((a, b) => shortName(a).localeCompare(shortName(b), "de"));
 
 // Kurznamen, die Fans tippen, die aber nicht im Vereinsnamen stehen
 const NICKNAMES: Record<string, string> = {

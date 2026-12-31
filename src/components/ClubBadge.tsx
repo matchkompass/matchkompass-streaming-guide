@@ -1,20 +1,30 @@
+import { useId } from "react";
 import { COUNTRY_FLAGS } from "@/components/countryFlags";
-import { clubColors } from "@/lib/clubColors";
+import { clubCode, clubColors } from "@/lib/clubColors";
 import { NATIONS } from "@/lib/nations";
 
-/** Runde Scheibe: zwei Vereinsfarben oder die Flagge eines Nationalteams. Vereinslogos sind geschützt, Farben nicht. */
-const ClubBadge = ({ slug, className = "h-8 w-8" }: { slug: string; className?: string }) => {
+const FRAME = "shrink-0 rounded-[15%/22%] shadow-[0_0_0_1px_rgb(17_24_39/0.14)]";
+
+/**
+ * Kürzel in Vereinsfarben wie auf der Anzeigetafel, bei Nationalteams die Flagge. Beides im Format 3:2.
+ * Vereinslogos sind geschützt, Farben und Kürzel nicht. Mit `plain` fehlt das Kürzel, für sehr kleine Größen.
+ */
+const ClubBadge = ({ slug, plain, className = "h-7 w-[2.625rem]" }: { slug: string; plain?: boolean; className?: string }) => {
+  const clip = useId();
   if (slug in NATIONS) return (
-    <svg aria-hidden viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" className={`shrink-0 rounded-full shadow-[0_0_0_1px_rgb(17_24_39/0.12)] ${className}`}>
+    <svg aria-hidden viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" className={`${FRAME} ${className}`}>
       {COUNTRY_FLAGS[NATIONS[slug]]}
     </svg>
   );
-  const [first, second] = clubColors(slug);
+  const [ground, stripe, text] = clubColors(slug);
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className={`shrink-0 ${className}`}>
-      <circle cx="12" cy="12" r="11" fill={first} />
-      <path d="M12 1a11 11 0 0 1 0 22z" fill={second} transform="rotate(45 12 12)" />
-      <circle cx="12" cy="12" r="11" fill="none" stroke="rgb(17 24 39 / 0.18)" />
+    <svg aria-hidden viewBox="0 0 42 28" className={`${FRAME} ${className}`}>
+      <clipPath id={clip}><rect width="42" height="28" rx="6" /></clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <rect width="42" height="28" fill={ground} />
+        <rect y={plain ? 18 : 23} width="42" height="10" fill={stripe} />
+      </g>
+      {!plain && <text x="21" y="16.800" textAnchor="middle" fill={text} fontSize="14" fontWeight="800">{clubCode(slug)}</text>}
     </svg>
   );
 };

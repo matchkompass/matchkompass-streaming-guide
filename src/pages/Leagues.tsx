@@ -2,6 +2,7 @@ import ClubTiles from "@/components/ClubTiles";
 import DataError from "@/components/DataError";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Nations from "@/components/Nations";
 import PageHead from "@/components/PageHead";
 import PriceTable from "@/components/PriceTable";
 import SEOHead from "@/components/SEOHead";
@@ -47,14 +48,14 @@ const Leagues = () => {
             <>
               <div className="card-focus mt-7 p-4 sm:p-7">
                 <SiteSearch />
-                <div className="mt-4 min-h-[36.5rem] sm:min-h-[25.5rem] lg:min-h-[12rem]">
+                <div className="mt-4 min-h-[35.5rem] sm:min-h-[24.75rem] lg:min-h-[12rem]">
                   <ClubTiles label="Vereine der Bundesliga" clubs={clubs.filter(club => club.bundesliga)} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
                 </div>
               </div>
               {nations.length > 0 && (
                 <section aria-labelledby="nationalteams" className="mt-14">
                   <h2 id="nationalteams" className="mb-5 scroll-mt-6 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">Nationalteams</h2>
-                  <ClubTiles label="Nationalteams" clubs={nations} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                  <Nations nations={nations} />
                 </section>
               )}
               <section aria-labelledby="wettbewerbe" className="mt-14">

@@ -5,6 +5,7 @@ import DataError from "@/components/DataError";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import LeagueFlag from "@/components/LeagueFlag";
+import NationList from "@/components/NationList";
 import PageHead from "@/components/PageHead";
 import Rows from "@/components/Rows";
 import SEOHead from "@/components/SEOHead";
@@ -142,7 +143,9 @@ const CompetitionDetail = () => {
               {participants.length > 0 && (
                 <section aria-labelledby="vereine" className="mt-14">
                   <h2 id="vereine" className={H2}>{teams}: {name}</h2>
-                  <ClubTiles label={`${teams}: ${name}`} clubs={participants} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                  {national
+                    ? <NationList label={`${teams}: ${name}`} nations={participants} />
+                    : <ClubTiles label={`${teams}: ${name}`} clubs={participants} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />}
                 </section>
               )}
               {guide && (

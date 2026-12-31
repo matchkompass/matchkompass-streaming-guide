@@ -21,6 +21,8 @@ export const nationsOf = (clubs: Club[]) => {
 
 export interface FreeInfo {
   title: string;
+  /** Ein Satz für die Übersicht */
+  short: string;
   text: string;
   /** Für dieses Team ist kein Abo nötig */
   free: boolean;
@@ -32,6 +34,7 @@ export interface FreeInfo {
 export const FREE_TV: Record<string, FreeInfo> = {
   deutschland: {
     title: "Für Deutschland brauchst du kein Abo",
+    short: "Kostenlos bei ARD, ZDF und RTL",
     text: "In der Nations League laufen die Heimspiele bei ARD oder ZDF und die Auswärtsspiele bei RTL. Auch die EM-Qualifikation teilen sich diese drei Sender. Ein Abo brauchst du nur für Spiele der anderen Teams.",
     free: true,
     games: [
@@ -41,6 +44,7 @@ export const FREE_TV: Record<string, FreeInfo> = {
   },
   "deutschland-frauen": {
     title: "Bei der WM lohnt es sich, noch zu warten",
+    short: "WM 2027 bei MagentaTV, 30 Spiele vielleicht auch bei ARD und ZDF",
     text: "MagentaTV zeigt alle 64 Spiele. ARD und ZDF verhandeln noch über 30 davon (Stand Dezember 2026). Die übrigen Länderspiele der Frauen zeigen ARD und ZDF kostenlos.",
     free: false,
     games: [
