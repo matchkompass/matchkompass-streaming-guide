@@ -84,8 +84,10 @@ const ClubSearch = ({ clubs, label, onSelect, leagues = [], onSelectLeague, prov
             className={ITEM}
           >
             <ClubBadge slug={club.slug} />
-            <span className="min-w-0 flex-1 font-medium text-gray-900">{club.name}</span>
-            <span className="shrink-0 text-sm text-gray-600">{LEAGUE_SLUG_TO_NAME[getClubCompetitions(club)[0]]}</span>
+            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
+              <span className="font-medium text-gray-900">{club.name}</span>
+              <span className="text-sm text-gray-600">{LEAGUE_SLUG_TO_NAME[getClubCompetitions(club)[0]]}</span>
+            </span>
           </Command.Item>
         ))}
       </Command.List>

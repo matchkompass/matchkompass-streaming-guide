@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 import { Download, Pin, X, Check, TrendingUp, Users, Shield, Sparkles, CreditCard, Monitor, Trophy, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -164,8 +165,11 @@ const DetailVergleich = () => {
     );
   };
 
-  const toggleExpanded = (providerId: number) => {
-    setExpandedProvider(prev => prev === providerId ? null : providerId);
+  /** Klappt dabei weiter oben eine andere Karte zu, bleibt der angetippte Knopf trotzdem an seiner Stelle */
+  const toggleExpanded = (providerId: number, button: HTMLElement) => {
+    const before = button.getBoundingClientRect().top;
+    flushSync(() => setExpandedProvider(prev => prev === providerId ? null : providerId));
+    window.scrollBy(0, button.getBoundingClientRect().top - before);
   };
 
   const groupedLeagues = useMemo(() => {
@@ -414,11 +418,11 @@ const DetailVergleich = () => {
                           variant="outline"
                           aria-expanded={isExpanded}
                           className="h-12 border-gray-200 px-6 font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900"
-                          onClick={() => {
+                          onClick={({ currentTarget }) => {
                             if (!isExpanded) {
                               setActiveTabs(prev => ({ ...prev, [provider.streamer_id]: 'coverage' }));
                             }
-                            toggleExpanded(provider.streamer_id);
+                            toggleExpanded(provider.streamer_id, currentTarget);
                           }}
                         >
                           {isExpanded ? 'Weniger' : 'Details'}
@@ -521,14 +525,14 @@ const DetailVergleich = () => {
                                         return (
                                           <div key={slug} className="flex items-center justify-between gap-3 text-xs py-2 px-3 bg-white border border-gray-50 rounded-lg shadow-sm">
                                             <span className="text-gray-700 font-medium"><LeagueName slug={slug} /></span>
-                                            <div className="flex shrink-0 items-center gap-2">
-                                              <span className={`whitespace-nowrap font-medium ${shown ? 'text-green-700' : 'text-gray-600'}`}>{text}</span>
+                                            <div className="flex items-center gap-2 text-right">
+                                              <span className={`font-medium ${text.includes("%") ? "min-[360px]:whitespace-nowrap" : ""} ${shown ? 'text-green-700' : 'text-gray-600'}`}>{text}</span>
                                               {shown ? (
-                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center">
+                                                <div className="w-5 h-5 shrink-0 rounded-full bg-green-100 flex items-center justify-center">
                                                   <Check aria-hidden className="w-3 h-3 text-green-700 stroke-[4px]" />
                                                 </div>
                                               ) : (
-                                                <X aria-hidden className="w-3.5 h-3.5 text-gray-300" />
+                                                <X aria-hidden className="w-3.5 h-3.5 shrink-0 text-gray-300" />
                                               )}
                                             </div>
                                           </div>
