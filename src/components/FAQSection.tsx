@@ -55,7 +55,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs = defaultFAQs }) => {
             <AccordionTrigger className="py-4 text-left text-base font-medium text-gray-900 hover:text-green-800 hover:no-underline">
               {faq.question}
             </AccordionTrigger>
-            {/* Zugeklappte Antworten bleiben im Dokument, sonst fehlen sie Suchmaschinen und der Seitensuche */}
+            {/* Zugeklappte Antworten bleiben im Dokument, sonst fehlen sie Suchmaschinen */}
             <AccordionContent forceMount className="max-w-prose pb-5 text-base leading-relaxed text-gray-700">
               {faq.answer}
             </AccordionContent>

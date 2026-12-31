@@ -73,7 +73,7 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
                       <th scope="row" className="py-4 pl-4 pr-4 font-normal sm:pl-6">
                         <Link
                           to={`/competition/${slug}${billing === "yearly" ? "?laufzeit=12" : ""}`}
-                          className="font-medium text-gray-900 underline [hyphens:auto] decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700"
+                          className="font-medium text-gray-900 underline [hyphens:auto] [hyphenate-limit-chars:10] decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700"
                         >
                           <LeagueName slug={slug} />
                         </Link>
