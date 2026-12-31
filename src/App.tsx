@@ -35,6 +35,7 @@ const ScrollToTop = () => {
 const MOVED: Record<string, string> = {
   "/bundesliga-streaming": "/competition/bundesliga",
   "/champions-league-streaming": "/competition/champions_league",
+  "/cookies": "/datenschutz",
 };
 
 const App = () => (

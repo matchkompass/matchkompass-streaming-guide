@@ -1,10 +1,15 @@
 import { useLocation } from "react-router-dom";
+import GoogleAd from "@/components/GoogleAd";
+import { ADSENSE_ID, ADSENSE_SLOTS } from "@/lib/adsense";
 import { AD_PLACES, currentAd, type AdPlacement } from "@/lib/ads";
 
-/** Werbeplatz. Ohne gebuchte Anzeige erscheint nichts, eine Anzeige ist immer als solche gekennzeichnet. */
+/** Werbeplatz. Eigene Buchungen gehen vor, sonst füllt Google den Platz, falls eingeschaltet. Anzeigen sind immer gekennzeichnet. */
 const AdSlot = ({ placement, narrow, className = "" }: { placement: AdPlacement; narrow?: boolean; className?: string }) => {
   const { search } = useLocation();
   const ad = currentAd(placement);
+
+  const slot = ADSENSE_SLOTS[placement];
+  if (!ad && ADSENSE_ID && slot) return <GoogleAd slot={slot} className={className} />;
 
   if (!ad) {
     return import.meta.env.DEV && new URLSearchParams(search).has("werbeplaetze") ? (

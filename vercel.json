@@ -25,6 +25,11 @@
       "source": "/champions-league-streaming",
       "destination": "/competition/champions_league",
       "permanent": true
+    },
+    {
+      "source": "/cookies",
+      "destination": "/datenschutz",
+      "permanent": true
     }
   ],
   "rewrites": [

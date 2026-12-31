@@ -16,7 +16,6 @@ interface SEOHeadProps {
   structuredData?: unknown;
   /** Navigationspfad für die Google-Trefferanzeige, ohne Startseite */
   breadcrumbs?: Array<{ name: string; path: string }>;
-  customScripts?: Array<{ id: string; src: string; attributes?: Record<string, string> }>;
 }
 
 // decodeURI wirft bei kaputten Adressen wie /club/100% einen Fehler
@@ -48,7 +47,6 @@ const SEOHead = ({
   noindex = false,
   structuredData,
   breadcrumbs,
-  customScripts,
 }: SEOHeadProps) => {
   // Ohne eigene Angabe zählt die Adresse ohne Parameter; Umlaute immer kodiert
   const canonicalUrl = encodeUrl(canonical || `${SITE_URL}${window.location.pathname}`);
@@ -114,21 +112,6 @@ const SEOHead = ({
       document.head.appendChild(script);
     }
   }, [title, description, keywords, canonicalUrl, ogType, image, noindex, jsonLd]);
-
-  // Externe Skripte einzelner Seiten (Datenschutztext, Cookie-Liste). Beim Verlassen entfernen,
-  // sonst bleibt der Text beim zweiten Besuch der Seite leer.
-  const scripts = JSON.stringify(customScripts ?? []);
-  useEffect(() => {
-    const elements = (JSON.parse(scripts) as NonNullable<SEOHeadProps['customScripts']>).map(({ id, src, attributes = {} }) => {
-      const script = document.createElement('script');
-      script.id = id;
-      script.src = src;
-      Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
-      document.head.appendChild(script);
-      return script;
-    });
-    return () => elements.forEach((script) => script.remove());
-  }, [scripts]);
 
   return null;
 };

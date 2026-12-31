@@ -1,22 +1,8 @@
 import { Link } from "react-router-dom";
-
-declare global {
-  interface Window {
-    CCM?: {
-      openWidget: () => void;
-    };
-  }
-}
+import { ADSENSE_ID, openConsent } from "@/lib/adsense";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  const handleCookieSettings = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (window.CCM) {
-      window.CCM.openWidget();
-    }
-  };
 
   const footerLinks = {
     produkt: [
@@ -42,7 +28,6 @@ const Footer = () => {
       { name: "Impressum", href: "/impressum" },
       { name: "Datenschutz", href: "/datenschutz" },
       { name: "AGB", href: "/agb" },
-      { name: "Cookie-Einstellungen", href: "#", isCookieLink: true },
       { name: "Barrierefreiheit", href: "/barrierefreiheit" },
       { name: "Über uns", href: "/ueber-uns" },
       { name: "Werben auf MatchStream", href: "/ueber-uns#werben" },
@@ -129,21 +114,18 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.rechtliches.map((link) => (
                 <li key={link.name}>
-                  {'isCookieLink' in link && link.isCookieLink ? (
-                    <a
-                      href="#"
-                      onClick={handleCookieSettings}
-                      className="text-gray-400 hover:text-white transition-colors cursor-pointer"
-                    >
-                      {link.name}
-                    </a>
-                  ) : (
-                    <Link to={link.href} className="text-gray-400 hover:text-white transition-colors">
-                      {link.name}
-                    </Link>
-                  )}
+                  <Link to={link.href} className="text-gray-400 hover:text-white transition-colors">
+                    {link.name}
+                  </Link>
                 </li>
               ))}
+              {ADSENSE_ID && (
+                <li>
+                  <button type="button" onClick={openConsent} className="text-gray-400 hover:text-white transition-colors">
+                    Cookie-Einstellungen
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         </div>

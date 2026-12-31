@@ -6,7 +6,6 @@ import Deals from "./pages/Deals";
 import Impressum from "./pages/Impressum";
 import Datenschutz from "./pages/Datenschutz";
 import AGB from "./pages/AGB";
-import CookieDeclaration from "./pages/CookieDeclaration";
 import Barrierefreiheit from "./pages/Barrierefreiheit";
 import Widerrufsrecht from "./pages/Widerrufsrecht";
 import Anbieter from "./pages/Anbieter";
@@ -58,11 +57,6 @@ export const navItems = [
     title: "AGB",
     to: "/agb",
     page: <AGB />,
-  },
-  {
-    title: "Cookie-Erklärung",
-    to: "/cookies",
-    page: <CookieDeclaration />,
   },
   {
     title: "Barrierefreiheit",

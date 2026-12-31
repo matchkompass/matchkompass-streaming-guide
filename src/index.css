@@ -182,3 +182,8 @@
     background: linear-gradient(135deg, hsl(var(--sport-green)), hsl(var(--sport-green-dark)));
   }
 }
+
+/* Google meldet am Anzeigenblock, ob es eine Anzeige gab */
+.google-ad:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
