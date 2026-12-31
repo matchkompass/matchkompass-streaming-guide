@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import AdNote from "@/components/AdNote";
 import AdSlot from "@/components/AdSlot";
 import Bundles from "@/components/Bundles";
-import ClubBadge from "@/components/ClubBadge";
 import ClubTiles from "@/components/ClubTiles";
 import DataError from "@/components/DataError";
 import DealsSection from "@/components/DealsSection";
@@ -19,13 +18,17 @@ import Rows from "@/components/Rows";
 import SEOHead from "@/components/SEOHead";
 import SiteSearch from "@/components/SiteSearch";
 import { useCatalog } from "@/hooks/useCatalog";
+import { pickClubs, TOP_BUNDESLIGA, TOP_INTERNATIONAL } from "@/lib/clubs";
 import { GUIDES } from "@/lib/guides";
-import { nationsOf } from "@/lib/nations";
 import { CURRENT_SEASON } from "@/lib/season";
 import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 
 const POPULAR = ["bundesliga", "champions_league", "second_bundesliga", "dfb_pokal", "premier_league", "la_liga", "serie_a", "europa_league"];
-const TOP_NATIONS = ["deutschland", "deutschland-frauen", "österreich", "türkei"];
+const TOP_TEAMS = [
+  { label: "Beliebte Vereine der Bundesliga", slugs: TOP_BUNDESLIGA, more: { to: "/competition", label: "Alle Bundesliga-Teams" } },
+  { label: "Beliebte internationale Vereine", slugs: TOP_INTERNATIONAL, more: { to: "/competition#wettbewerbe", label: "Alle Top-Ligen" } },
+  { label: "Beliebte Nationalteams", slugs: ["deutschland", "deutschland-frauen", "spanien", "frankreich", "england"], more: { to: "/competition#nationalteams", label: "Alle Nationalteams" } },
+];
 const PRICE_GROUPS = [{ slugs: [...POPULAR.slice(0, 4), "third_bundesliga", ...POPULAR.slice(4), "ligue_1"] }];
 const FREE = Object.entries(["bundesliga", "champions_league", "nations_league"].reduce<Record<string, string>>((all, slug) => {
   for (const { channel, text } of GUIDES[slug].free) {
@@ -55,7 +58,6 @@ const Section = ({ id, title, intro, more, children }: { id: string; title: stri
 
 const Index = () => {
   const { clubs, leagues, providers, loading, error } = useCatalog();
-  const nations = nationsOf(clubs);
   const wait = <p role="status" className="min-h-[24rem] text-gray-700">Preise werden geladen.</p>;
 
   return (
@@ -86,17 +88,13 @@ const Index = () => {
             <>
               <div className="card-focus mt-8 p-4 sm:p-7">
                 <SiteSearch />
-                <div className="mt-4 min-h-[35.5rem] sm:min-h-[24.75rem] lg:min-h-[12rem]">
-                  <ClubTiles label="Vereine der Bundesliga" clubs={clubs.filter(club => club.bundesliga)} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                <div className="mt-4 space-y-5 sm:space-y-4 lg:space-y-3">
+                  {TOP_TEAMS.map(({ label, slugs, more }) => (
+                    <div key={label} className="min-h-[11.5rem] sm:min-h-[7.75rem] lg:min-h-14">
+                      <ClubTiles label={label} clubs={pickClubs(clubs, slugs)} more={more} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                    </div>
+                  ))}
                 </div>
-                {nations.length > 0 && (
-                  <ul aria-label="Nationalteams" className="mt-4 flex flex-wrap gap-2">
-                    {nations.filter(({ slug }) => TOP_NATIONS.includes(slug ?? "")).map(({ slug, name }) => (
-                      <li key={slug}><Link to={`/club/${slug}`} className="chip-link"><ClubBadge slug={slug ?? ""} className="h-4 w-6" />{name}</Link></li>
-                    ))}
-                    <li><Link to="/competition#nationalteams" className="chip-link">Alle Nationalteams</Link></li>
-                  </ul>
-                )}
                 <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-center">
                   <Link to="/wizard" className="btn">Abo-Finder starten</Link>
                   <Link to="/vergleich" className="btn-outline">Anbieter vergleichen</Link>

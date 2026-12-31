@@ -4,12 +4,8 @@ import ClubChips from "@/components/ClubChips";
 import ClubSearch from "@/components/ClubSearch";
 import LeagueName from "@/components/LeagueName";
 import type { Club } from "@/hooks/useClubs";
+import { pickClubs, shortName, TOP_BUNDESLIGA } from "@/lib/clubs";
 
-// Schnellwahl, solange nichts gewählt ist. Alle anderen findet die Suche.
-const TOP_CLUBS = [
-  ["fc-bayern-münchen", "Bayern"], ["borussia-dortmund", "Dortmund"], ["fc-schalke-04", "Schalke"],
-  ["eintracht-frankfurt", "Frankfurt"], ["1-fc-köln", "Köln"],
-];
 const POPULAR = ["bundesliga", "second_bundesliga", "dfb_pokal", "champions_league", "premier_league", "la_liga"];
 
 interface ComparisonSearchProps {
@@ -61,17 +57,14 @@ const ComparisonSearch = ({ clubs, leagues, selectedClubs, clubLeagues, selected
         </div>
         {noClub ? (
           <ul aria-label="Beliebte Vereine" className={ROW}>
-            {TOP_CLUBS.map(([slug, name]) => {
-              const club = clubs.find(c => c.slug === slug);
-              return club && (
-                <li key={slug}>
-                  <button type="button" aria-label={club.name ?? name} onClick={() => add(club)} className={chip(false)}>
-                    <ClubBadge plain slug={slug} className="h-4 w-6" />
-                    {name}
-                  </button>
-                </li>
-              );
-            })}
+            {pickClubs(clubs, TOP_BUNDESLIGA).map(club => (
+              <li key={club.slug}>
+                <button type="button" aria-label={club.name ?? undefined} onClick={() => add(club)} className={chip(false)}>
+                  <ClubBadge plain slug={club.slug} className="h-4 w-6" />
+                  {shortName(club)}
+                </button>
+              </li>
+            ))}
           </ul>
         ) : <ClubChips clubs={selectedClubs} onRemove={club => onClubsChange(selectedClubs.filter(c => c !== club))} />}
       </div>

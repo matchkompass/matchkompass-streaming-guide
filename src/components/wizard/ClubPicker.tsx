@@ -2,6 +2,7 @@ import ClubChips from "@/components/ClubChips";
 import ClubSearch from "@/components/ClubSearch";
 import ClubTiles from "@/components/ClubTiles";
 import type { Club } from "@/hooks/useClubs";
+import { byShortName } from "@/lib/clubs";
 
 interface ClubPickerProps {
   clubs: Club[];
@@ -26,7 +27,7 @@ const ClubPicker = ({ clubs, selected, onChange, tiles, showTiles = true, label 
         <ClubChips clubs={selected} onRemove={club => onChange(selected.filter(c => c !== club))} className="mt-3" />
       ) : showTiles && (
         <div className="mt-4">
-          <ClubTiles label="Vereine der Bundesliga" clubs={clubs.filter(club => club.bundesliga)} onSelect={add} className={tiles} />
+          <ClubTiles label="Vereine der Bundesliga" clubs={byShortName(clubs.filter(club => club.bundesliga))} onSelect={add} className={tiles} />
         </div>
       )}
     </div>

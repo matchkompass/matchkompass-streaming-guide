@@ -8,6 +8,7 @@ import PriceTable from "@/components/PriceTable";
 import SEOHead from "@/components/SEOHead";
 import SiteSearch from "@/components/SiteSearch";
 import { useCatalog } from "@/hooks/useCatalog";
+import { byShortName } from "@/lib/clubs";
 import { nationsOf } from "@/lib/nations";
 import { CURRENT_SEASON } from "@/lib/season";
 import { LEAGUE_CLUSTERS, LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
@@ -49,7 +50,7 @@ const Leagues = () => {
               <div className="card-focus mt-7 p-4 sm:p-7">
                 <SiteSearch />
                 <div className="mt-4 min-h-[35.5rem] sm:min-h-[24.75rem] lg:min-h-[12rem]">
-                  <ClubTiles label="Vereine der Bundesliga" clubs={clubs.filter(club => club.bundesliga)} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                  <ClubTiles label="Vereine der Bundesliga" clubs={byShortName(clubs.filter(club => club.bundesliga))} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
                 </div>
               </div>
               {nations.length > 0 && (
@@ -59,7 +60,7 @@ const Leagues = () => {
                 </section>
               )}
               <section aria-labelledby="wettbewerbe" className="mt-14">
-                <h2 id="wettbewerbe" className="heading">Alle Wettbewerbe und was sie kosten</h2>
+                <h2 id="wettbewerbe" className="scroll-mt-6 heading">Alle Wettbewerbe und was sie kosten</h2>
                 <p className="mb-5 mt-2 max-w-prose text-gray-700">Der volle Balken steht für alle Spiele. Die Farben zeigen, welches Abo welchen Teil davon zeigt. Ein Klick auf den Namen führt zu Teams und Alternativen.</p>
                 {loading
                   ? <p role="status" className="min-h-[60rem] text-gray-700">Wettbewerbe und Preise werden geladen.</p>

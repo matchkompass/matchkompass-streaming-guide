@@ -59,6 +59,13 @@ export const shortName = ({ slug, name }: Pick<Club, "slug" | "name">): string =
   return words.join(" ") || full;
 };
 
+// Schnellwahl auf Startseite und im Vergleich, in dieser Reihenfolge. Alle anderen findet die Suche.
+export const TOP_BUNDESLIGA = ["fc-bayern-münchen", "borussia-dortmund", "fc-schalke-04", "eintracht-frankfurt", "1-fc-köln"];
+export const TOP_INTERNATIONAL = ["real-madrid", "fc-barcelona", "liverpool", "manchester-city", "paris-saint-germain"];
+
+/** Die Vereine zu den Adressen, in deren Reihenfolge */
+export const pickClubs = (clubs: Club[], slugs: string[]): Club[] => slugs.flatMap(slug => clubs.find(club => club.slug === slug) ?? []);
+
 /** Nach Kurznamen: Köln steht bei K, nicht unter „1. FC“ */
 export const byShortName = (clubs: Club[]): Club[] => [...clubs].sort((a, b) => shortName(a).localeCompare(shortName(b), "de"));
 

@@ -13,7 +13,7 @@ import WeekPlan from "@/components/WeekPlan";
 import Result from "@/components/wizard/Result";
 import { useBilling } from "@/hooks/useBilling";
 import { useCatalog } from "@/hooks/useCatalog";
-import { getClubCompetitions } from "@/lib/clubs";
+import { byShortName, getClubCompetitions } from "@/lib/clubs";
 import { count, list } from "@/lib/combinationText";
 import { providerLabel } from "@/lib/providerColor";
 import { GUIDES } from "@/lib/guides";
@@ -145,7 +145,7 @@ const CompetitionDetail = () => {
                   <h2 id="vereine" className={H2}>{teams}: {name}</h2>
                   {national
                     ? <NationList label={`${teams}: ${name}`} nations={participants} />
-                    : <ClubTiles label={`${teams}: ${name}`} clubs={participants} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />}
+                    : <ClubTiles label={`${teams}: ${name}`} clubs={byShortName(participants)} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />}
                 </section>
               )}
               {guide && (

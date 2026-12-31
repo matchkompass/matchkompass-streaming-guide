@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Club } from "../src/hooks/useClubs.ts";
 import { clubCode } from "../src/lib/clubColors.ts";
-import { byShortName, searchClubs, shortName } from "../src/lib/clubs.ts";
+import { byShortName, pickClubs, searchClubs, shortName } from "../src/lib/clubs.ts";
 
 // Die 18 Vereine der Bundesliga 2026/27
 const BUNDESLIGA = Object.entries({
@@ -34,4 +34,9 @@ test("Die Suche findet, was auf den Kacheln steht", () => {
   assert.deepEqual(found("inter milan"), ["inter-milan"]);
   assert.deepEqual(found("strassburg"), ["rc-strasbourg"]);
   assert.deepEqual(found("muenchen"), ["fc-bayern-münchen"]);
+});
+
+test("Schnellwahl behält die Reihenfolge und überspringt, was in den Daten fehlt", () => {
+  const clubs = [{ slug: "b" }, { slug: "a" }] as Club[];
+  assert.deepEqual(pickClubs(clubs, ["a", "fehlt", "b"]).map(({ slug }) => slug), ["a", "b"]);
 });
