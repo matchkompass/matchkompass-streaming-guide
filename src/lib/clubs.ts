@@ -42,7 +42,8 @@ const SHORT_NAMES: Record<string, string> = {
   "deportivo-alavés": "Alavés", "deportivo-la-coruna": "La Coruña", "rc-celta-de-vigo": "Celta Vigo",
   "paris-saint-germain": "Paris Saint-Germain", "paris-fc": "Paris FC", "olympique-de-marseille": "Marseille",
   "olympique-lyonnais": "Lyon", "stade-brestois": "Brest", "stade-rennais": "Rennes", "stade-de-reims": "Reims",
-  "inter-milan": "Inter Mailand", "ac-milan": "AC Mailand", "psv-eindhoven": "PSV Eindhoven",
+  "inter-milan": "Inter Mailand", "as-roma": "AS Rom", "ssc-napoli": "Neapel", "torino-fc": "Turin", "venezia-fc": "Venedig",
+  "ogc-nice": "Nizza", "rc-strasbourg": "Straßburg", "ac-milan": "AC Mailand", "psv-eindhoven": "PSV Eindhoven",
   "los-angeles-fc": "Los Angeles FC", "st-louis-city-sc": "St. Louis", "san-jose-earthquakes": "San José",
   "new-england-revolution": "New England", "vancouver-whitecaps": "Vancouver", "minnesota-united-fc": "Minnesota",
   "seattle-sounders-fc": "Seattle", "portland-timbers": "Portland", "philadelphia-union": "Philadelphia",
@@ -85,7 +86,8 @@ export const searchClubs = (clubs: Club[], query: string): Club[] => {
   return clubs
     .map(club => {
       const name = club.name ?? "";
-      const text = ` ${plain(name)} ${plain(spelledOut(name))} ${NICKNAMES[name] ?? ""}`;
+      const names = `${name} ${shortName(club)}`;
+      const text = ` ${plain(names)} ${plain(spelledOut(names))} ${NICKNAMES[name] ?? ""}`;
       return { club, rank: text.includes(` ${term}`) ? 0 : text.includes(term) ? 1 : 2 };
     })
     .filter(({ rank }) => rank < 2)

@@ -17,7 +17,7 @@ spvgg-greuther-fürth gw SGF, eintracht-braunschweig yb EBS, arminia-bielefeld b
 msv-duisburg bw MSV, ssv-jahn-regensburg rw SSV, fortuna-düsseldorf rw F95, sg-sonnenhof-grossaspach rk SGS, sc-preußen-münster gk PRM, tsv-havelse rw,
 1-fc-saarbrücken bk FCS, hansa-rostock bw HRO, fc-viktoria-köln rk, sc-verl kw SCV, rot-weiss-essen rw RWE, sv-wehen-wiesbaden rk WIE,
 fc-ingolstadt-04 rk FCI, alemannia-aachen yk AAC, vfb-stuttgart-ii wr VFB, waldhof-mannheim bk WAL, tsg-1899-hoffenheim-ii bw TSG, fortuna-koeln rw FOK,
-sv-meppen bw SVM, wuerzburger-kickers rw FWK, ssv-ulm-1846 kw, tsv-1860-münchen hw M60, fc-erzgebirge-aue pw, borussia-dortmund-ii yk BVB,
+sv-meppen bw SVM, wuerzburger-kickers rw FWK, ssv-ulm-1846 kw, tsv-1860-münchen hw M60, fc-erzgebirge-aue pw AUE, borussia-dortmund-ii yk BVB,
 hannover-96-ii rk H96, sv-sandhausen kw SVS, spvgg-unterhaching rb UHG,
 liverpool rw, arsenal rw, manchester-city hw MCI, chelsea bw, newcastle-united kw, aston-villa Rh AVL, nottingham-forest rw NFO,
 brighton-and-hove-albion bw BHA, afc-bournemouth rk, brentford rw, fulham wk, crystal-palace br, everton bw, manchester-united rk MUN,

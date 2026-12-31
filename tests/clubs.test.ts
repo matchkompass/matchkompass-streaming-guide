@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Club } from "../src/hooks/useClubs.ts";
 import { clubCode } from "../src/lib/clubColors.ts";
-import { byShortName, shortName } from "../src/lib/clubs.ts";
+import { byShortName, searchClubs, shortName } from "../src/lib/clubs.ts";
 
 // Die 18 Vereine der Bundesliga 2026/27
 const BUNDESLIGA = Object.entries({
@@ -23,4 +23,15 @@ test("Vereine stehen unter ihrem Rufnamen, nicht unter der Vereinsform", () => {
 
 test("Kein Kürzel kommt in der Bundesliga doppelt vor", () => {
   assert.equal(new Set(BUNDESLIGA.map(({ slug }) => clubCode(slug ?? ""))).size, 18);
+});
+
+test("Die Suche findet, was auf den Kacheln steht", () => {
+  const clubs = Object.entries({
+    "inter-milan": "Inter Milan", "manchester-city": "Manchester City", "rc-strasbourg": "RC Strasbourg", "fc-bayern-münchen": "FC Bayern München",
+  }).map(([slug, name]) => ({ slug, name }) as Club);
+  const found = (query: string) => searchClubs(clubs, query).map(({ slug }) => slug);
+  for (const club of clubs) assert.deepEqual(found(shortName(club)), [club.slug]);
+  assert.deepEqual(found("inter milan"), ["inter-milan"]);
+  assert.deepEqual(found("strassburg"), ["rc-strasbourg"]);
+  assert.deepEqual(found("muenchen"), ["fc-bayern-münchen"]);
 });

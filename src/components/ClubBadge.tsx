@@ -9,8 +9,9 @@ const FRAME = "shrink-0 rounded-[15%/22%] shadow-[0_0_0_1px_rgb(17_24_39/0.14)]"
  * Kürzel in Vereinsfarben wie auf der Anzeigetafel, bei Nationalteams die Flagge. Beides im Format 3:2.
  * Vereinslogos sind geschützt, Farben und Kürzel nicht. Mit `plain` fehlt das Kürzel, für sehr kleine Größen.
  */
-const ClubBadge = ({ slug, plain, className = "h-7 w-[2.625rem]" }: { slug: string; plain?: boolean; className?: string }) => {
+const ClubBadge = ({ slug: address, plain, className = "h-7 w-[2.625rem]" }: { slug: string | null; plain?: boolean; className?: string }) => {
   const clip = useId();
+  const slug = address ?? "";
   if (slug in NATIONS) return (
     <svg aria-hidden viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" className={`${FRAME} ${className}`}>
       {COUNTRY_FLAGS[NATIONS[slug]]}
