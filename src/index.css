@@ -188,12 +188,12 @@
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-green-700 px-5 text-sm font-medium text-white transition-colors hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
+    @apply inline-flex min-h-11 items-center justify-center text-center rounded-xl bg-green-700 px-5 text-sm font-medium text-white transition-colors hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
   }
 
   /* Zweiter Knopf neben .btn, und für Listen mit vielen Knöpfen */
   .btn-outline {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-green-700 bg-white px-4 text-sm font-medium text-green-800 transition-colors hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
+    @apply inline-flex min-h-11 items-center justify-center text-center rounded-xl border border-green-700 bg-white px-4 text-sm font-medium text-green-800 transition-colors hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
   }
 
   .chip {

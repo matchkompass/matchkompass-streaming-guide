@@ -83,13 +83,13 @@ const Anbieter = () => {
                 >
                   <div className="flex items-center gap-3 px-5 pt-5 md:items-start md:border-r md:border-gray-100 md:p-6">
                     <ProviderBadge provider={items[0].pkg} />
-                    <h2 id={`${providerAnchor(name)}-name`} className="subheading md:pt-2">{providerLabel(items[0].pkg)}</h2>
+                    <h2 id={`${providerAnchor(name)}-name`} className="heading md:pt-1.5">{providerLabel(items[0].pkg)}</h2>
                   </div>
                   <ul className="divide-y divide-gray-100">
                     {items.map(({ pkg, details }) => (
                       <li key={pkg.streamer_id} className="relative px-5 py-5 transition-colors hover:bg-green-50 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem_9.5rem] lg:gap-6">
                         <div>
-                          <h3 className="subheading">
+                          <h3 className="font-medium text-gray-900">
                             <Link to={`/streaming-provider/${pkg.slug}`} className="underline decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700">
                               {pkg.name}
                             </Link>

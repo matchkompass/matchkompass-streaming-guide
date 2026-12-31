@@ -65,7 +65,7 @@ const Wizard = () => {
                     onChange={changeClubs}
                     leagues={leagues.map(l => l.league_slug).filter(slug => !selectedLeagues.includes(slug))}
                     onSelectLeague={slug => changeLeagues([...selectedLeagues, slug])}
-                    tiles={started ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"}
+                    tiles={started ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 xl:grid-cols-6"}
                     showTiles={!started}
                   />
                 </Step>

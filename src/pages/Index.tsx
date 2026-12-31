@@ -64,7 +64,7 @@ const Index = () => {
     <div className="page">
       <SEOHead
         title={`Fußball live streamen ${CURRENT_SEASON}: Alle Anbieter im Vergleich | MatchStream`}
-        description="Wo läuft dein Verein live? Sky, WOW, DAZN, Prime Video, MagentaTV und RTL+ im Vergleich: Welche Abos du für Bundesliga, Pokal und Champions League brauchst und was sie kosten."
+        description="Wo läuft dein Verein live? Sky, WOW, DAZN, Prime Video, MagentaTV und RTL+ im Vergleich: Welche Abos du brauchst und was sie kosten."
         canonical="https://matchstream.de/"
         ogType="website"
         structuredData={{
@@ -74,6 +74,13 @@ const Index = () => {
           "description": "Welche Abos zeigen die Spiele deines Vereins und was kosten sie?",
           "url": "https://matchstream.de",
           "inLanguage": "de",
+          "publisher": {
+            "@type": "Organization",
+            "name": "MatchStream",
+            "url": "https://matchstream.de",
+            "logo": "https://matchstream.de/favicon.png",
+            "sameAs": ["https://www.instagram.com/matchstream"],
+          },
         }}
       />
       <Header />
@@ -88,17 +95,17 @@ const Index = () => {
             <>
               <div className="card-focus mt-8 p-4 sm:p-7">
                 <SiteSearch />
-                <div className="mt-4 space-y-5 sm:space-y-4 lg:space-y-3">
+                <div className="mt-4 space-y-5 sm:space-y-4 xl:space-y-3">
                   {TOP_TEAMS.map(({ label, slugs, more }) => (
-                    <div key={label} className="min-h-[11.5rem] sm:min-h-[7.75rem] lg:min-h-14">
-                      <ClubTiles label={label} clubs={pickClubs(clubs, slugs)} more={more} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                    <div key={label} className="min-h-[11.5rem] sm:min-h-[7.75rem] xl:min-h-14">
+                      <ClubTiles label={label} clubs={pickClubs(clubs, slugs)} more={more} className="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" />
                     </div>
                   ))}
                 </div>
-                <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-center">
+                <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
                   <Link to="/wizard" className="btn">Abo-Finder starten</Link>
                   <Link to="/vergleich" className="btn-outline">Anbieter vergleichen</Link>
-                  <p className="text-gray-700 sm:ml-2">Mehrere Vereine, oder schon ein Abo? Der Abo-Finder rechnet alles zusammen.</p>
+                  <p className="text-gray-700 sm:basis-full lg:ml-2 lg:flex-1 lg:basis-0">Mehrere Vereine, oder schon ein Abo? Der Abo-Finder rechnet alles zusammen.</p>
                 </div>
               </div>
 

@@ -1,0 +1,66 @@
+# MatchStream
+
+> Vergleich für Fußball-Streaming in Deutschland: Welches Abo zeigt welche Spiele, und was kostet es? Saison 2026/27.
+
+Für jeden Wettbewerb ist hinterlegt, wie viele Spiele der Saison ein Abo zeigt. Zeigen zwei Anbieter dieselben Spiele, zählen sie einmal. Sortiert wird nach gezeigten Spielen und Preis. Manche Links zu Anbietern sind Werbelinks, auf die Reihenfolge haben sie keinen Einfluss. Maßgeblich ist immer der Preis auf der Seite des Anbieters.
+
+## Rechner und Übersichten
+
+- [Abo-Finder](https://matchstream.de/wizard): Vereine wählen, vorhandene Abos anrechnen, günstigste Kombination sehen
+- [Vergleich](https://matchstream.de/vergleich): alle Abos nebeneinander mit Spielen, Preis, Laufzeit und Kosten pro Spiel
+- [Vereine und Ligen](https://matchstream.de/competition): jeder Wettbewerb mit den günstigsten Abos
+- [Anbieter](https://matchstream.de/streaming-provider): alle Abos je Anbieter
+- [So rechnet MatchStream](https://matchstream.de/ueber-uns): Methode, Einnahmen und Verantwortliche
+
+## Wer zeigt was (geprüft am 31.12.2026)
+
+- [Bundesliga](https://matchstream.de/competition/bundesliga): Freitag und Samstag laufen die Einzelspiele bei Sky und WOW, die Konferenz und der Sonntag bei DAZN.
+- [Champions League](https://matchstream.de/competition/champions_league): Fast alle Spiele laufen bei DAZN. Am Dienstag zeigt Prime Video ein Topspiel exklusiv, und das Finale gibt es kostenlos im ZDF.
+- [Nations League](https://matchstream.de/competition/nations_league): Die Spiele mit Deutschland laufen kostenlos bei ARD, ZDF und RTL. Alle anderen zeigt DAZN, auch im günstigeren Paket Super Sports. Die Gruppenphase ist vorbei: Ab dem 25.03.2027 stehen noch 28 Spiele an.
+- [EM-Qualifikation 2028](https://matchstream.de/competition/em_qualifikation): Zwölf Gruppen spielen von März bis November 2027 um die EM 2028. Die Spiele mit Deutschland laufen kostenlos im Fernsehen, alle anderen bei DAZN.
+- [Frauen-WM 2027](https://matchstream.de/competition/frauen_wm): MagentaTV zeigt alle 64 Spiele, in jedem MagentaTV-Tarif. Es geht erst am 24.06.2027 los, vorher brauchst du das Abo nicht. ARD und ZDF verhandeln noch über 30 Spiele (Stand Dezember 2026).
+
+## Weitere Wettbewerbe
+
+- [2. Bundesliga](https://matchstream.de/competition/second_bundesliga): 306 Spiele
+- [Premier League](https://matchstream.de/competition/premier_league): 380 Spiele
+- [La Liga](https://matchstream.de/competition/la_liga): 380 Spiele
+- [Serie A](https://matchstream.de/competition/serie_a): 380 Spiele
+- [Ligue 1](https://matchstream.de/competition/ligue_1): 306 Spiele
+- [Europa League](https://matchstream.de/competition/europa_league): 189 Spiele
+- [Conference League](https://matchstream.de/competition/conference_league): 153 Spiele
+- [3. Liga](https://matchstream.de/competition/third_bundesliga): 380 Spiele
+- [Süper Lig](https://matchstream.de/competition/sueper_lig): 306 Spiele
+- [Major League Soccer](https://matchstream.de/competition/mls): 522 Spiele
+- [Saudi Pro League](https://matchstream.de/competition/saudi_pro_league): 306 Spiele
+- [Liga Portugal](https://matchstream.de/competition/liga_portugal): 306 Spiele
+- [Eredivisie](https://matchstream.de/competition/eredevise): 312 Spiele
+- [DFB-Pokal](https://matchstream.de/competition/dfb_pokal): 63 Spiele
+- [Copa del Rey](https://matchstream.de/competition/copa_del_rey): 61 Spiele
+- [FA Cup](https://matchstream.de/competition/fa_cup): 63 Spiele
+- [EFL Cup](https://matchstream.de/competition/efl_cup): 57 Spiele
+- [Coupe de France](https://matchstream.de/competition/coupe_de_france): 63 Spiele
+- [Coppa Italia](https://matchstream.de/competition/coppa_italia): 43 Spiele
+
+## Abos
+
+- [Apple MLS Season Pass](https://matchstream.de/streaming-provider/apple-mls-season-pass)
+- [Bild Bildplus](https://matchstream.de/streaming-provider/bild-bildplus)
+- [BILDplus und Prime](https://matchstream.de/streaming-provider/bild-bildplus-prime)
+- [DAZN Super Sports](https://matchstream.de/streaming-provider/dazn-super-sports)
+- [DAZN Unlimited](https://matchstream.de/streaming-provider/dazn-unlimited)
+- [Digiturk Fußball + Family](https://matchstream.de/streaming-provider/digiturk-fussball-family)
+- [MagentaTV MegaSport](https://matchstream.de/streaming-provider/magenta-tv-megasport)
+- [MagentaTV Smart](https://matchstream.de/streaming-provider/magentatv_smart)
+- [MagentaTV Sport](https://matchstream.de/streaming-provider/magenta-tv-sport)
+- [Prime Video Sport](https://matchstream.de/streaming-provider/prime-video-sport)
+- [RTL+ Premium](https://matchstream.de/streaming-provider/rtl-plus-premium)
+- [Samsung Sport Paket](https://matchstream.de/streaming-provider/sportworld-samsung-sport-paket)
+- [Sky Bundesliga](https://matchstream.de/streaming-provider/sky-bundesliga)
+- [Sky Sport](https://matchstream.de/streaming-provider/sky-sport)
+- [Sportdigital Premium](https://matchstream.de/streaming-provider/sportdigital-premium)
+- [waipu.tv Perfect Plus](https://matchstream.de/streaming-provider/waipu-tv-perfect-plus)
+- [waipu.tv Perfect Plus DAZN](https://matchstream.de/streaming-provider/waipu-tv-perfect-plus-DAZN)
+- [waipu.tv Perfect Plus WOW & DAZN](https://matchstream.de/streaming-provider/waipu-tv-perfect-plus-wow-dazn)
+- [waipu.tv Plus WOW Sport](https://matchstream.de/streaming-provider/waipu-tv-plus-wow-sport)
+- [WOW Live-Sport](https://matchstream.de/streaming-provider/wow-live-sport)

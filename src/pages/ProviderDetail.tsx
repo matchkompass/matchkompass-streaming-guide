@@ -42,7 +42,7 @@ const ProviderDetail = () => {
           title={`${provider.name}: Fußball-Ligen, Preise & Laufzeit | MatchStream`}
           description={[
             names.length > 0 && `${provider.name} zeigt ${CURRENT_SEASON} ${names.length > 4 ? `unter anderem ${list(names.slice(0, 4))}` : list(names)}.`,
-            price && `Preis ab ${formatEuro(price)} im Monat, mit Zahl der Spiele je Wettbewerb.`,
+            price && `Preis ab ${formatEuro(price)} im Monat.`,
           ].filter(Boolean).join(" ") || `${provider.name} bei MatchStream.`}
           canonical={`https://matchstream.de/streaming-provider/${provider.slug}`}
           breadcrumbs={[{ name: "Streaming-Anbieter", path: "/streaming-provider" }, { name: provider.name, path: `/streaming-provider/${provider.slug}` }]}

@@ -49,8 +49,8 @@ const Leagues = () => {
             <>
               <div className="card-focus mt-7 p-4 sm:p-7">
                 <SiteSearch />
-                <div className="mt-4 min-h-[35.5rem] sm:min-h-[24.75rem] lg:min-h-[12rem]">
-                  <ClubTiles label="Vereine der Bundesliga" clubs={byShortName(clubs.filter(club => club.bundesliga))} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                <div className="mt-4 min-h-[35.5rem] sm:min-h-[24.75rem] xl:min-h-[12rem]">
+                  <ClubTiles label="Vereine der Bundesliga" clubs={byShortName(clubs.filter(club => club.bundesliga))} className="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" />
                 </div>
               </div>
               {nations.length > 0 && (

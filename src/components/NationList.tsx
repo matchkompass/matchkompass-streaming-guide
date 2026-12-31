@@ -9,7 +9,7 @@ const NationList = ({ nations, label }: { nations: Club[]; label: string }) => (
       <li key={club_id} className="break-inside-avoid">
         <Link to={`/club/${slug}`} className="group flex min-h-11 items-center gap-2.5 rounded-lg font-medium text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
           <ClubBadge slug={slug ?? ""} className="h-[1.125rem] w-[1.6875rem]" />
-          <span className="min-w-0 leading-tight group-hover:text-green-800 group-hover:underline">{name}</span>
+          <span className="min-w-0 leading-tight [hyphens:auto] group-hover:text-green-800 group-hover:underline">{name}</span>
         </Link>
       </li>
     ))}

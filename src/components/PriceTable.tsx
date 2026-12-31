@@ -51,12 +51,12 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
         <div key={name ?? ""} className="mt-5">
           {name && <h3 className="mb-3 mt-10 subheading">{name}</h3>}
           <div className="card overflow-hidden">
-            <table className="w-full text-left" aria-label={name}>
+            <table className="w-full table-fixed text-left sm:table-auto" aria-label={name}>
               <thead className="bg-gray-50 text-sm text-gray-600">
                 <tr>
                   <th scope="col" className="py-2.5 pl-4 pr-4 font-medium sm:w-60 sm:pl-6">Wettbewerb</th>
                   <th scope="col" className="hidden py-2.5 pr-4 font-medium sm:table-cell">Günstigste Abos für alle Spiele</th>
-                  <th scope="col" className="w-36 py-2.5 pr-4 text-right font-medium sm:w-28 sm:pr-6">Im Monat</th>
+                  <th scope="col" className="w-[8.5rem] py-2.5 pr-4 min-[360px]:w-36 text-right font-medium sm:w-28 sm:pr-6">Im Monat</th>
                   <th scope="col" className="hidden w-52 py-2.5 pr-6 font-medium lg:table-cell">Zum Abo</th>
                 </tr>
               </thead>
@@ -73,7 +73,7 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
                       <th scope="row" className="py-4 pl-4 pr-4 font-normal sm:pl-6">
                         <Link
                           to={`/competition/${slug}${billing === "yearly" ? "?laufzeit=12" : ""}`}
-                          className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700"
+                          className="font-medium text-gray-900 underline [hyphens:auto] decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700"
                         >
                           <LeagueName slug={slug} />
                         </Link>
@@ -87,7 +87,7 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
                       <td className="whitespace-nowrap py-4 pr-4 price text-right sm:pr-6">{best && (
                         <>
                           {formatEuro(best.price)}
-                          <OfferButtons packages={best.packages} className="relative z-10 mt-2.5 flex-col text-center sm:hidden [&_a]:px-2" />
+                          <OfferButtons packages={best.packages} className="relative z-10 mt-2.5 flex-col text-center sm:hidden [&_a]:px-1.5" />
                         </>
                       )}</td>
                       <td className="hidden py-3 pr-6 lg:table-cell">{best && <OfferButtons packages={best.packages} className="relative z-10 flex-col" />}</td>

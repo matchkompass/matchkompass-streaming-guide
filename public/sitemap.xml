@@ -7,31 +7,30 @@
   <url><loc>https://matchstream.de/streaming-provider</loc></url>
   <url><loc>https://matchstream.de/deals</loc></url>
   <url><loc>https://matchstream.de/ueber-uns</loc></url>
-  <url><loc>https://matchstream.de/competition/la_liga</loc></url>
-  <url><loc>https://matchstream.de/competition/mls</loc></url>
-  <url><loc>https://matchstream.de/competition/saudi_pro_league</loc></url>
-  <url><loc>https://matchstream.de/competition/liga_portugal</loc></url>
-  <url><loc>https://matchstream.de/competition/coupe_de_france</loc></url>
-  <url><loc>https://matchstream.de/competition/serie_a</loc></url>
-  <url><loc>https://matchstream.de/competition/coppa_italia</loc></url>
-  <url><loc>https://matchstream.de/competition/premier_league</loc></url>
-  <url><loc>https://matchstream.de/competition/fa_cup</loc></url>
-  <url><loc>https://matchstream.de/competition/efl_cup</loc></url>
-  <url><loc>https://matchstream.de/competition/copa_del_rey</loc></url>
-  <url><loc>https://matchstream.de/competition/eredevise</loc></url>
-  <url><loc>https://matchstream.de/competition/dfb_pokal</loc></url>
-  <url><loc>https://matchstream.de/competition/ligue_1</loc></url>
-  <url><loc>https://matchstream.de/competition/bundesliga</loc></url>
+  <url><loc>https://matchstream.de/competition/bundesliga</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://matchstream.de/competition/champions_league</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://matchstream.de/competition/second_bundesliga</loc></url>
-  <url><loc>https://matchstream.de/competition/sueper_lig</loc></url>
-  <url><loc>https://matchstream.de/competition/champions_league</loc></url>
-  <url><loc>https://matchstream.de/competition/nations_league</loc></url>
-  <url><loc>https://matchstream.de/competition/em_qualifikation</loc></url>
-  <url><loc>https://matchstream.de/competition/frauen_wm</loc></url>
+  <url><loc>https://matchstream.de/competition/premier_league</loc></url>
+  <url><loc>https://matchstream.de/competition/la_liga</loc></url>
+  <url><loc>https://matchstream.de/competition/serie_a</loc></url>
+  <url><loc>https://matchstream.de/competition/ligue_1</loc></url>
   <url><loc>https://matchstream.de/competition/europa_league</loc></url>
   <url><loc>https://matchstream.de/competition/conference_league</loc></url>
   <url><loc>https://matchstream.de/competition/third_bundesliga</loc></url>
-  <url><loc>https://matchstream.de/competition/club_world_cup</loc></url>
+  <url><loc>https://matchstream.de/competition/sueper_lig</loc></url>
+  <url><loc>https://matchstream.de/competition/nations_league</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://matchstream.de/competition/mls</loc></url>
+  <url><loc>https://matchstream.de/competition/em_qualifikation</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://matchstream.de/competition/saudi_pro_league</loc></url>
+  <url><loc>https://matchstream.de/competition/frauen_wm</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://matchstream.de/competition/liga_portugal</loc></url>
+  <url><loc>https://matchstream.de/competition/eredevise</loc></url>
+  <url><loc>https://matchstream.de/competition/dfb_pokal</loc></url>
+  <url><loc>https://matchstream.de/competition/copa_del_rey</loc></url>
+  <url><loc>https://matchstream.de/competition/fa_cup</loc></url>
+  <url><loc>https://matchstream.de/competition/efl_cup</loc></url>
+  <url><loc>https://matchstream.de/competition/coupe_de_france</loc></url>
+  <url><loc>https://matchstream.de/competition/coppa_italia</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/sportdigital-premium</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/sportworld-samsung-sport-paket</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/bild-bildplus</loc></url>

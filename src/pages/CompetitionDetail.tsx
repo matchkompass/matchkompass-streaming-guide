@@ -63,9 +63,10 @@ const CompetitionDetail = () => {
           description={channels
             ? `${titled}: Welches Spiel läuft wo? Sendeplan für ${channels}, alle Abos mit Preis und was es kostenlos im Fernsehen gibt.`
             : guide ? `${titled}: Wer zeigt welche Spiele live? Sender, Termine, was kostenlos im Fernsehen läuft und alle Abos mit Preis.`
-            : playing ? `Wer zeigt ${titled} live? ${intro} Alle Abos mit Preis und Zahl der Spiele.`
+            : playing ? `Wer zeigt ${titled} live? ${intro} Alle Abos mit Preis.`
             : `${name}: ${intro} Übersicht über Vereine und Anbieter.`}
           canonical={`https://matchstream.de/competition/${league.league_slug}`}
+          noindex={!playing}
           breadcrumbs={[{ name: "Vereine & Ligen", path: "/competition" }, { name, path: `/competition/${league.league_slug}` }]}
           structuredData={{
             "@context": "https://schema.org",
@@ -145,7 +146,7 @@ const CompetitionDetail = () => {
                   <h2 id="vereine" className={H2}>{teams}: {name}</h2>
                   {national
                     ? <NationList label={`${teams}: ${name}`} nations={participants} />
-                    : <ClubTiles label={`${teams}: ${name}`} clubs={byShortName(participants)} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />}
+                    : <ClubTiles label={`${teams}: ${name}`} clubs={byShortName(participants)} className="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" />}
                 </section>
               )}
               {guide && (

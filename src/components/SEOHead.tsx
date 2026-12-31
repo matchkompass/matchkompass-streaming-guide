@@ -37,8 +37,11 @@ const setMeta = (attribute: 'name' | 'property', key: string, content: string) =
   meta.setAttribute('content', content);
 };
 
+// Google zeigt rund 60 Zeichen. Den Seitennamen nennt es im Treffer ohnehin, er fällt bei langen Titeln weg.
+const shorten = (title: string) => title.length > 60 ? title.replace(/ \| MatchStream$/, '') : title;
+
 const SEOHead = ({
-  title = 'Fußball live streamen: Alle Anbieter im Vergleich | MatchStream',
+  title: fullTitle = 'Fußball live streamen: Alle Anbieter im Vergleich | MatchStream',
   description = 'Welcher Anbieter zeigt welche Fußballspiele? Vergleiche Sky, WOW, DAZN, Prime Video und weitere Dienste nach Wettbewerben und Preis.',
   canonical,
   keywords,
@@ -48,6 +51,7 @@ const SEOHead = ({
   structuredData,
   breadcrumbs,
 }: SEOHeadProps) => {
+  const title = shorten(fullTitle);
   // Ohne eigene Angabe zählt die Adresse ohne Parameter; Umlaute immer kodiert
   const canonicalUrl = encodeUrl(canonical || `${SITE_URL}${window.location.pathname}`);
   const image = ogImage ? new URL(ogImage, SITE_URL).href : DEFAULT_IMAGE;

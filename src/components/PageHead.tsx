@@ -29,9 +29,10 @@ const PageHead = ({ title, intro, breadcrumb, badge, large, children }: PageHead
     </svg>
     <div className={`wrap relative ${breadcrumb ? "pt-5" : large ? "pt-10 md:pt-14" : "pt-8 md:pt-10"}`}>
       {breadcrumb && <AppBreadcrumb items={breadcrumb} />}
-      <div className={`flex items-center gap-4 md:gap-5 ${breadcrumb ? "pt-3" : ""}`}>
+      {/* Passt ein langer Name nicht neben das Zeichen, rutscht er darunter */}
+      <div className={`flex flex-wrap items-center gap-x-4 gap-y-3 md:gap-x-5 ${breadcrumb ? "pt-3" : ""}`}>
         {badge}
-        <h1 className={`text-balance ${large ? "title-xl" : "title"}`}>{title}</h1>
+        <h1 className={`min-w-min flex-1 text-balance ${large ? "title-xl" : "title"}`}>{title}</h1>
       </div>
       {intro && <p className="mt-3 max-w-2xl text-pretty text-lg text-gray-700">{intro}</p>}
       {children}

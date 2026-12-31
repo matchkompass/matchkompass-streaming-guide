@@ -364,26 +364,26 @@ const DetailVergleich = () => {
                 const furtherOffers = otherSports(provider);
 
                 return (
-                  <Card key={provider.streamer_id} className="overflow-hidden border-2 border-gray-100 shadow-sm transition-all hover:shadow-md">
-                    <CardHeader className="pb-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex items-center gap-3">
-                          {provider.logo_url
-                            ? <img src={provider.logo_url} alt="" className="h-11 w-11 shrink-0 rounded-xl object-contain" />
-                            : <ProviderBadge provider={provider} />}
-                          <div>
-                            <h2 className="font-medium leading-snug text-gray-900">{provider.name}</h2>
-                          </div>
-                        </div>
-                        <div className="shrink-0 whitespace-nowrap text-right">
-                          <div className="price leading-tight text-green-700">
-                            {formatEuro(monthlyPrice)}
-                          </div>
-                          <div className="text-xs text-gray-600 font-medium">Pro Monat</div>
-                          {yearlyOnly(provider) && <div className="text-xs text-gray-600">12 Monate Laufzeit</div>}
+                  <Card key={provider.streamer_id} className="overflow-clip border-2 border-gray-100 shadow-sm transition-all hover:shadow-md">
+                    {/* Aufgeklappt ist die Karte oft höher als der Bildschirm, dann bleibt die Titelzeile stehen */}
+                    <div className={`flex items-start justify-between gap-3 bg-white px-4 min-[360px]:px-6 ${isExpanded ? "sticky top-0 z-10 border-b border-gray-100 py-3" : "pt-6"}`}>
+                      <div className="flex min-w-0 items-center gap-3">
+                        {provider.logo_url
+                          ? <img src={provider.logo_url} alt="" className="h-11 w-11 shrink-0 rounded-xl object-contain" />
+                          : <ProviderBadge provider={provider} />}
+                        <div>
+                          <h2 className="font-medium leading-snug text-gray-900">{provider.name}</h2>
                         </div>
                       </div>
-
+                      <div className="shrink-0 whitespace-nowrap text-right">
+                        <div className="price leading-tight text-green-700">
+                          {formatEuro(monthlyPrice)}
+                        </div>
+                        <div className="text-xs text-gray-600 font-medium">Pro Monat</div>
+                        {yearlyOnly(provider) && <div className="text-xs text-gray-600">12 Monate Laufzeit</div>}
+                      </div>
+                    </div>
+                    <CardHeader className={`px-4 pb-4 min-[360px]:px-6 ${isExpanded ? "pt-3" : "pt-1.5"}`}>
                       {requiredNote(provider)}
                       {hasSelection && <div className="pt-2.5">{selectionCoverage(provider)}</div>}
 
@@ -407,7 +407,7 @@ const DetailVergleich = () => {
                       </div>
                     </CardHeader>
 
-                    <CardContent className="pb-4">
+                    <CardContent className="px-4 pb-4 min-[360px]:px-6 [&_a]:scroll-mt-32 [&_button]:scroll-mt-32">
                       <div className="flex gap-2 mb-4">
                         <Button asChild className="flex-1 bg-green-700 hover:bg-green-800 text-white font-medium h-12 shadow-lg active:scale-95 transition-all text-sm"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                         <Button
@@ -521,8 +521,8 @@ const DetailVergleich = () => {
                                         return (
                                           <div key={slug} className="flex items-center justify-between gap-3 text-xs py-2 px-3 bg-white border border-gray-50 rounded-lg shadow-sm">
                                             <span className="text-gray-700 font-medium"><LeagueName slug={slug} /></span>
-                                            <div className="flex items-center gap-2">
-                                              <span className={`font-medium ${shown ? 'text-green-700' : 'text-gray-600'}`}>{text}</span>
+                                            <div className="flex shrink-0 items-center gap-2">
+                                              <span className={`whitespace-nowrap font-medium ${shown ? 'text-green-700' : 'text-gray-600'}`}>{text}</span>
                                               {shown ? (
                                                 <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center">
                                                   <Check aria-hidden className="w-3 h-3 text-green-700 stroke-[4px]" />
