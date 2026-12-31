@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Navigate, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { navItems } from "./nav-items";
 import ClubDetail from "./pages/ClubDetail";
@@ -12,12 +12,31 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+// Wo man auf Seiten mit #abschnitt zuletzt stand, je Eintrag im Verlauf. Nur im Speicher des offenen Tabs.
+const positions = new Map<string, number>();
+
 // Neue Seiten oben beginnen, bei „Zurück“ bleibt die alte Position. Mit #abschnitt dorthin, sobald die Daten da sind.
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const type = useNavigationType();
+  const entry = useRef({ key, type });
+  entry.current = { key, type };
+
+  // Bei #abschnitt springt der Browser nach „Zurück“ zum Abschnitt statt zur alten Stelle, deshalb übernehmen wir das dort
+  useLayoutEffect(() => {
+    window.history.scrollRestoration = hash ? "manual" : "auto";
+    if (!hash) return;
+    const last = positions.get(key);
+    if (last !== undefined) window.scrollTo(0, last);
+    const remember = () => { positions.set(key, window.scrollY); };
+    window.addEventListener("scroll", remember, { passive: true });
+    return () => window.removeEventListener("scroll", remember);
+  }, [hash, key]);
+
+  // Nur bei neuer Seite oder neuem Abschnitt, nicht wenn sich die Auswahl in der Adresse ändert
   useEffect(() => {
     if (hash) {
+      if (positions.has(entry.current.key)) return;
       const started = Date.now();
       const timer = setInterval(() => {
         const target = document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -26,8 +45,8 @@ const ScrollToTop = () => {
       }, 50);
       return () => clearInterval(timer);
     }
-    if (type !== "POP") window.scrollTo(0, 0);
-  }, [pathname, hash, type]);
+    if (entry.current.type !== "POP") window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 };
 
