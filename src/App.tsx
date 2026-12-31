@@ -4,14 +4,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { type QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Navigate, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
+import { positions } from "./lib/positions";
 import { navItems } from "./nav-items";
 import ClubDetail from "./pages/ClubDetail";
 import CompetitionDetail from "./pages/CompetitionDetail";
 import ProviderDetail from "./pages/ProviderDetail";
 import NotFound from "./pages/NotFound";
-
-// Wo man auf Seiten mit #abschnitt zuletzt stand, je Eintrag im Verlauf. Nur im Speicher des offenen Tabs.
-const positions = new Map<string, number>();
 
 // Neue Seiten oben beginnen, bei „Zurück“ bleibt die alte Position. Mit #abschnitt dorthin, sobald die Daten da sind.
 const ScrollToTop = () => {

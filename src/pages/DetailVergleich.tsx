@@ -47,6 +47,14 @@ const LEAGUE_GROUPS = LEAGUE_CLUSTERS.map(({ key, name, leagues }) => ({
   leagues: leagues.map(({ slug }) => slug),
 }));
 
+// Mit der Tastatur darf der Fokus nicht hinter der Anbieterzeile oder der linken Spalte verschwinden
+const keepFocusVisible = ({ target, currentTarget }: React.FocusEvent<HTMLElement>) => {
+  if (target === currentTarget || !target.matches(":focus-visible")) return;
+  target.scrollIntoView({ block: "nearest", inline: "nearest" });
+  const { top } = target.getBoundingClientRect();
+  if (top < 64) window.scrollBy(0, top - 96);
+};
+
 const DetailVergleich = () => {
   const tableRegion = useRef<HTMLDivElement>(null);
   const [pinnedProviders, setPinnedProviders] = useState<number[]>([]);
@@ -71,14 +79,13 @@ const DetailVergleich = () => {
   const filters = useMemo(() => ({ ...otherFilters, leagues: selectedLeagues }), [otherFilters, selectedLeagues]);
   const isMobile = useIsMobile();
 
-  // Preselect all providers after data is loaded
+  // Alle Abos sind vorausgewählt, auch solche, die erst mit den aktuellen Daten dazukommen
+  const known = useRef(filters.providers);
   useEffect(() => {
-    if (providers.length > 0 && filters.providers.length === 0) {
-      setFilters(prev => ({
-        ...prev,
-        providers: providers.map(p => p.streamer_id)
-      }));
-    }
+    const added = providers.map(p => p.streamer_id).filter(id => !known.current.includes(id));
+    if (added.length === 0) return;
+    known.current = [...known.current, ...added];
+    setFilters(prev => ({ ...prev, providers: [...prev.providers, ...added] }));
   }, [providers]);
 
   // Calculate available other sports from providers
@@ -618,7 +625,7 @@ const DetailVergleich = () => {
             {/* Table */}
             {displayProviders.length === 0 ? noResults : <div className="grid w-fit max-w-full grid-cols-1">
             <StickyProviders providers={displayProviders} region={tableRegion} />
-            <div ref={tableRegion} role="region" aria-label="Vergleichstabelle, seitlich verschiebbar" tabIndex={0} className="isolate col-start-1 row-start-1 scroll-pl-44 overflow-auto rounded-2xl border bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700">
+            <div ref={tableRegion} onFocus={keepFocusVisible} role="region" aria-label="Vergleichstabelle, seitlich verschiebbar" tabIndex={0} className="isolate col-start-1 row-start-1 scroll-pl-44 overflow-auto rounded-2xl border bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700">
               <div className="relative">
                 <table>
                   <thead>

@@ -15,7 +15,7 @@ export const dealsQuery = {
 
 export const useDeals = () => {
   const query = useQuery(dealsQuery);
-  return { deals: query.data ?? [], loading: query.isLoading, error: query.error };
+  return { deals: query.data ?? [], loading: query.isLoading, error: query.data ? null : query.error };
 };
 
 export type Deal = ReturnType<typeof useDeals>["deals"][number];

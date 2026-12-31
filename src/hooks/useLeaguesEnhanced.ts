@@ -49,6 +49,7 @@ export const useLeaguesEnhanced = () => {
     leagues: query.data ?? EMPTY,
     leaguesByCountry,
     loading: query.isLoading,
-    error: query.error?.message || null,
+    // Scheitert nur das Auffrischen, bleiben die Daten vom letzten Stand stehen
+    error: query.data ? null : query.error?.message || null,
   };
 };

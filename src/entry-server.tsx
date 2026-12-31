@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import App from "./App";
@@ -7,7 +8,7 @@ import { leaguesQuery } from "./hooks/useLeaguesEnhanced";
 import { providersQuery } from "./hooks/useStreamingEnhanced";
 import { SUPABASE_URL } from "./integrations/supabase/client";
 import { getClubCompetitions } from "./lib/clubs";
-import { createQueryClient, load, QUERIES } from "./lib/queries";
+import { createQueryClient, load, QUERIES, type Snapshot } from "./lib/queries";
 import { llmsText, sitemapXml } from "./lib/siteFiles";
 import { isInSeason } from "./lib/wizard";
 import { navItems } from "./nav-items";
@@ -20,9 +21,11 @@ const DATABASE_ORIGIN = new URL(SUPABASE_URL).origin;
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 // Beides steht in #root und verschwindet, sobald React übernimmt: Bei einem Link mit eigener Auswahl zeigt das fertige HTML
-// noch die Vorauswahl, und am Handy ist es die breite Tabelle. Beides bleibt so lange unsichtbar.
-const UNTIL_READY = `<style>.wait main,.wide-only{visibility:hidden}@media(min-width:768px){.wide-only{visibility:visible}}</style>`
-  + `<script>/[?&](club|league|abo|laufzeit)=/.test(location.search)&&document.getElementById("root").classList.add("wait")</script>`;
+// noch die Vorauswahl, und am Handy ist es die breite Tabelle. Beides bleibt so lange unsichtbar, aber nur mit JavaScript
+// und höchstens 6 Sekunden: Kommt das Programm nie an, ist die Vorauswahl besser als eine leere Seite.
+// Bis dahin sammelt das Skript, was jemand antippt. main.tsx holt es nach.
+const UNTIL_READY = `<style>.wait main,.early .wide-only{visibility:hidden}@media(min-width:768px){.early:not(.wait) .wide-only{visibility:visible}}</style>`
+  + `<script>(function(r,c){r.early=[];["click","input"].forEach(function(t){r.addEventListener(t,function(e){r.early&&r.early.push(e)})});c=r.classList;c.add("early");/[?&](club|league|abo|laufzeit)=/.test(location.search)&&c.add("wait");setTimeout(function(){c.remove("early","wait")},6000)})(document.getElementById("root"))</script>`;
 
 /** Alle Dateien der fertigen Seite: Pfad → Inhalt */
 export const prerender = async (template: string) => {
@@ -33,7 +36,11 @@ export const prerender = async (template: string) => {
   // Lieber kein neuer Stand als einer mit leeren Seiten
   if (!clubs.length || !leagues.length || !providers.length) throw new Error("Vereine, Wettbewerbe oder Abos sind leer");
 
-  // Merkt sich, welche Abfragen eine Seite braucht, damit der Browser genau diese lädt
+  const snapshot: Snapshot = { updatedAt: Date.now(), queries: QUERIES.map(({ queryKey }) => [queryKey, client.getQueryData(queryKey)]) };
+  const content = JSON.stringify(snapshot.queries);
+  const snapshotFile = `assets/stand-${createHash("sha256").update(content).digest("hex").slice(0, 10)}.json`;
+
+  // Nur Seiten mit Daten brauchen den Stand
   const used = new Set<string>();
   const cache = client.getQueryCache();
   const build = cache.build.bind(cache);
@@ -50,6 +57,7 @@ export const prerender = async (template: string) => {
     if (!head) throw new Error(`${path} hat keine Kopfdaten`);
     if (/werden geladen|wird geladen/.test(body)) throw new Error(`${path} ist nicht fertig gerendert`);
     const tags = [
+      used.size > 0 && `<link rel="preload" href="/${snapshotFile}" as="fetch" crossorigin />`,
       used.size > 0 && `<link rel="preconnect" href="${DATABASE_ORIGIN}" crossorigin />`,
       `<title>${escape(head.title)}</title>`,
       ...head.metas.filter(([, , content]) => content).map(([attribute, key, content]) => `<meta ${attribute}="${key}" content="${escape(content ?? "")}" />`),
@@ -60,8 +68,10 @@ export const prerender = async (template: string) => {
     const html = template
       .replace(/\n\s*<title>.*?<\/title>/s, "")
       .replace(/\n\s*<meta (?:name|property)="([^"]+)"[^>]*>/g, (tag, key) => keys.has(key) ? "" : tag)
+      // Ohne „async“ springt der Browser bei #abschnitt erst, wenn das ganze Programm geladen ist
+      .replace('<script type="module"', '<script type="module" async')
       .replace("</head>", () => `  ${tags.join("\n    ")}\n  </head>`)
-      .replace('<div id="root"></div>', () => `<div id="root" data-queries="${[...used].join(" ")}">${UNTIL_READY}${body}</div>`);
+      .replace('<div id="root"></div>', () => `<div id="root"${used.size > 0 ? ` data-snapshot="/${snapshotFile}"` : ""}>${UNTIL_READY}${body}</div>`);
     return { html, noindex: head.noindex };
   };
 
@@ -73,7 +83,7 @@ export const prerender = async (template: string) => {
     ...clubs.filter(({ slug }) => slug).map(({ slug }) => `/club/${slug}`),
   ])];
   const idle = new Set(clubs.filter(club => !getClubCompetitions(club).length).map(({ slug }) => `/club/${slug}`));
-  const files = new Map<string, string>();
+  const files = new Map([[snapshotFile, JSON.stringify(snapshot)]]);
   const listed: string[] = [];
   for (const path of paths) {
     const { html, noindex } = page(path);
