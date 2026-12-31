@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { Download, Pin, X, Check, TrendingUp, Users, Shield, Sparkles, CreditCard, Monitor, Trophy, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -15,6 +15,7 @@ import type { StreamingProviderEnhanced } from "@/hooks/useStreamingEnhanced";
 import { useIsMobile } from "@/hooks/use-mobile";
 import HorizontalFilterBar, { HorizontalFilterBarFilters } from "@/components/comparison/HorizontalFilterBar";
 import ComparisonSearch from "@/components/comparison/ComparisonSearch";
+import StickyProviders from "@/components/comparison/StickyProviders";
 import DataError from "@/components/DataError";
 import DealsSection from "@/components/DealsSection";
 import FreeTvNote from "@/components/FreeTvNote";
@@ -46,6 +47,7 @@ const LEAGUE_GROUPS = LEAGUE_CLUSTERS.map(({ key, name, leagues }) => ({
 }));
 
 const DetailVergleich = () => {
+  const tableRegion = useRef<HTMLDivElement>(null);
   const [pinnedProviders, setPinnedProviders] = useState<number[]>([]);
   const [expandedProvider, setExpandedProvider] = useState<number | null>(null);
   const [activeTabs, setActiveTabs] = useState<{ [key: number]: string }>({});
@@ -610,12 +612,14 @@ const DetailVergleich = () => {
           /* Desktop View - Table layout with horizontal filter bar */
           <div className="flex flex-col gap-4">
             {/* Table */}
-            {displayProviders.length === 0 ? noResults : <div role="region" aria-label="Vergleichstabelle, seitlich verschiebbar" tabIndex={0} className="w-fit max-w-full overflow-auto rounded-2xl border bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700">
+            {displayProviders.length === 0 ? noResults : <div className="grid w-fit max-w-full grid-cols-1">
+            <StickyProviders providers={displayProviders} region={tableRegion} />
+            <div ref={tableRegion} role="region" aria-label="Vergleichstabelle, seitlich verschiebbar" tabIndex={0} className="isolate col-start-1 row-start-1 overflow-auto rounded-2xl border bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700">
               <div className="relative">
                 <table>
                   <thead>
                     {/* Provider Logo/Name Row */}
-                    <tr className="border-b sticky top-0 bg-white z-20">
+                    <tr className="border-b bg-white">
                       <td className="w-40 p-3 bg-gray-50 border-r sticky left-0 z-30"></td>
                       {displayProviders.map(provider => {
                         const isPinned = pinnedProviders.includes(provider.streamer_id);
@@ -641,12 +645,12 @@ const DetailVergleich = () => {
                       })}
                     </tr>
                     {/* Jetzt abonnieren Button Row */}
-                    <tr className="border-b sticky top-[73px] bg-white z-20">
+                    <tr className="border-b bg-white">
                       <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-30">Zum Abo</th>
                       {displayProviders.map(provider => (
                         <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0 bg-white">
                           {provider.affiliate_url && (
-                            <Button asChild className="w-full bg-green-700 hover:bg-green-800 text-white text-sm py-2"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
+                            <Button asChild className="w-full scroll-mt-24 bg-green-700 hover:bg-green-800 text-white text-sm py-2"><a href={provider.affiliate_url} target="_blank" rel="sponsored nofollow noopener">Zu {providerLabel(provider)}*</a></Button>
                           )}
                         </td>
                       ))}
@@ -816,6 +820,7 @@ const DetailVergleich = () => {
                   </tbody>
                 </table>
               </div>
+            </div>
             </div>}
           </div>
         )}

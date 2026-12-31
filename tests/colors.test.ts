@@ -7,15 +7,18 @@ test("Anbieterfarben sind auf Weiß lesbar", () => {
   for (const [name, color] of Object.entries(PROVIDER_COLORS)) assert.ok(contrast(color, "#ffffff") >= 4.5, name);
 });
 
-test("Jeder Verein hat zwei verschiedene Farben aus der Palette", () => {
+test("Jedes Kürzel ist auf Weiß lesbar, der Rand hat eine andere Farbe", () => {
   for (const slug of knownClubSlugs) {
-    const [first, second, text] = clubColors(slug);
-    assert.ok(Object.values(PALETTE).includes(first) && Object.values(PALETTE).includes(second), slug);
-    assert.notEqual(first, second, slug);
-    assert.ok(contrast(text, first) >= 4.5, `Kürzel von ${slug} ist nicht lesbar`);
+    const [text, edge] = clubColors(slug);
+    assert.ok(Object.values(PALETTE).includes(text), slug);
+    assert.ok(contrast(text, "#ffffff") >= 4.5, `Kürzel von ${slug} ist nicht lesbar`);
+    assert.notEqual(edge, text, slug);
+    assert.notEqual(edge, PALETTE.w, `Rand von ${slug} ist unsichtbar`);
     assert.match(clubCode(slug), /^[A-Z0-9]{2,3}$/, slug);
   }
-  assert.deepEqual(clubColors("borussia-dortmund"), [PALETTE.y, PALETTE.k, PALETTE.k]);
-  assert.deepEqual(clubColors("fc-bayern-münchen"), [PALETTE.r, PALETTE.n, PALETTE.w]);
-  assert.equal(new Set(clubColors("unbekannt")).size, 3);
+  assert.deepEqual(clubColors("borussia-dortmund"), [PALETTE.k, PALETTE.y]);
+  assert.deepEqual(clubColors("fc-bayern-münchen"), [PALETTE.r, PALETTE.n]);
+  assert.deepEqual(clubColors("vfb-stuttgart"), [PALETTE.k, PALETTE.r]);
+  assert.deepEqual(clubColors("manchester-city"), [PALETTE.k, PALETTE.h]);
+  assert.notEqual(clubColors("unbekannt")[0], clubColors("unbekannt")[1]);
 });

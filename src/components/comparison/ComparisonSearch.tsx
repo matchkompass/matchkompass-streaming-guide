@@ -59,8 +59,8 @@ const ComparisonSearch = ({ clubs, leagues, selectedClubs, clubLeagues, selected
           <ul aria-label="Beliebte Vereine" className={ROW}>
             {pickClubs(clubs, TOP_BUNDESLIGA).map(club => (
               <li key={club.slug}>
-                <button type="button" aria-label={club.name ?? undefined} onClick={() => add(club)} className={chip(false)}>
-                  <ClubBadge plain slug={club.slug} className="h-4 w-6" />
+                <button type="button" title={club.name ?? undefined} onClick={() => add(club)} className={chip(false)}>
+                  <ClubBadge slug={club.slug} className="h-5 w-[1.875rem]" />
                   {shortName(club)}
                 </button>
               </li>

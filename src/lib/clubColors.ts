@@ -1,5 +1,5 @@
-// Je Verein Grundfarbe, Streifen und bei Bedarf die Schriftfarbe, dazu das Kürzel von der Anzeigetafel.
-// Der Streifen darf aus dem Wappen stammen, sonst sehen die vielen rot-weißen Vereine gleich aus.
+// Je Verein Hauptfarbe, Zweitfarbe und bei Bedarf eine dritte, dazu das Kürzel von der Anzeigetafel.
+// Die Zweitfarbe darf aus dem Wappen stammen, sonst sehen die vielen rot-weißen Vereine gleich aus.
 // Ohne Kürzel gelten die ersten drei Buchstaben des Ortes oder Namens aus der Adresse.
 // Die Farben in der Datenbank fehlen bei 180 Vereinen und stimmen zum Teil nicht (Gladbach: #00FF00).
 export const PALETTE: Record<string, string> = {
@@ -66,12 +66,18 @@ export const contrast = (a: string, b: string) => {
   return (light + 0.05) / (dark + 0.05);
 };
 
-/** Grundfarbe, Streifen und lesbare Schriftfarbe. Unbekannte Vereine bekommen ein neutrales Grau. */
-export const clubColors = (slug: string): [ground: string, stripe: string, text: string] => {
-  const [ground, stripe, text] = [...CLUBS[slug]?.colors ?? ""].map(letter => PALETTE[letter]);
-  if (!ground || !stripe) return ["#e5e7eb", "#9ca3af", PALETTE.k];
-  const readable = [text, ground === PALETTE.w ? stripe : PALETTE.w, PALETTE.w, PALETTE.k].find(color => color && contrast(color, ground) >= 4.5);
-  return [ground, stripe, readable ?? PALETTE.k];
+const soften = (hex: string) => `#${[1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.45 + 255 * 0.55).toString(16).padStart(2, "0")).join("")}`;
+
+/**
+ * Farbe des Kürzels und des Rands, beides auf Weiß. Das Kürzel nimmt die erste Vereinsfarbe, die man dort lesen kann,
+ * sonst Schwarz. Der Rand nimmt die andere. Ist die andere Weiß, bleibt die Farbe des Kürzels, nur heller.
+ */
+export const clubColors = (slug: string): [text: string, edge: string] => {
+  const [first, second, third] = [...CLUBS[slug]?.colors ?? ""].map(letter => PALETTE[letter]);
+  if (!first || !second) return ["#4b5563", "#9ca3af"];
+  const visible = [third, first, second].filter(color => color && color !== PALETTE.w);
+  const text = visible.find(color => contrast(color, PALETTE.w) >= 4.5) ?? PALETTE.k;
+  return [text, visible.find(color => color !== text) ?? soften(text)];
 };
 
 // Vereinsformen, die in Kürzel und Kurznamen nichts verloren haben

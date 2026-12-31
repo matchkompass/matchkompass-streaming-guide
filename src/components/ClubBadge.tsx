@@ -1,31 +1,23 @@
-import { useId } from "react";
 import { COUNTRY_FLAGS } from "@/components/countryFlags";
 import { clubCode, clubColors } from "@/lib/clubColors";
 import { NATIONS } from "@/lib/nations";
 
-const FRAME = "shrink-0 rounded-[15%/22%] shadow-[0_0_0_1px_rgb(17_24_39/0.14)]";
-
 /**
- * Kürzel in Vereinsfarben wie auf der Anzeigetafel, bei Nationalteams die Flagge. Beides im Format 3:2.
- * Vereinslogos sind geschützt, Farben und Kürzel nicht. Mit `plain` fehlt das Kürzel, für sehr kleine Größen.
+ * Kürzel wie auf der Anzeigetafel, umrandet in der Zweitfarbe des Vereins, bei Nationalteams die Flagge. Beides im Format 3:2.
+ * Vereinslogos sind geschützt, Farben und Kürzel nicht.
  */
-const ClubBadge = ({ slug: address, plain, className = "h-7 w-[2.625rem]" }: { slug: string | null; plain?: boolean; className?: string }) => {
-  const clip = useId();
+const ClubBadge = ({ slug: address, className = "h-7 w-[2.625rem]" }: { slug: string | null; className?: string }) => {
   const slug = address ?? "";
   if (slug in NATIONS) return (
-    <svg aria-hidden viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" className={`${FRAME} ${className}`}>
+    <svg aria-hidden viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" className={`shrink-0 rounded-[15%/22%] shadow-[0_0_0_1px_rgb(17_24_39/0.14)] ${className}`}>
       {COUNTRY_FLAGS[NATIONS[slug]]}
     </svg>
   );
-  const [ground, stripe, text] = clubColors(slug);
+  const [text, edge] = clubColors(slug);
   return (
-    <svg aria-hidden viewBox="0 0 42 28" className={`${FRAME} ${className}`}>
-      <clipPath id={clip}><rect width="42" height="28" rx="6" /></clipPath>
-      <g clipPath={`url(#${clip})`}>
-        <rect width="42" height="28" fill={ground} />
-        <rect y={plain ? 18 : 23} width="42" height="10" fill={stripe} />
-      </g>
-      {!plain && <text x="21" y="16.800" textAnchor="middle" fill={text} fontSize="14" fontWeight="700">{clubCode(slug)}</text>}
+    <svg aria-hidden viewBox="0 0 42 28" className={`shrink-0 ${className}`}>
+      <rect x="1" y="1" width="40" height="26" rx="6" fill="#fff" stroke={edge} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      <text x="21" y="18.9" textAnchor="middle" fill={text} fontSize="13.5" fontWeight="600">{clubCode(slug)}</text>
     </svg>
   );
 };
