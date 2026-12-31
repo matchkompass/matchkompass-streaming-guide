@@ -25,6 +25,9 @@
   <url><loc>https://matchstream.de/competition/second_bundesliga</loc></url>
   <url><loc>https://matchstream.de/competition/sueper_lig</loc></url>
   <url><loc>https://matchstream.de/competition/champions_league</loc></url>
+  <url><loc>https://matchstream.de/competition/nations_league</loc></url>
+  <url><loc>https://matchstream.de/competition/em_qualifikation</loc></url>
+  <url><loc>https://matchstream.de/competition/frauen_wm</loc></url>
   <url><loc>https://matchstream.de/competition/europa_league</loc></url>
   <url><loc>https://matchstream.de/competition/conference_league</loc></url>
   <url><loc>https://matchstream.de/competition/third_bundesliga</loc></url>
@@ -32,23 +35,56 @@
   <url><loc>https://matchstream.de/streaming-provider/sportdigital-premium</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/sportworld-samsung-sport-paket</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/bild-bildplus</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/magentatv_smart</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/rtl-plus-premium</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/wow-live-sport</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/waipu-tv-perfect-plus</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/apple-mls-season-pass</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/wow-live-sport</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/rtl-plus-premium</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/magentatv_smart</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/digiturk-fussball-family</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/magenta-tv-sport</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/sky-sport</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/sky-bundesliga</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/sky-sport</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/waipu-tv-plus-wow-sport</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/prime-video-sport</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/bild-bildplus-prime</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/magenta-tv-megasport</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/waipu-tv-perfect-plus-DAZN</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/dazn-super-sports</loc></url>
-  <url><loc>https://matchstream.de/streaming-provider/dazn-unlimited</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/prime-video-sport</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/magenta-tv-megasport</loc></url>
   <url><loc>https://matchstream.de/streaming-provider/waipu-tv-perfect-plus-wow-dazn</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/dazn-unlimited</loc></url>
+  <url><loc>https://matchstream.de/streaming-provider/dazn-super-sports</loc></url>
+  <url><loc>https://matchstream.de/club/deutschland</loc></url>
+  <url><loc>https://matchstream.de/club/frankreich</loc></url>
+  <url><loc>https://matchstream.de/club/belgien</loc></url>
+  <url><loc>https://matchstream.de/club/italien</loc></url>
+  <url><loc>https://matchstream.de/club/t%C3%BCrkei</loc></url>
+  <url><loc>https://matchstream.de/club/niederlande</loc></url>
+  <url><loc>https://matchstream.de/club/griechenland</loc></url>
+  <url><loc>https://matchstream.de/club/serbien</loc></url>
+  <url><loc>https://matchstream.de/club/england</loc></url>
+  <url><loc>https://matchstream.de/club/spanien</loc></url>
+  <url><loc>https://matchstream.de/club/kroatien</loc></url>
+  <url><loc>https://matchstream.de/club/tschechien</loc></url>
+  <url><loc>https://matchstream.de/club/portugal</loc></url>
+  <url><loc>https://matchstream.de/club/norwegen</loc></url>
+  <url><loc>https://matchstream.de/club/d%C3%A4nemark</loc></url>
+  <url><loc>https://matchstream.de/club/wales</loc></url>
+  <url><loc>https://matchstream.de/club/schweiz</loc></url>
+  <url><loc>https://matchstream.de/club/slowenien</loc></url>
+  <url><loc>https://matchstream.de/club/schottland</loc></url>
+  <url><loc>https://matchstream.de/club/nordmazedonien</loc></url>
+  <url><loc>https://matchstream.de/club/nordirland</loc></url>
+  <url><loc>https://matchstream.de/club/ungarn</loc></url>
+  <url><loc>https://matchstream.de/club/ukraine</loc></url>
+  <url><loc>https://matchstream.de/club/georgien</loc></url>
+  <url><loc>https://matchstream.de/club/%C3%B6sterreich</loc></url>
+  <url><loc>https://matchstream.de/club/irland</loc></url>
+  <url><loc>https://matchstream.de/club/kosovo</loc></url>
+  <url><loc>https://matchstream.de/club/israel</loc></url>
+  <url><loc>https://matchstream.de/club/schweden</loc></url>
+  <url><loc>https://matchstream.de/club/bosnien-herzegowina</loc></url>
+  <url><loc>https://matchstream.de/club/polen</loc></url>
+  <url><loc>https://matchstream.de/club/rum%C3%A4nien</loc></url>
+  <url><loc>https://matchstream.de/club/deutschland-frauen</loc></url>
   <url><loc>https://matchstream.de/club/fc-bayern-m%C3%BCnchen</loc></url>
   <url><loc>https://matchstream.de/club/bayer-04-leverkusen</loc></url>
   <url><loc>https://matchstream.de/club/eintracht-frankfurt</loc></url>
