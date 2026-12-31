@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const SITE_URL = 'https://matchstream.de';
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
-const JSON_LD_ID = 'page-structured-data';
+export const JSON_LD_ID = 'page-structured-data';
 
 interface SEOHeadProps {
   title?: string;
@@ -27,8 +28,17 @@ const encodeUrl = (url: string) => {
   }
 };
 
-const setMeta = (attribute: 'name' | 'property', key: string, content: string) => {
+type Meta = ['name' | 'property', string, string | undefined];
+
+/** Beim Vorrendern gibt es kein document. Der Build liest die Kopfdaten der zuletzt gerenderten Seite hier. */
+export const collected: { head?: { title: string; metas: Meta[]; canonical: string; jsonLd: string; noindex: boolean } } = {};
+
+const setMeta = ([attribute, key, content]: Meta) => {
   let meta = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (!content) {
+    meta?.remove();
+    return;
+  }
   if (!meta) {
     meta = document.createElement('meta');
     meta.setAttribute(attribute, key);
@@ -51,9 +61,10 @@ const SEOHead = ({
   structuredData,
   breadcrumbs,
 }: SEOHeadProps) => {
+  const { pathname } = useLocation();
   const title = shorten(fullTitle);
   // Ohne eigene Angabe zählt die Adresse ohne Parameter; Umlaute immer kodiert
-  const canonicalUrl = encodeUrl(canonical || `${SITE_URL}${window.location.pathname}`);
+  const canonicalUrl = encodeUrl(canonical || `${SITE_URL}${pathname}`);
   const image = ogImage ? new URL(ogImage, SITE_URL).href : DEFAULT_IMAGE;
   const breadcrumbData = breadcrumbs && {
     '@context': 'https://schema.org',
@@ -68,31 +79,28 @@ const SEOHead = ({
   const data = [structuredData, breadcrumbData].filter(Boolean);
   const jsonLd = data.length && !noindex ? JSON.stringify(data.length === 1 ? data[0] : data) : '';
 
+  // Bildmaße nur für das eigene Standardbild angeben
+  const metas: Meta[] = [
+    ['name', 'description', description],
+    ['name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'],
+    ['name', 'keywords', keywords],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:type', ogType],
+    ['property', 'og:url', canonicalUrl],
+    ['property', 'og:image', image],
+    ['property', 'og:image:width', image === DEFAULT_IMAGE ? '1200' : undefined],
+    ['property', 'og:image:height', image === DEFAULT_IMAGE ? '630' : undefined],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', description],
+    ['name', 'twitter:image', image],
+  ];
+  if (import.meta.env.SSR) collected.head = { title, metas, canonical: noindex ? '' : canonicalUrl, jsonLd, noindex };
+
   useEffect(() => {
     document.title = title;
-
-    setMeta('name', 'description', description);
-    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
-    if (keywords) setMeta('name', 'keywords', keywords);
-    else document.head.querySelector('meta[name="keywords"]')?.remove();
-
-    setMeta('property', 'og:title', title);
-    setMeta('property', 'og:description', description);
-    setMeta('property', 'og:type', ogType);
-    setMeta('property', 'og:url', canonicalUrl);
-    setMeta('property', 'og:image', image);
-    setMeta('name', 'twitter:card', 'summary_large_image');
-    setMeta('name', 'twitter:title', title);
-    setMeta('name', 'twitter:description', description);
-    setMeta('name', 'twitter:image', image);
-
-    // Bildmaße nur für das eigene Standardbild angeben
-    if (image === DEFAULT_IMAGE) {
-      setMeta('property', 'og:image:width', '1200');
-      setMeta('property', 'og:image:height', '630');
-    } else {
-      document.head.querySelectorAll('meta[property^="og:image:"]').forEach((meta) => meta.remove());
-    }
+    metas.forEach(setMeta);
 
     let canonicalLink = document.head.querySelector('link[rel="canonical"]');
     if (noindex) {

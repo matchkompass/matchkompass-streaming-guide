@@ -55,16 +55,16 @@ const DetailVergleich = () => {
   const { clubs, leagues, providers, loading, error } = useCatalog();
   const { selectedClubs, clubLeagues, selectedLeagues, changeClubs, changeLeagues, isDefault, showAll, clear, query } = useSelection(clubs, leagues, START);
 
-  const [otherFilters, setFilters] = useState<Omit<HorizontalFilterBarFilters, "leagues">>({
-    providers: [] as number[],
-    otherSports: [] as string[],
+  const [otherFilters, setFilters] = useState<Omit<HorizontalFilterBarFilters, "leagues">>(() => ({
+    providers: providers.map(p => p.streamer_id),
+    otherSports: [],
     features: {
       fourK: false,
       mobile: false,
       download: false,
       multiStream: false,
     },
-  });
+  }));
 
   // Die Wettbewerbe im Filter und in der Suche sind dieselbe Auswahl
   const filters = useMemo(() => ({ ...otherFilters, leagues: selectedLeagues }), [otherFilters, selectedLeagues]);
@@ -610,7 +610,7 @@ const DetailVergleich = () => {
           </div>
         ) : (
           /* Desktop View - Table layout with horizontal filter bar */
-          <div className="flex flex-col gap-4">
+          <div className="wide-only flex flex-col gap-4">
             {/* Table */}
             {displayProviders.length === 0 ? noResults : <div className="grid w-fit max-w-full grid-cols-1">
             <StickyProviders providers={displayProviders} region={tableRegion} />

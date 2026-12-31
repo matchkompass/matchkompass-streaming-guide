@@ -67,14 +67,13 @@ const fetchClubs = async (): Promise<Club[]> => {
   return data || [];
 };
 
+export const clubsQuery = { queryKey: ['clubs'], queryFn: fetchClubs };
+
 // Immer dieselbe leere Liste: ein neues [] je Rendern löst Endlosschleifen in useEffect aus
 const EMPTY: Club[] = [];
 
 export const useClubs = () => {
-  const query = useQuery({
-    queryKey: ['clubs'],
-    queryFn: fetchClubs,
-  });
+  const query = useQuery(clubsQuery);
 
   return {
     clubs: query.data ?? EMPTY,

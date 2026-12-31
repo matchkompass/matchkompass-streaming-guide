@@ -73,14 +73,13 @@ const fetchEnhancedProviders = async (): Promise<StreamingProviderEnhanced[]> =>
   return enhancedData;
 };
 
+export const providersQuery = { queryKey: ['streaming-enhanced'], queryFn: fetchEnhancedProviders };
+
 // Immer dieselbe leere Liste: ein neues [] je Rendern löst Endlosschleifen in useEffect aus
 const EMPTY: StreamingProviderEnhanced[] = [];
 
 export const useStreamingEnhanced = () => {
-  const query = useQuery({
-    queryKey: ['streaming-enhanced'],
-    queryFn: fetchEnhancedProviders,
-  });
+  const query = useQuery(providersQuery);
 
   return {
     providers: query.data ?? EMPTY,

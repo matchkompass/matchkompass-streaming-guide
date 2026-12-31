@@ -29,14 +29,13 @@ const fetchEnhancedLeagues = async (): Promise<LeagueEnhanced[]> => {
   return data || [];
 };
 
+export const leaguesQuery = { queryKey: ['leagues-enhanced'], queryFn: fetchEnhancedLeagues };
+
 // Immer dieselbe leere Liste: ein neues [] je Rendern löst Endlosschleifen in useEffect aus
 const EMPTY: LeagueEnhanced[] = [];
 
 export const useLeaguesEnhanced = () => {
-  const query = useQuery({
-    queryKey: ['leagues-enhanced'],
-    queryFn: fetchEnhancedLeagues,
-  });
+  const query = useQuery(leaguesQuery);
 
   // Group leagues by country
   const leaguesByCountry = (query.data || []).reduce((acc, league) => {
