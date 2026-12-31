@@ -1,5 +1,9 @@
 import { useEffect } from 'react';
 
+const SITE_URL = 'https://matchstream.de';
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
+const JSON_LD_ID = 'page-structured-data';
+
 interface SEOHeadProps {
   title?: string;
   description?: string;
@@ -7,155 +11,124 @@ interface SEOHeadProps {
   keywords?: string;
   ogImage?: string;
   ogType?: string;
-  ogSiteName?: string;
-  twitterHandle?: string;
-  structuredData?: any;
-  customScripts?: Array<{
-    id: string;
-    src: string;
-    attributes?: Record<string, string>;
-  }>;
+  /** Für Seiten, die nicht in den Google-Index sollen (z. B. "nicht gefunden") */
+  noindex?: boolean;
+  structuredData?: unknown;
+  /** Navigationspfad für die Google-Trefferanzeige, ohne Startseite */
+  breadcrumbs?: Array<{ name: string; path: string }>;
+  customScripts?: Array<{ id: string; src: string; attributes?: Record<string, string> }>;
 }
 
-const SEOHead = ({ 
-  title = "MatchStream - Streaming Guide für Fußball",
-  description = "Finde die perfekte Streaming-Kombination für deine Lieblingsvereine. Vergleiche Anbieter und spare Geld beim Fußball-Streaming.",
+// decodeURI wirft bei kaputten Adressen wie /club/100% einen Fehler
+const encodeUrl = (url: string) => {
+  try {
+    return encodeURI(decodeURI(url));
+  } catch {
+    return url;
+  }
+};
+
+const setMeta = (attribute: 'name' | 'property', key: string, content: string) => {
+  let meta = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(attribute, key);
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', content);
+};
+
+const SEOHead = ({
+  title = 'Fußball live streamen: Alle Anbieter im Vergleich | MatchStream',
+  description = 'Welcher Anbieter zeigt welche Fußballspiele? Vergleiche Sky, WOW, DAZN, Prime Video und weitere Dienste nach Wettbewerben und Preis.',
   canonical,
-  keywords = "Fußball Streaming, Bundesliga Stream, Champions League, Sky, DAZN, Streaming Vergleich, Fußball schauen, Premier League Stream, La Liga Stream",
-  ogImage = "/banner.png",
-  ogType = "website",
-  ogSiteName = "MatchStream",
-  twitterHandle = "@matchstream",
+  keywords,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
   structuredData,
-  customScripts = []
+  breadcrumbs,
+  customScripts,
 }: SEOHeadProps) => {
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const canonicalUrl = canonical || currentUrl;
+  // Ohne eigene Angabe zählt die Adresse ohne Parameter; Umlaute immer kodiert
+  const canonicalUrl = encodeUrl(canonical || `${SITE_URL}${window.location.pathname}`);
+  const image = ogImage ? new URL(ogImage, SITE_URL).href : DEFAULT_IMAGE;
+  const breadcrumbData = breadcrumbs && {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'MatchStream', path: '/' }, ...breadcrumbs].map(({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: encodeURI(SITE_URL + path),
+    })),
+  };
+  const data = [structuredData, breadcrumbData].filter(Boolean);
+  const jsonLd = data.length && !noindex ? JSON.stringify(data.length === 1 ? data[0] : data) : '';
 
   useEffect(() => {
-    // Update document title
     document.title = title;
-    
-    // Update meta description
-    let descMeta = document.querySelector('meta[name="description"]');
-    if (!descMeta) {
-      descMeta = document.createElement('meta');
-      descMeta.setAttribute('name', 'description');
-      document.head.appendChild(descMeta);
-    }
-    descMeta.setAttribute('content', description);
-    
-    // Update robots meta
-    let robotsMeta = document.querySelector('meta[name="robots"]');
-    if (!robotsMeta) {
-      robotsMeta = document.createElement('meta');
-      robotsMeta.setAttribute('name', 'robots');
-      document.head.appendChild(robotsMeta);
-    }
-    robotsMeta.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
-    
-    // Update meta keywords
-    let keywordsMeta = document.querySelector('meta[name="keywords"]');
-    if (!keywordsMeta) {
-      keywordsMeta = document.createElement('meta');
-      keywordsMeta.setAttribute('name', 'keywords');
-      document.head.appendChild(keywordsMeta);
-    }
-    keywordsMeta.setAttribute('content', keywords);
-    
-    // Update canonical URL
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalUrl);
-    
-    // Update hreflang
-    let hreflangLink = document.querySelector('link[rel="alternate"][hreflang="de-DE"]');
-    if (!hreflangLink) {
-      hreflangLink = document.createElement('link');
-      hreflangLink.setAttribute('rel', 'alternate');
-      hreflangLink.setAttribute('hreflang', 'de-DE');
-      document.head.appendChild(hreflangLink);
-    }
-    hreflangLink.setAttribute('href', canonicalUrl);
-    
-    // Update Open Graph tags
-    const ogTags = [
-      { property: 'og:title', content: title },
-      { property: 'og:description', content: description },
-      { property: 'og:type', content: ogType },
-      { property: 'og:image', content: ogImage },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      { property: 'og:url', content: canonicalUrl },
-      { property: 'og:locale', content: 'de_DE' },
-      { property: 'og:site_name', content: ogSiteName }
-    ];
-    
-    ogTags.forEach(({ property, content }) => {
-      let ogMeta = document.querySelector(`meta[property="${property}"]`);
-      if (!ogMeta) {
-        ogMeta = document.createElement('meta');
-        ogMeta.setAttribute('property', property);
-        document.head.appendChild(ogMeta);
-      }
-      ogMeta.setAttribute('content', content);
-    });
-    
-    // Update Twitter Card tags
-    const twitterTags = [
-      { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:site', content: twitterHandle },
-      { name: 'twitter:creator', content: twitterHandle },
-      { name: 'twitter:title', content: title },
-      { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: ogImage },
-      { name: 'twitter:image:alt', content: `${title} - MatchStream` }
-    ];
-    
-    twitterTags.forEach(({ name, content }) => {
-      let twitterMeta = document.querySelector(`meta[name="${name}"]`);
-      if (!twitterMeta) {
-        twitterMeta = document.createElement('meta');
-        twitterMeta.setAttribute('name', name);
-        document.head.appendChild(twitterMeta);
-      }
-      twitterMeta.setAttribute('content', content);
-    });
 
-    // Add structured data
-    if (structuredData) {
-      let structuredDataScript = document.querySelector('script[type="application/ld+json"]');
-      if (!structuredDataScript) {
-        structuredDataScript = document.createElement('script');
-        structuredDataScript.setAttribute('type', 'application/ld+json');
-        document.head.appendChild(structuredDataScript);
-      }
-      structuredDataScript.textContent = JSON.stringify(structuredData);
+    setMeta('name', 'description', description);
+    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
+    if (keywords) setMeta('name', 'keywords', keywords);
+    else document.head.querySelector('meta[name="keywords"]')?.remove();
+
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:type', ogType);
+    setMeta('property', 'og:url', canonicalUrl);
+    setMeta('property', 'og:image', image);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', image);
+
+    // Bildmaße nur für das eigene Standardbild angeben
+    if (image === DEFAULT_IMAGE) {
+      setMeta('property', 'og:image:width', '1200');
+      setMeta('property', 'og:image:height', '630');
+    } else {
+      document.head.querySelectorAll('meta[property^="og:image:"]').forEach((meta) => meta.remove());
     }
 
-    // Add custom scripts
-    customScripts.forEach(script => {
-      let existingScript = document.querySelector(`script[id="${script.id}"]`);
-      if (!existingScript) {
-        const scriptElement = document.createElement('script');
-        scriptElement.setAttribute('id', script.id);
-        scriptElement.setAttribute('src', script.src);
-        
-        // Add custom attributes
-        if (script.attributes) {
-          Object.entries(script.attributes).forEach(([key, value]) => {
-            scriptElement.setAttribute(key, value);
-          });
-        }
-        
-        document.head.appendChild(scriptElement);
+    let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+    if (noindex) {
+      canonicalLink?.remove();
+    } else {
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
       }
+      canonicalLink.setAttribute('href', canonicalUrl);
+    }
+
+    // Eigenes Skript-Element, damit weder FAQ-Daten überschrieben noch alte Daten mitgenommen werden
+    document.getElementById(JSON_LD_ID)?.remove();
+    if (jsonLd) {
+      const script = document.createElement('script');
+      script.id = JSON_LD_ID;
+      script.type = 'application/ld+json';
+      script.textContent = jsonLd;
+      document.head.appendChild(script);
+    }
+  }, [title, description, keywords, canonicalUrl, ogType, image, noindex, jsonLd]);
+
+  // Externe Skripte einzelner Seiten (Datenschutztext, Cookie-Liste). Beim Verlassen entfernen,
+  // sonst bleibt der Text beim zweiten Besuch der Seite leer.
+  const scripts = JSON.stringify(customScripts ?? []);
+  useEffect(() => {
+    const elements = (JSON.parse(scripts) as NonNullable<SEOHeadProps['customScripts']>).map(({ id, src, attributes = {} }) => {
+      const script = document.createElement('script');
+      script.id = id;
+      script.src = src;
+      Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
+      document.head.appendChild(script);
+      return script;
     });
-  }, [title, description, keywords, canonicalUrl, ogType, ogImage, structuredData, customScripts]);
+    return () => elements.forEach((script) => script.remove());
+  }, [scripts]);
 
   return null;
 };

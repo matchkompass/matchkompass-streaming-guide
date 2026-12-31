@@ -34,7 +34,7 @@ const AppBreadcrumb: React.FC<AppBreadcrumbProps> = ({ items = [], currentPage }
       
       // Map common routes to German labels
       const segmentLabels: Record<string, string> = {
-        'wizard': 'Streaming-Wizard',
+        'wizard': 'Abo-Finder',
         'vergleich': 'Anbieter-Vergleich', 
         'detailvergleich': 'Detail-Vergleich',
         'ligen': 'Ligen',

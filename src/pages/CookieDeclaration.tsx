@@ -1,9 +1,10 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHead from "@/components/PageHead";
 import SEOHead from "@/components/SEOHead";
 
 const CookieDeclaration = () => (
-  <div className="min-h-screen bg-gray-50 flex flex-col">
+  <div className="page flex flex-col">
     <SEOHead 
       title="Cookie-Erklärung | MatchStream"
       description="Cookie-Erklärung von MatchStream. Detaillierte Informationen über die auf unserer Website verwendeten Cookies."
@@ -17,10 +18,10 @@ const CookieDeclaration = () => (
       ]}
     />
     <Header />
-    <main className="flex-1 py-12 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-md p-8">
-          <h1 className="text-3xl font-bold mb-6">Cookie-Erklärung</h1>
+    <main className="flex-1 pb-20">
+      <PageHead title="Cookie-Erklärung" />
+      <div className="wrap mt-7">
+        <div className="card max-w-4xl p-5 sm:p-8">
           <div className="prose max-w-none">
             <p className="mb-6">
               Diese Website verwendet Cookies, um Ihnen das bestmögliche Erlebnis zu bieten. 

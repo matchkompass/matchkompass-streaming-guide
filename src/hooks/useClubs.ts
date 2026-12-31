@@ -44,6 +44,10 @@ export interface Club {
   liga_portugal: boolean | null;
   saudi_pro_league: boolean | null;
   mls: boolean | null;
+  // Nationalteams. Die Spalten kommen mit 08_nationalteams.sql.
+  nations_league?: boolean | null;
+  em_qualifikation?: boolean | null;
+  frauen_wm?: boolean | null;
 }
 
 const fetchClubs = async (): Promise<Club[]> => {
@@ -63,6 +67,9 @@ const fetchClubs = async (): Promise<Club[]> => {
   return data || [];
 };
 
+// Immer dieselbe leere Liste: ein neues [] je Rendern löst Endlosschleifen in useEffect aus
+const EMPTY: Club[] = [];
+
 export const useClubs = () => {
   const query = useQuery({
     queryKey: ['clubs'],
@@ -70,7 +77,7 @@ export const useClubs = () => {
   });
 
   return {
-    clubs: query.data || [],
+    clubs: query.data ?? EMPTY,
     loading: query.isLoading,
     error: query.error?.message || null,
   };

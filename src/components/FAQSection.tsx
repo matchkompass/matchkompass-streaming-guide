@@ -16,76 +16,58 @@ interface FAQSectionProps {
 
 const defaultFAQs: FAQ[] = [
   {
-    question: "Wie genau berechnet MatchKompass die Abdeckung?",
-    answer: "MatchKompass analysiert alle Wettbewerbe, in denen deine ausgewählten Vereine spielen, und berechnet basierend auf den Übertragungsrechten der verschiedenen Streaming-Anbieter die exakte Anzahl der Spiele, die du mit jeder Kombination sehen kannst. Dabei berücksichtigen wir sowohl nationale als auch internationale Wettbewerbe."
+    question: "Welches Abo brauche ich für alle Bundesliga-Spiele?",
+    answer: "Von Sky, WOW oder DAZN reicht keins allein. Freitags- und Samstagsspiele laufen einzeln bei Sky und WOW, die Konferenz und der Sonntag bei DAZN. Du brauchst also zwei Abos oder ein Paket, das beide enthält, zum Beispiel bei MagentaTV oder waipu.tv."
   },
   {
-    question: "Sind die Preise immer aktuell?",
-    answer: "Wir aktualisieren unsere Preisdatenbank täglich und berücksichtigen auch Sonderangebote und zeitlich begrenzte Aktionen. Da sich Preise bei Streaming-Anbietern jedoch schnell ändern können, empfehlen wir dir, die finalen Konditionen direkt beim Anbieter zu prüfen."
+    question: "Wo läuft die Champions League?",
+    answer: "Fast alle Spiele zeigt DAZN. Am Dienstag überträgt Prime Video ein Topspiel exklusiv. Das Finale am 05.06.2027 läuft kostenlos im ZDF."
   },
   {
-    question: "Warum sollte ich MatchKompass nutzen statt direkt bei den Anbietern zu schauen?",
-    answer: "MatchKompass spart dir Zeit und Geld, indem wir alle Anbieter gleichzeitig vergleichen und mathematisch präzise berechnen, welche Kombination für deine spezifischen Vereine am günstigsten ist. Ohne uns müsstest du manuell durch alle Anbieter klicken und selbst rechnen."
+    question: "Kann ich ein Abo nur für ein paar Monate buchen?",
+    answer: "Ja, bei WOW, DAZN, Prime Video und RTL+ gibt es monatlich kündbare Tarife. Sie kosten im Monat meist mehr als ein Jahresabo. Sky und MagentaTV MegaSport gibt es nur mit 12 Monaten Laufzeit."
   },
   {
-    question: "Welche Streaming-Anbieter werden berücksichtigt?",
-    answer: "Wir berücksichtigen alle großen Streaming-Anbieter in Deutschland: Sky, DAZN, Amazon Prime Video, WOW (früher Sky Ticket), MagentaTV und weitere. Unsere Datenbank wird kontinuierlich erweitert, wenn neue Anbieter den deutschen Markt betreten."
+    question: "Wie rechnet MatchStream?",
+    answer: "Für jeden Wettbewerb ist hinterlegt, wie viele Spiele der Saison ein Anbieter zeigt. Teilen sich Anbieter einen Wettbewerb, wie Sky und DAZN die Bundesliga, werden ihre Spiele zusammengezählt und keines doppelt. Die Zahlen gelten für den ganzen Wettbewerb, nicht für einen einzelnen Verein."
   },
   {
-    question: "Ist MatchKompass kostenlos?",
-    answer: "Ja, die Nutzung von MatchKompass ist komplett kostenlos. Wir finanzieren uns über Affiliate-Partnerschaften mit den Streaming-Anbietern. Das bedeutet: Du zahlst nichts extra, aber wir erhalten eine kleine Provision, wenn du über unsere Links ein Abo abschließt."
+    question: "Sind die Preise aktuell?",
+    answer: "Anbieter ändern Preise und Aktionen oft kurzfristig. Es gilt der Preis auf der Seite des Anbieters. Sieh dort nach, bevor du ein Abo abschließt."
   },
   {
-    question: "Wie oft sollte ich meine Empfehlungen aktualisieren?",
-    answer: "Wir empfehlen, deine Empfehlungen zu Saisonbeginn und bei größeren Preisänderungen der Anbieter zu aktualisieren. Wenn sich die Vereinszusammensetzung in den Wettbewerben ändert (z.B. durch Qualifikation für internationale Turniere), solltest du auch eine neue Berechnung durchführen."
+    question: "Welche Anbieter sind dabei?",
+    answer: "Sky, WOW, DAZN, Prime Video, MagentaTV, waipu.tv, RTL+ und weitere Anbieter, die in Deutschland Fußball zeigen."
+  },
+  {
+    question: "Was kostet MatchStream?",
+    answer: "Nichts. Wenn du über einen unserer Links ein Abo abschließt, bekommen wir vom Anbieter eine Provision. Dein Preis ändert sich dadurch nicht."
   }
 ];
 
 const FAQSection: React.FC<FAQSectionProps> = ({ faqs = defaultFAQs }) => {
   return (
-    <section className="py-16 px-4 bg-gray-50">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Häufig gestellte Fragen
-          </h2>
-          <p className="text-gray-600">
-            Alles was du über MatchKompass wissen musst
-          </p>
-        </div>
-        
-        <Accordion type="single" collapsible className="space-y-4">
-          {faqs.map((faq, index) => (
-            <AccordionItem 
-              key={index} 
-              value={`item-${index}`}
-              className="bg-white rounded-lg border shadow-sm"
-            >
-              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
-                <span className="font-semibold text-gray-900">{faq.question}</span>
-              </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4">
-                <div className="text-gray-600 leading-relaxed">
-                  {faq.answer}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-        
-        <div className="text-center mt-12">
-          <p className="text-gray-600 mb-4">
-            Weitere Fragen? Wir helfen gerne weiter!
-          </p>
-          <a 
-            href="mailto:support@matchkompass.de" 
-            className="text-green-600 hover:text-green-700 font-semibold"
-          >
-            support@matchkompass.de
-          </a>
-        </div>
-      </div>
-      
+    <section className="wrap pt-16">
+      <h2 className="text-2xl font-bold tracking-tight text-gray-900">Häufige Fragen</h2>
+      <Accordion type="single" collapsible className="card mt-5 max-w-4xl px-5 sm:px-7">
+        {faqs.map((faq, index) => (
+          <AccordionItem key={index} value={`item-${index}`} className="border-gray-100 last:border-b-0">
+            <AccordionTrigger className="py-4 text-left text-base font-semibold text-gray-900 hover:text-green-800 hover:no-underline">
+              {faq.question}
+            </AccordionTrigger>
+            <AccordionContent className="max-w-prose pb-5 text-base leading-relaxed text-gray-700">
+              {faq.answer}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+      <p className="mt-5 text-gray-700">
+        Etwas stimmt nicht oder fehlt?{" "}
+        <a href="mailto:matchkompass@gmail.com" className="text-link">
+          matchkompass@gmail.com
+        </a>
+      </p>
+
       {/* Schema.org structured data for SEO */}
       <script
         type="application/ld+json"

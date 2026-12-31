@@ -29,6 +29,9 @@ const fetchLeagues = async (): Promise<League[]> => {
   return data || [];
 };
 
+// Immer dieselbe leere Liste: ein neues [] je Rendern löst Endlosschleifen in useEffect aus
+const EMPTY: League[] = [];
+
 export const useLeagues = () => {
   const query = useQuery({
     queryKey: ['leagues'],
@@ -36,7 +39,7 @@ export const useLeagues = () => {
   });
 
   return {
-    leagues: query.data || [],
+    leagues: query.data ?? EMPTY,
     loading: query.isLoading,
     error: query.error?.message || null,
   };

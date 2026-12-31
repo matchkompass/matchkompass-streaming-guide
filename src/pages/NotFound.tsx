@@ -1,27 +1,31 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import PageHead from "@/components/PageHead";
+import SEOHead from "@/components/SEOHead";
 
-const NotFound = () => {
-  const location = useLocation();
+interface NotFoundProps {
+  title?: string;
+  text?: string;
+}
 
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+const NotFound = ({
+  title = "Seite nicht gefunden",
+  text = "Diese Adresse gibt es bei MatchStream nicht oder nicht mehr.",
+}: NotFoundProps) => (
+  <div className="page">
+    <SEOHead title={`${title} | MatchStream`} description={text} noindex />
+    <Header />
+    <main className="min-h-[60vh] pb-20">
+      <PageHead title={title} intro={text} />
+      <div className="wrap mt-7 flex flex-wrap gap-2">
+        <Link to="/competition" className="chip-link">Vereine & Ligen</Link>
+        <Link to="/streaming-provider" className="chip-link">Alle Anbieter</Link>
+        <Link to="/" className="chip-link">Startseite</Link>
       </div>
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </div>
+);
 
 export default NotFound;

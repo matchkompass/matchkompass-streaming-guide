@@ -1,9 +1,10 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHead from "@/components/PageHead";
 import SEOHead from "@/components/SEOHead";
 
 const Datenschutz = () => (
-  <div className="min-h-screen bg-gray-50 flex flex-col">
+  <div className="page flex flex-col">
     <SEOHead 
       title="Datenschutz | MatchStream"
       description="Datenschutzerklärung von MatchStream. Informationen über die Verarbeitung Ihrer persönlichen Daten."
@@ -17,10 +18,12 @@ const Datenschutz = () => (
       ]}
     />
     <Header />
-    <main className="flex-1 flex items-center justify-center py-12 px-4">
-      <div className="bg-white rounded-lg shadow-md max-w-2xl w-full p-8">
-        <h1 className="text-3xl font-bold mb-6">Datenschutz</h1>
-        <div className="uc-privacy-policy"></div>
+    <main className="flex-1 pb-20">
+      <PageHead title="Datenschutz" />
+      <div className="wrap mt-7">
+        <div className="card max-w-3xl p-5 sm:p-8">
+          <div className="uc-privacy-policy"></div>
+        </div>
       </div>
     </main>
     <Footer />

@@ -1,287 +1,120 @@
-import { useState, useMemo } from "react";
-import { useStreamingEnhanced } from "@/hooks/useStreamingEnhanced";
-import { useLeaguesEnhanced } from "@/hooks/useLeaguesEnhanced";
-import Header from "@/components/Header";
+import { Fragment, useMemo } from "react";
+import { Link } from "react-router-dom";
+import AdNote from "@/components/AdNote";
+import AdSlot from "@/components/AdSlot";
+import DataError from "@/components/DataError";
 import Footer from "@/components/Footer";
-import BreadcrumbNavigation from "@/components/BreadcrumbNavigation";
+import Header from "@/components/Header";
+import PackagePrices from "@/components/PackagePrices";
+import PageHead from "@/components/PageHead";
+import ProviderBadge from "@/components/ProviderBadge";
+import ProviderButton from "@/components/ProviderButton";
 import SEOHead from "@/components/SEOHead";
-import FAQSection from "@/components/FAQSection";
-import StructuredData from "@/components/StructuredData";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Link, useNavigate } from "react-router-dom";
-import { Search, ArrowRight } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { useCatalog } from "@/hooks/useCatalog";
+import { count, list } from "@/lib/combinationText";
+import { providerAnchor, providerColor, providerLabel } from "@/lib/providerColor";
+import { CURRENT_SEASON } from "@/lib/season";
+import { groupByProvider } from "@/lib/providerGroups";
+import type { LeagueCoverage } from "@/lib/wizard";
+import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
+
+const MAX_NAMES = 5;
+
+const showsText = (leagues: LeagueCoverage<unknown>[]) => {
+  if (!leagues.length) return "Kein Wettbewerb hinterlegt";
+  const names = leagues.map(({ slug, covered, total, partial }) => LEAGUE_SLUG_TO_NAME[slug]
+    + (partial ? " (ausgewählte Spiele)" : covered < total ? ` (${count(covered)} von ${count(total)} Spielen)` : ""));
+  // Ein einzelner Rest wird ausgeschrieben, „1 weiterer“ spart keinen Platz
+  return names.length <= MAX_NAMES + 1 ? list(names) : `${names.slice(0, MAX_NAMES).join(", ")} und ${names.length - MAX_NAMES} weitere Wettbewerbe`;
+};
 
 const Anbieter = () => {
-  const { providers, loading } = useStreamingEnhanced();
-  const { leagues } = useLeaguesEnhanced();
-  const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState("relevance");
-  const navigate = useNavigate();
+  const { leagues, providers, loading, error } = useCatalog();
 
-  // Calculate statistics
-  const totalGames = useMemo(() => {
-    return leagues.reduce((sum, league) => sum + (league['number of games'] || 0), 0);
-  }, [leagues]);
-
-  const totalCountries = useMemo(() => {
-    const countries = new Set(leagues.map(league => league.country));
-    return countries.size;
-  }, [leagues]);
-
-  // Filter and sort providers
-  const filteredProviders = useMemo(() => {
-    let result = providers;
-
-    if (searchTerm.trim()) {
-      const searchLower = searchTerm.toLowerCase().trim();
-      result = result.filter(provider =>
-        provider.name?.toLowerCase().includes(searchLower) ||
-        provider.provider_name?.toLowerCase().includes(searchLower) ||
-        provider.highlights?.highlight_1?.toLowerCase().includes(searchLower) ||
-        provider.highlights?.highlight_2?.toLowerCase().includes(searchLower) ||
-        provider.highlights?.highlight_3?.toLowerCase().includes(searchLower)
-      );
-    }
-
-    // Sort the result
-    return [...result].sort((a, b) => {
-      if (sortBy === "alphabetical") {
-        return (a.name || "").localeCompare(b.name || "");
-      }
-
-      if (sortBy === "price") {
-        const priceA = parseFloat(String(a.monthly_price).replace(/[^\d.]/g, '').replace(',', '.') || "0");
-        const priceB = parseFloat(String(b.monthly_price).replace(/[^\d.]/g, '').replace(',', '.') || "0");
-        return priceA - priceB;
-      }
-
-      // Default: Relevance (Top 5 Leagues + CL/EL coverage)
-      const getScore = (p: any) => {
-        const majorLeagues = [
-          'bundesliga', 'premier_league', 'la_liga', 'serie_a', 'ligue_1',
-          'champions_league', 'europa_league'
-        ];
-        return majorLeagues.reduce((sum, league) => sum + (p[league] || 0), 0);
-      };
-      return getScore(b) - getScore(a);
-    });
-  }, [providers, searchTerm, sortBy]);
+  const groups = useMemo(() => groupByProvider(providers, leagues), [providers, leagues]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-green-50">
+    <div className="page">
       <SEOHead
-        title="Alle Streaming-Anbieter für Fußball | Übersicht & Vergleich | MatchStream"
-        description="Entdecke alle verfügbaren Streaming-Anbieter für Fußball. ✓ Sky ✓ DAZN ✓ Amazon Prime Video ✓ Vollständige Übersicht mit Preisen und Liga-Abdeckung."
-        keywords="Streaming Anbieter, Fußball Streaming Dienste, Sky, DAZN, Amazon Prime Video, Streaming Services"
+        title={`Fußball-Streaming-Anbieter ${CURRENT_SEASON}: Alle Abos & Preise | MatchStream`}
+        description={`Sky, WOW, DAZN, MagentaTV, waipu.tv, Prime Video und RTL+: Welches Abo zeigt ${CURRENT_SEASON} welche Fußball-Wettbewerbe, und was kostet es im Monat?`}
         canonical="https://matchstream.de/streaming-provider"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "ItemList",
           "name": "Streaming-Anbieter für Fußball",
-          "description": "Alle verfügbaren Streaming-Anbieter für Fußball mit Preisen und Liga-Abdeckung",
           "numberOfItems": providers.length,
-          "itemListElement": providers.map((provider, index) => ({
+          "itemListElement": groups.flatMap(group => group.items).map(({ pkg }, index) => ({
             "@type": "ListItem",
             "position": index + 1,
-            "item": {
-              "@type": "Service",
-              "name": provider.name || provider.provider_name,
-              "url": `https://matchstream.de/streaming-provider/${provider.slug}`,
-              "description": `Streaming-Service für Fußball: ${provider.highlights?.highlight_1 || ''}`,
-              "provider": {
-                "@type": "Organization",
-                "name": provider.name || provider.provider_name
-              }
-            }
-          }))
+            "name": pkg.name,
+            "url": `https://matchstream.de/streaming-provider/${pkg.slug}`,
+          })),
         }}
       />
-      <StructuredData
-        type="organization"
-        data={{}}
-      />
       <Header />
-
-      {/* Hero Section - Compacted */}
-      <section className="relative py-8 px-4 overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-[0.03]">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="anbieter-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-                <circle cx="30" cy="30" r="2" fill="currentColor" className="text-green-900" />
-                <path d="M0 30h60M30 0v60" stroke="currentColor" strokeWidth="0.5" className="text-green-900" opacity="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#anbieter-pattern)" />
-          </svg>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Alle Streaming-Anbieter
-          </h1>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8">
-            Entdecke alle verfügbaren Streaming-Anbieter für Fußball und finde den perfekten Service für deine Bedürfnisse.
-          </p>
-
-          <div className="relative max-w-2xl mx-auto">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-            <Input
-              type="text"
-              placeholder="Anbieter suchen..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-12 h-14 text-lg shadow-sm font-medium"
-            />
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <Card className="text-center p-4">
-            <div className="text-2xl font-bold text-green-600 mb-1">{leagues.length}</div>
-            <div className="text-xs text-gray-600">Verfügbare Ligen</div>
-          </Card>
-          <Card className="text-center p-4">
-            <div className="text-2xl font-bold text-blue-600 mb-1">{totalGames}</div>
-            <div className="text-xs text-gray-600">Spiele pro Saison</div>
-          </Card>
-          <Card className="text-center p-4">
-            <div className="text-2xl font-bold text-orange-600 mb-1">{totalCountries}</div>
-            <div className="text-xs text-gray-600">Länder</div>
-          </Card>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <Card className="bg-gradient-to-r from-green-500 to-green-600 text-white overflow-hidden">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold mb-1 truncate">Optimale Kombination</h3>
-                  <p className="text-xs opacity-90 line-clamp-1">Finde das perfekte Paket für deine Vereine</p>
-                </div>
-                <ArrowRight className="h-6 w-6 shrink-0 opacity-50" />
-              </div>
-              <Button asChild size="sm" className="mt-4 bg-white text-green-600 hover:bg-gray-100 w-full md:w-auto h-8 text-xs">
-                <Link to="/wizard">Wizard starten</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white overflow-hidden">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold mb-1 truncate">Anbieter vergleichen</h3>
-                  <p className="text-xs opacity-90 line-clamp-1">Abdeckung, Features und Preise im Überblick</p>
-                </div>
-                <ArrowRight className="h-6 w-6 shrink-0 opacity-50" />
-              </div>
-              <Button asChild size="sm" className="mt-4 bg-white text-blue-600 hover:bg-gray-100 w-full md:w-auto h-8 text-xs">
-                <Link to="/vergleich">Vergleich starten</Link>
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        {loading ? (
-          <div className="text-center text-gray-500 py-20">Lade Anbieter...</div>
-        ) : (
-          <>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-              <p className="text-gray-600">
-                {filteredProviders.length} von {providers.length} Anbietern
-                {searchTerm && <span> für "{searchTerm}"</span>}
-              </p>
-
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-500 whitespace-nowrap">Sortieren nach:</span>
-                <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-[200px] bg-white h-9 border-gray-200">
-                    <SelectValue placeholder="Sortierung" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="relevance">Relevanz (Top Ligen)</SelectItem>
-                    <SelectItem value="alphabetical">Name (A-Z)</SelectItem>
-                    <SelectItem value="price">Günstigster Preis</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-              {filteredProviders.map((provider) => (
-                <Card
-                  key={provider.streamer_id}
-                  className="bg-white border border-gray-200 hover:shadow-md transition-shadow cursor-pointer group"
-                  onClick={() => navigate(`/streaming-provider/${provider.slug}`)}
-                >
-                  <CardContent className="flex items-center gap-4 p-4">
-                    {provider.logo_url ? (
-                      <img src={provider.logo_url} alt={`${provider.name} Logo`} className="w-16 h-16 object-contain rounded-full" />
-                    ) : (
-                      <span className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center text-2xl">📺</span>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <h2 className="font-bold text-lg text-gray-900 mb-0.5 truncate group-hover:text-green-600 transition-colors">{provider.name}</h2>
-                      <div className="flex flex-col gap-1 mb-2">
-                        <Badge variant="outline" className="bg-gray-50/50 text-gray-700 border-gray-200 shadow-none font-medium w-fit">Monatsabo: {provider.monthly_price}</Badge>
-                        {provider.yearly_price && <Badge variant="outline" className="bg-gray-50/50 text-gray-700 border-gray-200 shadow-none font-medium w-fit">Jahresabo: {provider.yearly_price}</Badge>}
-                      </div>
-                      <div className="flex flex-col gap-1.5 mt-2 mb-4">
-                        {provider.highlights?.highlight_1 && (
-                          <div className="px-3 py-1.5 rounded-md bg-green-50 text-green-700 text-xs font-semibold">
-                            {provider.highlights.highlight_1}
-                          </div>
-                        )}
-                        {provider.highlights?.highlight_2 && (
-                          <div className="px-3 py-1.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold">
-                            {provider.highlights.highlight_2}
-                          </div>
-                        )}
-                        {provider.highlights?.highlight_3 && (
-                          <div className="px-3 py-1.5 rounded-md bg-purple-50 text-purple-700 text-xs font-semibold">
-                            {provider.highlights.highlight_3}
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex gap-2 mt-2">
-                        <Button
-                          asChild
-                          size="sm"
-                          className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 text-xs"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <a href={provider.affiliate_url || "#"} target="_blank" rel="noopener noreferrer">
-                            Zum Anbieter*
-                          </a>
-                        </Button>
-                        <Button asChild size="sm" variant="outline" className="text-xs px-3 py-1">
-                          <Link to={`/streaming-provider/${provider.slug}`}>Details</Link>
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+      <main className="min-h-[60vh] pb-20">
+        <PageHead title="Alle Anbieter und ihre Abos" intro="Was jedes Abo zeigt und was es im Monat kostet. Oben stehen die Anbieter mit den meisten Bundesliga-Spielen.">
+          {groups.length > 0 && !loading && (
+            <ul aria-label="Zum Anbieter springen" className="mt-6 flex flex-wrap gap-2">
+              {groups.map(({ name, items: [{ pkg }] }) => (
+                <li key={name}>
+                  <a href={`#${providerAnchor(name)}`} className="chip-link">
+                    <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: providerColor(pkg) }} />
+                    {providerLabel(pkg)}
+                  </a>
+                </li>
               ))}
+            </ul>
+          )}
+        </PageHead>
+        <div className="wrap pt-8">
+          {error ? <DataError /> : loading ? (
+            <p role="status" className="text-gray-700">Anbieter und Preise werden geladen.</p>
+          ) : (
+            <div className="space-y-5">
+              {groups.map(({ name, items }, index) => (
+                <Fragment key={name}>
+                {index === 3 && <AdSlot placement="anbieter" />}
+                <section
+                  id={providerAnchor(name)}
+                  aria-labelledby={`${providerAnchor(name)}-name`}
+                  className="card scroll-mt-4 overflow-hidden md:grid md:grid-cols-[15rem_minmax(0,1fr)]"
+                >
+                  <div className="flex items-center gap-3 px-5 pt-5 md:items-start md:border-r md:border-gray-100 md:p-6">
+                    <ProviderBadge provider={items[0].pkg} />
+                    <h2 id={`${providerAnchor(name)}-name`} className="text-xl font-bold tracking-tight text-gray-900 md:pt-2">{providerLabel(items[0].pkg)}</h2>
+                  </div>
+                  <ul className="divide-y divide-gray-100">
+                    {items.map(({ pkg, details }) => (
+                      <li key={pkg.streamer_id} className="relative px-5 py-5 transition-colors hover:bg-green-50 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem_9.5rem] lg:gap-6">
+                        <div>
+                          <h3 className="text-lg font-semibold text-gray-900">
+                            <Link to={`/streaming-provider/${pkg.slug}`} className="underline decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700">
+                              {pkg.name}
+                            </Link>
+                          </h3>
+                          <p className="mt-1 text-gray-700">{showsText(details.leagues)}</p>
+                        </div>
+                        <div className="mt-3 lg:mt-0">
+                          <PackagePrices details={details} />
+                          {details.required && <p className={`mt-1 text-sm text-gray-600 ${details.monthly === null ? "lg:ml-[calc(50%+0.5rem)]" : ""}`}>zusammen mit {details.required.name}, das du dafür brauchst</p>}
+                        </div>
+                        <ProviderButton provider={pkg} small className="relative z-10 mt-4 w-full lg:mt-0 lg:self-start" />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                </Fragment>
+              ))}
+              <AdNote />
+              <p className="max-w-prose text-sm text-gray-600">
+                Preise bei 12 Monaten Laufzeit gelten für das erste Jahr, danach werden viele Abos teurer. Es gilt der Preis auf der Seite des Anbieters.
+              </p>
             </div>
-          </>
-        )}
-      </div>
-
-      <FAQSection />
+          )}
+        </div>
+      </main>
       <Footer />
     </div>
   );

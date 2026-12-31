@@ -20,21 +20,23 @@ const Footer = () => {
 
   const footerLinks = {
     produkt: [
-      { name: "Empfehlungs-Wizard", href: "/wizard" },
+      { name: "Abo-Finder", href: "/wizard" },
       { name: "Anbieter-Vergleich", href: "/vergleich" },
       { name: "Deals & News", href: "/deals" },
+      { name: "Sendeplan Bundesliga", href: "/competition/bundesliga#sendeplan" },
+      { name: "Sendeplan Champions League", href: "/competition/champions_league#sendeplan" },
     ],
     anbieter: [
-      { name: "Sky", href: "/streaming-provider/sky" },
-      { name: "DAZN", href: "/streaming-provider/dazn" },
-      { name: "Magenta TV", href: "/streaming-provider/magenta-tv" },
-      { name: "WOW", href: "/streaming-provider/wow" }
+      { name: "Sky", href: "/streaming-provider/sky-bundesliga" },
+      { name: "DAZN", href: "/streaming-provider/dazn-unlimited" },
+      { name: "MagentaTV", href: "/streaming-provider/magenta-tv-megasport" },
+      { name: "WOW", href: "/streaming-provider/wow-live-sport" }
     ],
     ligen: [
       { name: "Bundesliga", href: "/competition/bundesliga" },
-      { name: "2. Bundesliga", href: "/competition/2-bundesliga" },
-      { name: "Champions League", href: "/competition/champions-league" },
-      { name: "DFB-Pokal", href: "/competition/dfb-pokal" }
+      { name: "2. Bundesliga", href: "/competition/second_bundesliga" },
+      { name: "Champions League", href: "/competition/champions_league" },
+      { name: "DFB-Pokal", href: "/competition/dfb_pokal" }
     ],
     rechtliches: [
       { name: "Impressum", href: "/impressum" },
@@ -43,6 +45,7 @@ const Footer = () => {
       { name: "Cookie-Einstellungen", href: "#", isCookieLink: true },
       { name: "Barrierefreiheit", href: "/barrierefreiheit" },
       { name: "Über uns", href: "/ueber-uns" },
+      { name: "Werben auf MatchStream", href: "/ueber-uns#werben" },
     ]
   };
 
@@ -53,37 +56,28 @@ const Footer = () => {
           {/* Logo and Description */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link to="/" className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
-                <img src="/favicon.ico" alt="MatchStream" className="w-6 h-6 object-contain" />
-              </div>
+              <img src="/favicon.png" alt="" className="h-8 w-8" />
               <span className="text-xl font-bold">MatchStream</span>
             </Link>
             <p className="text-gray-400 mb-4">
-              Ihre Plattform für die optimale Streaming-Lösung. Finden Sie die perfekte
-              Kombination für Ihre Lieblingsvereine.
+              Welcher Anbieter zeigt welche Fußballspiele? MatchStream vergleicht
+              Abdeckung und Preise für deine Vereine.
             </p>
-            <div className="flex items-center gap-2 text-sm text-gray-400 mb-4">
-              <span className="text-red-500">❤️</span>
-              <span>Made with love for football fans</span>
-            </div>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-green-400 transition-colors">
-                Twitter
-              </a>
-              <a href="https://www.instagram.com/matchstream?igsh=eHZvNXp0M3BmeDlx" className="text-gray-400 hover:text-green-400 transition-colors">
+              <a href="https://www.instagram.com/matchstream?igsh=eHZvNXp0M3BmeDlx" className="text-gray-400 hover:text-white transition-colors">
                 Instagram
               </a>
-              <a href="#" className="text-gray-400 hover:text-green-400 transition-colors">
-                Youtube
-              </a>
             </div>
+            <a href="mailto:matchkompass@gmail.com" className="mt-3 block text-gray-400 hover:text-white">
+              matchkompass@gmail.com
+            </a>
           </div>
 
           {/* Product Links */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
               Produkt
-            </h3>
+            </h2>
             <ul className="space-y-2">
               {footerLinks.produkt.map((link) => (
                 <li key={link.name}>
@@ -97,9 +91,9 @@ const Footer = () => {
 
           {/* Popular Providers */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
               Anbieter
-            </h3>
+            </h2>
             <ul className="space-y-2">
               {footerLinks.anbieter.map((link) => (
                 <li key={link.name}>
@@ -113,9 +107,9 @@ const Footer = () => {
 
           {/* Leagues */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
               Ligen
-            </h3>
+            </h2>
             <ul className="space-y-2">
               {footerLinks.ligen.map((link) => (
                 <li key={link.name}>
@@ -129,9 +123,9 @@ const Footer = () => {
 
           {/* Legal & Contact Links */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">
               Rechtliches
-            </h3>
+            </h2>
             <ul className="space-y-2">
               {footerLinks.rechtliches.map((link) => (
                 <li key={link.name}>
@@ -139,23 +133,18 @@ const Footer = () => {
                     <a
                       href="#"
                       onClick={handleCookieSettings}
-                      className="text-gray-400 hover:text-green-400 transition-colors cursor-pointer"
+                      className="text-gray-400 hover:text-white transition-colors cursor-pointer"
                     >
                       {link.name}
                     </a>
                   ) : (
-                    <Link to={link.href} className="text-gray-400 hover:text-green-400 transition-colors">
+                    <Link to={link.href} className="text-gray-400 hover:text-white transition-colors">
                       {link.name}
                     </Link>
                   )}
                 </li>
               ))}
             </ul>
-            <div className="mt-4 space-y-1 text-gray-400 text-sm">
-              <div>📧 info@matchstream.de</div>
-              <div>📞 +49 (0) 123 456 789</div>
-              <div>📍 Deutschland</div>
-            </div>
           </div>
         </div>
 
@@ -165,7 +154,7 @@ const Footer = () => {
               © {currentYear} MatchStream. Alle Rechte vorbehalten.
             </p>
             <p className="text-gray-400 text-sm mt-2 md:mt-0">
-              * Affiliate-Links: Wir erhalten eine Provision bei Abschluss eines Abonnements
+              * Werbelink: Wir bekommen eine Provision, wenn du darüber abschließt.
             </p>
           </div>
         </div>

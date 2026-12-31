@@ -56,6 +56,9 @@ const fetchProviders = async (): Promise<StreamingProvider[]> => {
   return data || [];
 };
 
+// Immer dieselbe leere Liste: ein neues [] je Rendern löst Endlosschleifen in useEffect aus
+const EMPTY: StreamingProvider[] = [];
+
 export const useStreaming = () => {
   const query = useQuery({
     queryKey: ['streaming'],
@@ -63,7 +66,7 @@ export const useStreaming = () => {
   });
 
   return {
-    providers: query.data || [],
+    providers: query.data ?? EMPTY,
     loading: query.isLoading,
     error: query.error?.message || null,
   };

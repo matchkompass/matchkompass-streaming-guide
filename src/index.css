@@ -5,6 +5,7 @@
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
 
 @layer base {
+  /* Ein Grün für alles: green-700 (#15803d), im Hover green-800, als Fläche green-50 und green-100 */
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
@@ -15,7 +16,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 142 71% 45%;
+    --primary: 142.4 71.8% 29.2%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96.1%;
@@ -24,20 +25,20 @@
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 142 71% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 138.5 76.5% 96.7%;
+    --accent-foreground: 143.8 61.2% 20.2%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 142 71% 45%;
+    --ring: 142.4 71.8% 29.2%;
 
     --radius: 0.75rem;
 
     /* Sport-specific colors */
-    --sport-green: 142 71% 45%;
+    --sport-green: 142.4 71.8% 29.2%;
     --sport-green-light: 142 71% 92%;
     --sport-green-dark: 142 71% 35%;
     --sport-blue: 217 91% 60%;
@@ -48,17 +49,17 @@
     --sport-gold-light: 45 93% 95%;
 
     /* Gradients */
-    --gradient-sport: linear-gradient(135deg, hsl(142 71% 45%), hsl(142 71% 35%));
-    --gradient-hero: linear-gradient(135deg, hsl(142 71% 45% / 0.1), hsl(217 91% 60% / 0.1));
+    --gradient-sport: linear-gradient(135deg, hsl(142.4 71.8% 29.2%), hsl(142 71% 35%));
+    --gradient-hero: linear-gradient(135deg, hsl(142.4 71.8% 29.2% / 0.1), hsl(217 91% 60% / 0.1));
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary: 142.4 71.8% 29.2%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 142 71% 45%;
+    --sidebar-ring: 142.4 71.8% 29.2%;
   }
 
   .dark {
@@ -71,7 +72,7 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 142 71% 45%;
+    --primary: 142.4 71.8% 29.2%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -80,26 +81,26 @@
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
 
-    --accent: 142 71% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 138.5 76.5% 96.7%;
+    --accent-foreground: 143.8 61.2% 20.2%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 142 71% 45%;
+    --ring: 142.4 71.8% 29.2%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary: 142.4 71.8% 29.2%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 142 71% 45%;
+    --sidebar-ring: 142.4 71.8% 29.2%;
 
     /* Sport-specific colors (dark mode) */
-    --sport-green: 142 71% 45%;
+    --sport-green: 142.4 71.8% 29.2%;
     --sport-green-light: 142 40% 20%;
     --sport-green-dark: 142 71% 55%;
     --sport-blue: 217 91% 60%;
@@ -118,6 +119,53 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Bausteine nach dem Vorbild der Vergleichsseite */
+@layer components {
+  .page {
+    @apply relative isolate min-h-screen bg-gradient-to-br from-gray-50 to-green-50 [overflow-x:clip];
+  }
+
+  /* Gleiche Breite und Ränder wie Header und Footer */
+  .wrap {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Vergleich: Tabelle über das ganze Fenster, Header und Footer gehen mit */
+  .page-wide .wrap {
+    @apply max-w-none;
+  }
+
+  .card {
+    @apply rounded-2xl border border-gray-200/80 bg-white shadow-[0_1px_2px_rgb(16_24_40/0.04),0_8px_24px_-12px_rgb(16_24_40/0.12)];
+  }
+
+  /* Hervorgehobene Karte für Suche und Auswahl */
+  .card-focus {
+    @apply rounded-2xl border-2 border-green-700/15 bg-white shadow-[0_16px_40px_-20px_rgb(16_24_40/0.25)] ring-4 ring-green-700/5;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-green-700 px-5 font-semibold text-white transition-colors hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
+  }
+
+  /* Zweiter Knopf neben .btn, und für Listen mit vielen Knöpfen */
+  .btn-outline {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-green-700 bg-white px-4 font-semibold text-green-800 transition-colors hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-900;
+  }
+
+  .chip-link {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-gray-200 bg-white px-4 text-sm font-medium text-gray-900 transition-colors hover:border-green-700 hover:bg-green-50 hover:text-green-900;
+  }
+
+  .text-link {
+    @apply font-medium text-green-800 underline decoration-green-800/40 underline-offset-4 hover:decoration-green-800;
   }
 }
 

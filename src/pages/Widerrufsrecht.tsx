@@ -1,24 +1,48 @@
-import React from "react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import SEOHead from "@/components/SEOHead";
+import { Link } from "react-router-dom";
+import LegalPage from "@/components/LegalPage";
 
-const Widerrufsrecht = () => (
-  <div className="min-h-screen bg-gray-50 flex flex-col">
-    <SEOHead 
-      title="Widerrufsrecht | MatchStream"
-      description="Informationen zum Widerrufsrecht bei MatchStream. Ihre Rechte als Verbraucher im Überblick."
-      canonical="https://matchstream.de/widerrufsrecht"
-    />
-    <Header />
-    <main className="flex-1 flex items-center justify-center py-12 px-4">
-      <div className="bg-white rounded-lg shadow-md max-w-2xl w-full p-8">
-        <h1 className="text-3xl font-bold mb-6">Widerrufsrecht</h1>
-        <p>Hier folgt das Widerrufsrecht. Bitte fügen Sie Ihre Widerrufsbelehrung ein.</p>
-      </div>
-    </main>
-    <Footer />
-  </div>
+const law = (paragraph: string, label: string) => (
+  <a href={`https://www.gesetze-im-internet.de/bgb/__${paragraph}.html`} target="_blank" rel="noopener noreferrer" className="text-link whitespace-nowrap">{label}</a>
 );
 
-export default Widerrufsrecht; 
+const Widerrufsrecht = () => (
+  <LegalPage
+    title="Widerrufsrecht"
+    seoTitle="Streaming-Abo widerrufen: Widerrufsrecht"
+    description="Ein online abgeschlossenes Streaming-Abo widerrufst du beim Anbieter, in der Regel innerhalb von 14 Tagen. So gehst du vor."
+    path="/widerrufsrecht"
+    updated="31.12.2026"
+  >
+    <p>
+      Bei MatchStream kaufst du nichts, deshalb gibt es bei uns auch nichts zu widerrufen. Dein Abo hast du mit dem Streaming-Anbieter abgeschlossen. Den Widerruf schickst du also an ihn, nicht an uns.
+    </p>
+
+    <h2>14 Tage Zeit</h2>
+    <p>
+      Hast du ein Abo online abgeschlossen, kannst du es in der Regel innerhalb von 14 Tagen widerrufen. Gründe musst du nicht nennen. Die Frist beginnt normalerweise mit dem Vertragsabschluss, und es reicht, wenn du den Widerruf rechtzeitig abschickst ({law("355", "§ 355 BGB")}).
+    </p>
+    <p>
+      Es gibt Ausnahmen, in denen das Widerrufsrecht früher endet. Was für dein Abo gilt, steht in der Widerrufsbelehrung des Anbieters.
+    </p>
+
+    <h2>So widerrufst du dein Abo</h2>
+    <ol>
+      <li>Suche auf der Website des Anbieters nach „Vertrag widerrufen“. Eine solche Funktion ist für online geschlossene Verträge Pflicht ({law("356a", "§ 356a BGB")}).</li>
+      <li>Gib deinen Namen, den Vertrag und deine E-Mail-Adresse an und schließe mit „Widerruf bestätigen“ ab.</li>
+      <li>Hebe die Eingangsbestätigung auf, die dir der Anbieter schicken muss.</li>
+    </ol>
+    <p className="mt-3">
+      Findest du die Funktion nicht, genügt eine E-Mail oder ein Brief an den Anbieter, in dem eindeutig steht, dass du den Vertrag widerrufst.
+    </p>
+
+    <h2>Frist vorbei? Dann kündigen</h2>
+    <p>
+      Nach der Widerrufsfrist kannst du nur noch kündigen. Das Abo läuft dann bis zum nächsten möglichen Termin weiter. Auf der Website des Anbieters findest du dafür „Verträge hier kündigen“ ({law("312k", "§ 312k BGB")}).
+      Welche Abos sich monatlich kündigen lassen, siehst du im <Link to="/vergleich" className="text-link">Vergleich</Link>.
+    </p>
+
+    <p className="!mt-8">Diese Seite ist eine allgemeine Information und keine Rechtsberatung.</p>
+  </LegalPage>
+);
+
+export default Widerrufsrecht;

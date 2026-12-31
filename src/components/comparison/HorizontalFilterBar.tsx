@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isInSeason } from '@/lib/wizard';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -18,6 +19,8 @@ import {
   X,
   Dumbbell
 } from "lucide-react";
+import LeagueFlag from "@/components/LeagueFlag";
+import ProviderBadge from "@/components/ProviderBadge";
 import { useLeaguesEnhanced } from "@/hooks/useLeaguesEnhanced";
 import { useStreamingEnhanced } from "@/hooks/useStreamingEnhanced";
 
@@ -37,12 +40,21 @@ interface HorizontalFilterBarProps {
   filters: HorizontalFilterBarFilters;
   onFiltersChange: (filters: HorizontalFilterBarFilters) => void;
   availableOtherSports: string[];
+  /** Zahl der Abos, die nach allen Filtern übrig sind */
+  shown: number;
+  /** Noch kein Verein und kein Wettbewerb gewählt */
+  onReset: () => void;
+  /** Steht links neben dem Knopf */
+  children?: React.ReactNode;
 }
 
 const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
   filters,
   onFiltersChange,
-  availableOtherSports
+  availableOtherSports,
+  shown,
+  onReset,
+  children
 }) => {
   const { leagues } = useLeaguesEnhanced();
   const { providers } = useStreamingEnhanced();
@@ -85,24 +97,10 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
     updateFilters({ otherSports: newSports });
   };
 
-  const clearAllFilters = () => {
-    updateFilters({
-      leagues: [],
-      providers: providers.map(p => p.streamer_id),
-      otherSports: [],
-      features: {
-        fourK: false,
-        mobile: false,
-        download: false,
-        multiStream: false
-      }
-    });
-  };
-
   // Group leagues by country
   const groupedLeagues = React.useMemo(() => {
     const grouped: { [key: string]: typeof leagues } = {};
-    leagues.forEach(league => {
+    leagues.filter(l => isInSeason(l.league_slug)).forEach(league => {
       const country = league.country || 'International';
       if (!grouped[country]) grouped[country] = [];
       grouped[country].push(league);
@@ -114,69 +112,56 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
   }, [leagues]);
 
   const activeFilterCount =
-    (filters.leagues.length > 0 ? 1 : 0) +
     (filters.otherSports.length > 0 ? 1 : 0) +
     (Object.values(filters.features).some(Boolean) ? 1 : 0) +
     (filters.providers.length < providers.length ? 1 : 0);
 
-  const displayedProviderCount = filters.providers.length;
-
   return (
-    <div className="bg-white rounded-lg border shadow-sm mb-6">
-      {/* Header Row */}
-      <div
-        className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 transition-colors"
-        onClick={() => setIsExpanded(!isExpanded)}
-      >
-        <div className="flex items-center gap-3">
-          <Filter className="h-5 w-5 text-gray-600" />
-          <span className="font-semibold text-gray-900">Filter</span>
-          <Badge variant="secondary" className="bg-green-100 text-green-800 font-medium">
-            {displayedProviderCount} von {providers.length} Anbietern
-          </Badge>
-        </div>
-        <div className="flex items-center gap-2">
+    <div className="my-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+        {children}
+        <div className="flex items-center gap-1 sm:ml-auto">
           {activeFilterCount > 0 && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                clearAllFilters();
-              }}
-              className="text-gray-500 hover:text-gray-700"
-            >
-              <X className="h-4 w-4 mr-1" />
-              Zurücksetzen
+            <Button variant="ghost" size="sm" onClick={onReset} className="h-10 text-gray-600 hover:text-gray-900">
+              <X className="mr-1 h-4 w-4" aria-hidden />
+              Filter zurücksetzen
             </Button>
           )}
-          {isExpanded ? (
-            <ChevronUp className="h-5 w-5 text-gray-500" />
-          ) : (
-            <ChevronDown className="h-5 w-5 text-gray-500" />
-          )}
+          <button
+            type="button"
+            aria-expanded={isExpanded}
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="flex min-h-10 items-center gap-2.5 rounded-full border border-gray-200 bg-white px-4 text-sm font-semibold text-gray-900 transition-colors hover:border-green-700 hover:bg-green-50"
+          >
+            <Filter className="h-4 w-4 shrink-0 text-green-700" aria-hidden />
+            Filter
+            <span className="whitespace-nowrap font-normal text-gray-600">{shown} von {providers.length} Abos</span>
+            {isExpanded
+              ? <ChevronUp className="h-4 w-4 shrink-0 text-gray-500" aria-hidden />
+              : <ChevronDown className="h-4 w-4 shrink-0 text-gray-500" aria-hidden />}
+          </button>
         </div>
       </div>
 
       {/* Filter Dropdowns Row */}
       {isExpanded && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-4 pt-0">
+        <div className="card mt-3 grid grid-cols-1 gap-3 p-3 md:grid-cols-2 lg:grid-cols-4">
 
           {/* 1. Streaming/Leagues Filter */}
           <Popover>
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-500 hover:text-gray-900 transition-colors"
+                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-700 hover:text-gray-900 transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Play className="h-4 w-4 text-green-600" />
+                  <Play className="h-4 w-4 text-green-700" />
                   <span>Ligen & Wettbewerbe</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {filters.leagues.length > 0 && (
                     <Badge variant="secondary" className="text-xs">
-                      {filters.leagues.length} Ligen
+                      {filters.leagues.length} {filters.leagues.length === 1 ? "Liga" : "Ligen"}
                     </Badge>
                   )}
                   <ChevronDown className="h-4 w-4 text-gray-400" />
@@ -208,7 +193,7 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
                               checked={filters.leagues.includes(league.league_slug || '')}
                               onCheckedChange={() => toggleLeague(league.league_slug || '')}
                             />
-                            <span className="text-lg">{league.icon || '🏆'}</span>
+                            <LeagueFlag slug={league.league_slug} />
                             <label
                               htmlFor={`league-${league.league_slug}`}
                               className="text-sm cursor-pointer flex-1"
@@ -230,10 +215,10 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-500 hover:text-gray-900 transition-colors"
+                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-700 hover:text-gray-900 transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-green-600" />
+                  <Shield className="h-4 w-4 text-green-700" />
                   <span>Anbieter</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -275,7 +260,7 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
                             className="w-5 h-5 object-contain rounded-full bg-white border"
                           />
                         ) : (
-                          <span className="w-5 h-5 flex items-center justify-center rounded-full bg-gray-200 text-xs">📺</span>
+                          <ProviderBadge provider={provider} className="h-6 w-6 rounded-md text-xs" />
                         )}
                         <label
                           htmlFor={`provider-${provider.streamer_id}`}
@@ -296,10 +281,10 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-500 hover:text-gray-900 transition-colors"
+                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-700 hover:text-gray-900 transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-green-600" />
+                  <Sparkles className="h-4 w-4 text-green-700" />
                   <span>Features</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -354,11 +339,11 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-500 hover:text-gray-900 transition-colors"
+                className="w-full justify-between h-12 text-left font-normal hover:bg-green-50 hover:border-green-700 hover:text-gray-900 transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Dumbbell className="h-4 w-4 text-green-600" />
-                  <span>Weitere Sportarten</span>
+                  <Dumbbell className="h-4 w-4 text-green-700" />
+                  <span>Weitere Sportangebote</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {filters.otherSports.length > 0 && (
@@ -373,7 +358,7 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
             <PopoverContent className="w-[calc(100vw-32px)] sm:w-80 p-4" align="end">
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <h4 className="font-medium">Weitere Sportarten</h4>
+                  <h4 className="font-medium">Weitere Sportangebote</h4>
                   <Button
                     variant="ghost"
                     size="sm"

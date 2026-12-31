@@ -1,380 +1,162 @@
-
-import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
-import { Trophy, Users, Play, ExternalLink } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import Header from "@/components/Header";
+import { Link, useParams } from "react-router-dom";
+import AdSlot from "@/components/AdSlot";
+import ClubTiles from "@/components/ClubTiles";
+import DataError from "@/components/DataError";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import LeagueFlag from "@/components/LeagueFlag";
+import PageHead from "@/components/PageHead";
+import Rows from "@/components/Rows";
 import SEOHead from "@/components/SEOHead";
-import { useLeagues, League } from "@/hooks/useLeagues";
-import { useClubs } from "@/hooks/useClubs";
-import { useStreaming } from "@/hooks/useStreaming";
+import WeekPlan from "@/components/WeekPlan";
+import Result from "@/components/wizard/Result";
+import { useBilling } from "@/hooks/useBilling";
+import { useCatalog } from "@/hooks/useCatalog";
+import { getClubCompetitions } from "@/lib/clubs";
+import { count, list } from "@/lib/combinationText";
+import { providerLabel } from "@/lib/providerColor";
+import { GUIDES } from "@/lib/guides";
+import { isNation } from "@/lib/nations";
+import { CURRENT_SEASON, spanOf, withSeason } from "@/lib/season";
+import { whoShows } from "@/lib/whoShows";
+import { isInSeason } from "@/lib/wizard";
+import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
+import NotFound from "./NotFound";
+
+const germanDate = (iso: string) => iso.split("-").reverse().join(".");
+const H2 = "mb-4 scroll-mt-6 text-2xl font-bold tracking-tight text-gray-900";
 
 const CompetitionDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { leagues, loading: leaguesLoading } = useLeagues();
-  const { clubs } = useClubs();
-  const { providers } = useStreaming();
-  const [league, setLeague] = useState<League | null>(null);
+  const { clubs, leagues, providers, loading, error } = useCatalog();
+  const [billing, setBilling] = useBilling();
+  const league = leagues.find(l => l.league_slug === slug);
 
-  useEffect(() => {
-    if (leagues.length > 0 && slug) {
-      const foundLeague = leagues.find(l => l.league_slug === slug);
-      setLeague(foundLeague || null);
-    }
-  }, [leagues, slug]);
-
-  const getParticipatingClubs = () => {
-    if (!league) return [];
-    return clubs.filter(club => {
-      const leagueKey = league.league_slug as keyof typeof club;
-      return club[leagueKey] === true;
-    });
-  };
-
-  const getStreamingCoverage = () => {
-    if (!league) return [];
-    
-    return providers
-      .map(provider => {
-        const leagueKey = league.league_slug as keyof typeof provider;
-        const coveredGames = (provider[leagueKey] as number) || 0;
-        const totalGames = league['number of games'] || 0;
-        const percentage = totalGames > 0 ? Math.round((coveredGames / totalGames) * 100) : 0;
-        
-        return {
-          provider,
-          coveredGames,
-          totalGames,
-          percentage
-        };
-      })
-      .filter(item => item.coveredGames > 0)
-      .sort((a, b) => b.percentage - a.percentage);
-  };
-
-  const parsePrice = (priceString?: string): number => {
-    if (!priceString) return 0;
-    return parseFloat(priceString.replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
-  };
-
-  if (leaguesLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
-        <div className="flex items-center justify-center min-h-[60vh]">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Lade Liga-Daten...</p>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    );
+  if (!loading && !error && !league) {
+    return <NotFound title="Wettbewerb nicht gefunden" text="Diesen Wettbewerb gibt es bei MatchStream nicht oder nicht mehr." />;
   }
 
-  if (!league) {
-    return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
-        <div className="max-w-4xl mx-auto px-4 py-8">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Liga nicht gefunden</h1>
-            <p className="text-gray-600">Die angegebene Liga konnte nicht gefunden werden.</p>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
+  const name = league ? LEAGUE_SLUG_TO_NAME[league.league_slug] ?? league.league.trim() : "";
+  const titled = league ? withSeason(league.league_slug, name) : "";
+  const playing = !!league && isInSeason(league.league_slug);
+  const guide = playing ? GUIDES[league.league_slug] : undefined;
+  const participants = league ? clubs.filter(club => getClubCompetitions(club).includes(league.league_slug)) : [];
+  const intro = !league || loading ? ""
+    : !playing ? `In der Saison ${CURRENT_SEASON} wird dieser Wettbewerb nicht gespielt.`
+    : guide?.intro ?? whoShows(league, providers, leagues);
+  const today = new Date().toISOString().slice(0, 10);
+  const plan = guide?.plan?.filter(({ until }) => !until || until >= today) ?? [];
+  const national = participants.some(isNation);
+  const teams = national ? "Teams" : "Vereine";
+  const channels = plan.length > 0 ? list([...new Set(plan.flatMap(day => day.slots.flatMap(slot => slot.on.map(name => providerLabel({ provider_name: name })))))]) : "";
+  const upcoming = guide?.dates?.filter(({ until }) => until >= today) ?? [];
 
-  const participatingClubs = getParticipatingClubs()
-    .sort((a, b) => (b.popularity_score || 0) - (a.popularity_score || 0))
-    .slice(0, 8);
-  const streamingCoverage = getStreamingCoverage();
-
+  // Header und Footer bleiben immer an derselben Stelle, siehe ClubDetail
   return (
-    <div className="min-h-screen bg-gray-50">
-      <SEOHead 
-        title={`${league?.league} Streaming-Guide | MatchStream`}
-        description={`Alle Streaming-Optionen für ${league?.league}. Vergleiche Sky, DAZN & Co für alle ${league?.['number of games']} Spiele der Saison.`}
-        keywords={`${league?.league} Stream, ${league?.league} schauen, Fußball Streaming, ${league?.['country code'] || ''}`}
-        canonical={`https://matchstream.de/competition/${slug}`}
-        ogType="website"
-        ogImage={league?.icon || "/banner.png"}
-        structuredData={{
-          "@context": "https://schema.org",
-          "@type": "SportsOrganization",
-          "name": league?.league,
-          "sport": "Fußball",
-          "url": `https://matchstream.de/competition/${slug}`,
-          "numberOfGames": league?.['number of games'],
-          "memberOf": {
-            "@type": "Country",
-            "name": league?.['country code']
-          }
-        }}
-      />
+    <div className="page">
+      {league && !loading && (
+        <SEOHead
+          title={channels
+            ? `${titled} live: Sendeplan, Sender & Preise | MatchStream`
+            : `${titled} live streamen: Sender & Preise | MatchStream`}
+          description={channels
+            ? `${titled}: Welches Spiel läuft wo? Sendeplan für ${channels}, alle Abos mit Preis und was es kostenlos im Fernsehen gibt.`
+            : guide ? `${titled}: Wer zeigt welche Spiele live? Sender, Termine, was kostenlos im Fernsehen läuft und alle Abos mit Preis.`
+            : playing ? `Wer zeigt ${titled} live? ${intro} Alle Abos mit Preis und Zahl der Spiele.`
+            : `${name}: ${intro} Übersicht über Vereine und Anbieter.`}
+          canonical={`https://matchstream.de/competition/${league.league_slug}`}
+          breadcrumbs={[{ name: "Vereine & Ligen", path: "/competition" }, { name, path: `/competition/${league.league_slug}` }]}
+          structuredData={{
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": `${name} live sehen`,
+            "description": intro,
+            "url": `https://matchstream.de/competition/${league.league_slug}`,
+            ...(guide && { "dateModified": guide.checked }),
+          }}
+        />
+      )}
       <Header />
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
-        {/* Hero Section */}
-        <div className="bg-white rounded-lg shadow-sm mb-6 p-4 sm:p-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-            <div className="bg-gray-100 rounded-lg p-3 sm:p-4 self-center sm:self-auto">
-              <Trophy className="h-12 w-12 sm:h-16 sm:w-16 text-gray-600" />
-            </div>
-            <div className="flex-1 text-center sm:text-left">
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">{league.league}</h1>
-              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-gray-600 text-sm sm:text-base">
-                <div className="flex items-center gap-1">
-                  <Play className="h-4 w-4" />
-                  {league['number of games']} Spiele pro Saison
-                </div>
-                <div className="flex items-center gap-1">
-                  <Users className="h-4 w-4" />
-                  {participatingClubs.length} Teilnehmer
-                </div>
-                {league['country code'] && (
-                  <Badge variant="outline">{league['country code']}</Badge>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-6">
-            {/* Participating Teams */}
-            <Card>
-              <CardHeader>
-                <CardTitle><h2>Teilnehmer</h2></CardTitle>
-              </CardHeader>
-              <CardContent>
-                {participatingClubs.length > 0 ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4">
-                    {participatingClubs.map((club) => (
-                      <Link
-                        key={club.club_id}
-                        to={`/club/${club.slug}`}
-                        className="flex flex-col items-center p-2 sm:p-3 bg-gray-50 rounded-lg hover:bg-green-50 border border-transparent hover:border-green-300 transition-colors"
-                      >
-                        <div className="mb-2">
-                          {club.logo_url ? (
-                            <img src={club.logo_url} alt={`${club.name} Logo`} className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
-                          ) : (
-                            <div className="w-6 h-6 sm:w-8 sm:h-8 bg-gray-300 rounded-full flex items-center justify-center text-xs sm:text-sm">
-                              ⚽
-                            </div>
-                          )}
-                        </div>
-                        <span className="text-xs text-center font-medium leading-tight">{club.name}</span>
-                      </Link>
-                    ))}
+      <main className="min-h-[60vh] pb-20">
+        {league && !loading && !error && (
+          <PageHead
+            breadcrumb={[{ label: "Vereine & Ligen", href: "/competition" }, { label: name }]}
+            badge={<LeagueFlag slug={league.league_slug} className="h-9 w-[3.375rem] rounded-md md:h-12 md:w-[4.5rem]" />}
+            title={`${name} live sehen`}
+            intro={intro}
+          >
+            {playing && (
+              <ul aria-label="Auf dieser Seite" className="mt-6 flex flex-wrap gap-2">
+                {([["preise", "Abos und Preise"], plan.length > 0 && ["sendeplan", "Sendeplan"], guide && ["kostenlos", "Kostenlos im TV"], participants.length > 0 && ["vereine", teams]] as ([string, string] | false | undefined)[])
+                  .map(item => item && <li key={item[0]}><a href={`#${item[0]}`} className="chip-link">{item[1]}</a></li>)}
+              </ul>
+            )}
+          </PageHead>
+        )}
+        <div className="wrap">
+          {error ? <DataError /> : loading || !league ? (
+            <p role="status" className="mt-6 text-gray-700">Wettbewerb und Preise werden geladen.</p>
+          ) : (
+            <>
+              {playing && (
+                <div className="mt-9 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+                  <div className="space-y-14">
+                    <section id="preise" aria-label="Abos" className="scroll-mt-6">
+                      <Result title="Diese Abos brauchst du" providers={providers} leagues={leagues} selected={[league.league_slug]} compare={`?league=${league.league_slug}`} billing={billing} onBillingChange={setBilling} />
+                    </section>
+                    {guide && (
+                      <>
+                        {plan.length > 0 && (
+                          <section aria-labelledby="sendeplan">
+                            <h2 id="sendeplan" className={H2}>Sendeplan: Wann läuft was, und wo?</h2>
+                            <WeekPlan days={plan} />
+                          </section>
+                        )}
+                        <section aria-labelledby="kostenlos">
+                          <h2 id="kostenlos" className={H2}>Kostenlos zu sehen</h2>
+                          <Rows rows={guide.free.map(({ channel, text }) => [channel, text])} />
+                        </section>
+                        {upcoming.length > 0 && (
+                          <section aria-labelledby="termine">
+                            <h2 id="termine" className={H2}>Nächste Termine</h2>
+                            <Rows rows={upcoming.map(({ name, date }) => [name, date])} />
+                          </section>
+                        )}
+                      </>
+                    )}
                   </div>
-                ) : (
-                  <div className="text-center py-8 text-gray-500">
-                    <Users className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                    <p className="text-sm sm:text-base">Keine teilnehmenden Vereine in der Datenbank gefunden</p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Streaming Coverage */}
-            <Card>
-              <CardHeader>
-                <CardTitle><h2>Streaming-Verfügbarkeit</h2></CardTitle>
-              </CardHeader>
-              <CardContent>
-                {streamingCoverage.length > 0 ? (
-                  <>
-                    {/* Desktop Table View */}
-                    <div className="hidden md:block overflow-x-auto">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead>Anbieter</TableHead>
-                            <TableHead>Spiele</TableHead>
-                            <TableHead>Abdeckung</TableHead>
-                            <TableHead>Preis & Abonnement</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {streamingCoverage.map((item, index) => (
-                            <TableRow key={index}>
-                              <TableCell>
-                                <div className="flex items-center gap-3">
-                                  {item.provider.logo_url ? (
-                                    <img 
-                                      src={item.provider.logo_url} 
-                                      alt={item.provider.provider_name} 
-                                      className="w-8 h-8 object-contain" 
-                                    />
-                                  ) : (
-                                    <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
-                                      📺
-                                    </div>
-                                  )}
-                                  <span className="font-medium">{item.provider.provider_name}</span>
-                                </div>
-                              </TableCell>
-                              <TableCell>
-                                {item.coveredGames}/{item.totalGames}
-                              </TableCell>
-                              <TableCell>
-                                <Badge 
-                                  className={
-                                    item.percentage >= 90 ? 'bg-green-500' : 
-                                    item.percentage >= 50 ? 'bg-orange-500' : 
-                                    'bg-red-500'
-                                  }
-                                >
-                                  {item.percentage}%
-                                </Badge>
-                              </TableCell>
-                              <TableCell>
-                                <div className="flex flex-col gap-2">
-                                  <span>ab {parsePrice(item.provider.monthly_price).toFixed(2)}€/Monat</span>
-                                  {item.provider.affiliate_url && (
-                                    <Button 
-                                      size="sm"
-                                      className="bg-green-600 hover:bg-green-700 text-white"
-                                      onClick={() => window.open(item.provider.affiliate_url, '_blank')}
-                                    >
-                                      Jetzt abonnieren
-                                    </Button>
-                                  )}
-                                </div>
-                              </TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
+                  <aside className="space-y-4">
+                    <div className="card p-5">
+                      <h2 className="font-bold text-gray-900">{national ? "Und dein Verein?" : "Dein Verein spielt noch woanders?"}</h2>
+                      <p className="mb-4 mt-1 text-gray-700">{national ? "Der Abo-Finder rechnet Nationalteam und Verein zusammen." : "Pokal und Europapokal laufen oft bei anderen Anbietern. Der Abo-Finder rechnet alles zusammen."}</p>
+                      <Link to={`/wizard?league=${league.league_slug}${billing === "yearly" ? "&laufzeit=12" : ""}`} className="btn-outline w-full">Im Abo-Finder öffnen</Link>
                     </div>
-
-                    {/* Mobile Card View */}
-                    <div className="md:hidden space-y-3">
-                      {streamingCoverage.map((item, index) => (
-                        <div key={index} className="bg-gray-50 rounded-lg p-4">
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-3">
-                              {item.provider.logo_url ? (
-                                <img 
-                                  src={item.provider.logo_url} 
-                                  alt={item.provider.provider_name} 
-                                  className="w-8 h-8 object-contain" 
-                                />
-                              ) : (
-                                <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
-                                  📺
-                                </div>
-                              )}
-                              <span className="font-medium text-sm">{item.provider.provider_name}</span>
-                            </div>
-                            <Badge 
-                              className={
-                                item.percentage >= 90 ? 'bg-green-500' : 
-                                item.percentage >= 50 ? 'bg-orange-500' : 
-                                'bg-red-500'
-                              }
-                            >
-                              {item.percentage}%
-                            </Badge>
-                          </div>
-                          <div className="grid grid-cols-2 gap-3 text-sm mb-3">
-                            <div>
-                              <span className="text-gray-600">Spiele:</span>
-                              <span className="ml-1 font-medium">{item.coveredGames}/{item.totalGames}</span>
-                            </div>
-                            <div>
-                              <span className="text-gray-600">Preis:</span>
-                              <span className="ml-1 font-medium">ab {parsePrice(item.provider.monthly_price).toFixed(2)}€/Mon.</span>
-                            </div>
-                          </div>
-                          {item.provider.affiliate_url && (
-                            <Button 
-                              className="w-full bg-green-600 hover:bg-green-700 text-white text-sm"
-                              onClick={() => window.open(item.provider.affiliate_url, '_blank')}
-                            >
-                              Jetzt abonnieren
-                            </Button>
-                          )}
-                        </div>
-                      ))}
+                    <div className="card p-5 text-gray-700">
+                      <p><strong className="text-gray-900">{count(league["number of games"])} Spiele</strong> {spanOf(league.league_slug)}</p>
+                      <p className="mt-2"><Link to={`/vergleich?league=${league.league_slug}`} className="text-link">Alle Abos im Vergleich</Link></p>
                     </div>
-                  </>
-                ) : (
-                  <div className="text-center py-8 text-gray-500">
-                    <Play className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                    <p className="text-sm sm:text-base">Keine Streaming-Anbieter für diese Liga verfügbar</p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Sidebar */}
-          <div>
-            <Card>
-              <CardHeader>
-                <CardTitle><h2>Beste Kombi für {league.league}</h2></CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Finde die optimale Streaming-Lösung für alle {league.league} Spiele
+                    <AdSlot placement="wettbewerb" narrow />
+                  </aside>
+                </div>
+              )}
+              {participants.length > 0 && (
+                <section aria-labelledby="vereine" className="mt-14">
+                  <h2 id="vereine" className={H2}>{teams}: {name}</h2>
+                  <ClubTiles label={`${teams}: ${name}`} clubs={participants} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
+                </section>
+              )}
+              {guide && (
+                <p className="mt-10 text-sm text-gray-600">
+                  Stand der Sender und Termine: {germanDate(guide.checked)}. Quellen:{" "}
+                  {guide.sources.map((source, i) => (
+                    <span key={source.url}>{i > 0 && ", "}<a href={source.url} target="_blank" rel="noopener" className="text-link">{source.name}</a></span>
+                  ))}
                 </p>
-                <Button 
-                  className="w-full bg-green-600 hover:bg-green-700"
-                  onClick={() => {
-                    window.location.href = `/wizard?league=${league.league_slug}`;
-                  }}
-                >
-                  Jetzt optimieren
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Quick Stats */}
-            <Card className="mt-4">
-              <CardHeader>
-                <CardTitle><h2>Liga-Statistiken</h2></CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Gesamte Spiele:</span>
-                  <span className="font-medium">{league['number of games']}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Teilnehmer:</span>
-                  <span className="font-medium">{participatingClubs.length}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Streaming-Anbieter:</span>
-                  <span className="font-medium">{streamingCoverage.length}</span>
-                </div>
-                {streamingCoverage.length > 0 && (
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Beste Abdeckung:</span>
-                    <span className="font-medium">{streamingCoverage[0].percentage}%</span>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
+              )}
+            </>
+          )}
         </div>
-      </div>
-
+      </main>
       <Footer />
     </div>
   );

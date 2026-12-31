@@ -1,98 +1,73 @@
-
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import GlobalSearch from "@/components/GlobalSearch";
+
+const NAV = [
+  { name: "Vergleich", href: "/vergleich" },
+  { name: "Vereine & Ligen", href: "/competition" },
+  { name: "Anbieter", href: "/streaming-provider" },
+  { name: "Deals & News", href: "/deals" },
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
-
-
-
-  const isActive = (path: string) => location.pathname === path;
+  const { pathname } = useLocation();
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 shrink-0">
-            <img src="/favicon.ico" alt="MatchStream" className="w-8 h-8 object-contain" />
-            <span className="text-xl font-bold text-green-600">MatchStream</span>
+    <header className="relative border-b border-gray-200 bg-white">
+      <div className="wrap">
+        <div className="flex h-16 items-center justify-between">
+          <Link to="/" className="flex shrink-0 items-center space-x-2">
+            <img src="/favicon.png" alt="" className="h-8 w-8" />
+            <span className="text-xl font-bold text-green-700">MatchStream</span>
           </Link>
 
-          {/* Desktop Navigation - Centered */}
-          <div className="hidden md:flex flex-1 justify-center">
-            <nav className="flex items-center space-x-8">
-              {[
-                { name: "Vergleich", href: "/vergleich" },
-                { name: "Vereine & Ligen", href: "/competition" },
-                { name: "Anbieter", href: "/streaming-provider" },
-                { name: "Deals & News", href: "/deals" },
-              ].map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={`text-sm font-medium transition-colors ${isActive(item.href)
-                    ? "text-green-600 border-b-2 border-green-600 pb-4"
-                    : "text-gray-700 hover:text-green-600"
-                    }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          {/* Right Actions */}
-          <div className="hidden md:flex items-center space-x-4 shrink-0">
-            <GlobalSearch />
-            <Button asChild className="bg-green-600 hover:bg-green-700 text-white shadow-md">
-              <Link to="/wizard">
-                Beste Kombination finden
+          <nav aria-label="Hauptmenü" className="hidden flex-1 justify-center space-x-5 md:flex lg:space-x-8">
+            {NAV.map(item => (
+              <Link
+                key={item.name}
+                to={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`text-sm font-medium transition-colors ${pathname === item.href
+                  ? "text-green-800 underline decoration-2 underline-offset-8"
+                  : "text-gray-700 hover:text-green-800"}`}
+              >
+                {item.name}
               </Link>
-            </Button>
-          </div>
+            ))}
+          </nav>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="sm"
+          <div className="flex shrink-0 items-center gap-1 md:gap-3">
+            <GlobalSearch />
+            <Link to="/wizard" className="btn hidden min-h-10 px-4 text-sm md:inline-flex">Abo-Finder</Link>
+            <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={isMenuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-700 transition-colors hover:bg-green-50 hover:text-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 md:hidden"
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
+              {isMenuOpen ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200">
-            <nav className="space-y-2">
-              {[
-                { name: "Beste Kombination finden", href: "/wizard" },
-                { name: "Vergleich", href: "/vergleich" },
-                { name: "Vereine & Ligen", href: "/competition" },
-                { name: "Anbieter", href: "/streaming-provider" },
-                { name: "Deals & News", href: "/deals" },
-              ].map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={`block px-3 py-2 text-base font-medium transition-colors ${isActive(item.href)
-                    ? "text-green-600 bg-green-50"
-                    : "text-gray-700 hover:text-green-600 hover:bg-gray-50"
-                    }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
+          <nav aria-label="Hauptmenü" className="space-y-1 border-t border-gray-200 py-4 md:hidden">
+            <Link to="/wizard" onClick={() => setIsMenuOpen(false)} className="btn mb-2 w-full">Abo-Finder</Link>
+            {NAV.map(item => (
+              <Link
+                key={item.name}
+                to={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                onClick={() => setIsMenuOpen(false)}
+                className={`block rounded-lg px-3 py-2.5 font-medium transition-colors ${pathname === item.href ? "bg-green-50 text-green-800" : "text-gray-700 hover:bg-green-50 hover:text-green-800"}`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
         )}
       </div>
     </header>

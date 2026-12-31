@@ -19,8 +19,6 @@ export const generateSitemapEntries = (): SitemapEntry[] => {
     { url: `${baseUrl}/deals`, lastmod: currentDate, changefreq: 'daily', priority: 0.7 },
     
     // SEO Landing Pages
-    { url: `${baseUrl}/bundesliga-streaming`, lastmod: currentDate, changefreq: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/champions-league-streaming`, lastmod: currentDate, changefreq: 'weekly', priority: 0.9 },
     
     // Legal Pages
     { url: `${baseUrl}/impressum`, lastmod: currentDate, changefreq: 'yearly', priority: 0.3 },

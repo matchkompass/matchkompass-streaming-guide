@@ -1,165 +1,97 @@
-import React, { useState, useMemo } from 'react';
-import { Check, ChevronsUpDown, Search, X } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import {
-    Command,
-    CommandEmpty,
-    CommandGroup,
-    CommandInput,
-    CommandItem,
-    CommandList,
-} from "@/components/ui/command";
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover";
-import { Badge } from "@/components/ui/badge";
-import { Club } from "@/hooks/useClubs";
-import { LeagueEnhanced } from "@/hooks/useLeaguesEnhanced";
+import { Check } from "lucide-react";
+import ClubBadge from "@/components/ClubBadge";
+import ClubChips from "@/components/ClubChips";
+import ClubSearch from "@/components/ClubSearch";
+import LeagueName from "@/components/LeagueName";
+import type { Club } from "@/hooks/useClubs";
 
-export interface SearchEntity {
-    type: 'club' | 'league';
-    id: string | number; // slug for league, id for club
-    name: string;
-    icon?: string;
-}
+// Schnellwahl, solange nichts gewählt ist. Alle anderen findet die Suche.
+const TOP_CLUBS = [
+  ["fc-bayern-münchen", "Bayern"], ["borussia-dortmund", "Dortmund"], ["fc-schalke-04", "Schalke"],
+  ["eintracht-frankfurt", "Frankfurt"], ["1-fc-köln", "Köln"],
+];
+const POPULAR = ["bundesliga", "second_bundesliga", "dfb_pokal", "champions_league", "premier_league", "la_liga"];
 
 interface ComparisonSearchProps {
-    clubs: Club[];
-    leagues: LeagueEnhanced[];
-    selectedEntities: SearchEntity[];
-    onSelectionChange: (entities: SearchEntity[]) => void;
-    placeholder?: string;
+  clubs: Club[];
+  leagues: string[];
+  selectedClubs: Club[];
+  /** Wettbewerbe der gewählten Vereine, auch abgewählte */
+  clubLeagues: string[];
+  selectedLeagues: string[];
+  /** Noch nichts gewählt, der Vergleich zeigt seinen Start */
+  isDefault: boolean;
+  onClubsChange: (clubs: Club[]) => void;
+  onLeaguesChange: (slugs: string[]) => void;
+  onShowAll: () => void;
+  onClear: () => void;
 }
 
-const ComparisonSearch: React.FC<ComparisonSearchProps> = ({
-    clubs,
-    leagues,
-    selectedEntities,
-    onSelectionChange,
-    placeholder,
-}) => {
-    const [open, setOpen] = useState(false);
-    const [inputValue, setInputValue] = useState("");
+const chip = (active: boolean) => `inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-sm font-medium transition-colors sm:px-3.5 ${active
+  ? "border-green-700 bg-green-100 text-green-900 hover:bg-green-50"
+  : "border-gray-200 bg-white text-gray-700 hover:border-green-700 hover:bg-green-50"}`;
 
-    // Memoize options to avoid re-calculation
-    const options = useMemo(() => {
-        const clubOptions: SearchEntity[] = clubs.map(c => ({
-            type: 'club',
-            id: c.club_id,
-            name: c.name || "Unknown Club",
-            icon: c.logo_url || "⚽"
-        }));
+// Am Handy eine Zeile zum Wischen, damit die Abos nicht nach unten rutschen
+const ROW = "-mx-1 flex items-center gap-2 px-1 py-1 max-sm:overflow-x-auto sm:flex-wrap";
 
-        const leagueOptions: SearchEntity[] = leagues.map(l => ({
-            type: 'league',
-            id: l.league_slug,
-            name: l.league,
-            icon: "🏆"
-        }));
+const ComparisonSearch = ({ clubs, leagues, selectedClubs, clubLeagues, selectedLeagues, isDefault, onClubsChange, onLeaguesChange, onShowAll, onClear }: ComparisonSearchProps) => {
+  const noClub = selectedClubs.length === 0;
+  const all = noClub && selectedLeagues.length === 0;
+  const choices = [...new Set([...(noClub ? POPULAR.filter(slug => leagues.includes(slug)) : clubLeagues), ...selectedLeagues])];
+  const add = (club: Club) => onClubsChange([...selectedClubs, club]);
+  const toggle = (slug: string) => {
+    const next = selectedLeagues.includes(slug) ? selectedLeagues.filter(s => s !== slug) : [...selectedLeagues, slug];
+    if (noClub && next.length === 0) onShowAll();
+    else onLeaguesChange(next);
+  };
 
-        return [...leagueOptions, ...clubOptions];
-    }, [clubs, leagues]);
-
-    const filteredOptions = useMemo(() => {
-        if (!inputValue) return options.slice(0, 20); // Limit initial view
-        const lower = inputValue.toLowerCase();
-        return options.filter(n => n.name.toLowerCase().includes(lower)).slice(0, 20);
-    }, [options, inputValue]);
-
-    const toggleSelection = (entity: SearchEntity) => {
-        const isSelected = selectedEntities.some(e => e.type === entity.type && e.id === entity.id);
-        if (isSelected) {
-            onSelectionChange(selectedEntities.filter(e => !(e.type === entity.type && e.id === entity.id)));
-        } else {
-            onSelectionChange([...selectedEntities, entity]);
-        }
-    };
-
-    return (
-        <div className="w-full">
-            <Popover open={open} onOpenChange={setOpen}>
-                <PopoverTrigger asChild>
-                    <Button
-                        variant="outline"
-                        role="combobox"
-                        aria-expanded={open}
-                        className="w-full justify-between h-14 text-base border-2 border-green-500/20 hover:border-green-500/50 hover:bg-green-50/50 transition-all shadow-sm group"
-                    >
-                        {selectedEntities.length > 0 ? (
-                            <div className="flex gap-1 flex-wrap truncate">
-                                {selectedEntities.map((entity) => (
-                                    <Badge
-                                        key={`${entity.type}-${entity.id}`}
-                                        variant="secondary"
-                                        className="mr-1 bg-green-100 text-green-800 border-green-200 hover:bg-green-200"
-                                    >
-                                        {entity.name}
-                                        <span
-                                            className="ml-1 text-xs opacity-50 cursor-pointer hover:opacity-100 p-0.5"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                toggleSelection(entity);
-                                            }}
-                                        >
-                                            <X className="h-3 w-3" />
-                                        </span>
-                                    </Badge>
-                                ))}
-                            </div>
-                        ) : (
-                            <div className="flex items-center text-gray-500 group-hover:text-green-700 transition-colors">
-                                <Search className="mr-2 h-4 w-4 text-green-600" />
-                                <span className="">{placeholder || "Suche nach Vereinen (z.B. FC Bayern) oder Ligen..."}</span>
-                            </div>
-                        )}
-                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                    </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
-                    <Command shouldFilter={false}>
-                        <CommandInput
-                            placeholder="Suche nach Verein oder Liga..."
-                            value={inputValue}
-                            onValueChange={setInputValue}
-                        />
-                        <CommandList>
-                            <CommandEmpty>Keine Ergebnisse gefunden.</CommandEmpty>
-                            <CommandGroup heading="Vorschläge">
-                                {filteredOptions.map((option) => {
-                                    const isSelected = selectedEntities.some(e => e.type === option.type && e.id === option.id);
-                                    return (
-                                        <CommandItem
-                                            key={`${option.type}-${option.id}`}
-                                            value={option.name}
-                                            onSelect={() => {
-                                                toggleSelection(option);
-                                                setOpen(false);
-                                            }}
-                                        >
-                                            <Check
-                                                className={cn(
-                                                    "mr-2 h-4 w-4",
-                                                    isSelected ? "opacity-100" : "opacity-0"
-                                                )}
-                                            />
-                                            <div className="flex items-center gap-2 flex-1">
-                                                {option.icon && (option.icon.startsWith('http') ? <img src={option.icon} alt="" className="w-5 h-5 object-contain" /> : <span>{option.icon}</span>)}
-                                                <span>{option.name}</span>
-                                                <span className="text-xs text-gray-400 ml-auto capitalize">{option.type === 'league' ? 'Wettbewerb' : 'Verein'}</span>
-                                            </div>
-                                        </CommandItem>
-                                    );
-                                })}
-                            </CommandGroup>
-                        </CommandList>
-                    </Command>
-                </PopoverContent>
-            </Popover>
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
+        <div className="lg:w-96 lg:shrink-0">
+          <ClubSearch
+            compact
+            label="Team oder Wettbewerb"
+            placeholder="Anderes Team, andere Liga"
+            clubs={clubs.filter(club => !selectedClubs.includes(club))}
+            onSelect={add}
+            leagues={leagues.filter(slug => !selectedLeagues.includes(slug))}
+            onSelectLeague={toggle}
+          />
         </div>
-    );
+        {noClub ? (
+          <ul aria-label="Beliebte Vereine" className={ROW}>
+            {TOP_CLUBS.map(([slug, name]) => {
+              const club = clubs.find(c => c.slug === slug);
+              return club && (
+                <li key={slug}>
+                  <button type="button" aria-label={club.name ?? name} onClick={() => add(club)} className={chip(false)}>
+                    <ClubBadge slug={slug} className="-ml-1 h-6 w-6" />
+                    {name}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : <ClubChips clubs={selectedClubs} onRemove={club => onClubsChange(selectedClubs.filter(c => c !== club))} />}
+      </div>
+      {choices.length === 0 ? <p className="py-2 text-gray-700">Für diese Auswahl ist in dieser Saison kein Wettbewerb hinterlegt.</p> : (
+        <div role="group" aria-label="Wettbewerbe" className={ROW}>
+          {choices.map(slug => {
+            const active = selectedLeagues.includes(slug);
+            return (
+              <button key={slug} type="button" aria-pressed={active} onClick={() => toggle(slug)} className={chip(active)}>
+                <LeagueName slug={slug} />
+                {active && <Check className="h-4 w-4 shrink-0" aria-hidden />}
+              </button>
+            );
+          })}
+          {noClub && <button type="button" aria-pressed={all} onClick={all ? onClear : onShowAll} className={chip(all)}>Alle Wettbewerbe</button>}
+          {!isDefault && <button type="button" onClick={onClear} className="text-link ml-1 min-h-10 shrink-0 text-sm">Zurücksetzen</button>}
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default ComparisonSearch;

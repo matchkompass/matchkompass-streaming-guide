@@ -15,6 +15,16 @@
       "source": "/ligen",
       "destination": "/competition",
       "permanent": true
+    },
+    {
+      "source": "/bundesliga-streaming",
+      "destination": "/competition/bundesliga",
+      "permanent": true
+    },
+    {
+      "source": "/champions-league-streaming",
+      "destination": "/competition/champions_league",
+      "permanent": true
     }
   ],
   "rewrites": [

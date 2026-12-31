@@ -8,8 +8,8 @@ export const LEAGUE_CLUSTERS = [
         leagues: [
             { slug: "bundesliga", name: "Bundesliga", flag: "🇩🇪" },
             { slug: "second_bundesliga", name: "2. Bundesliga", flag: "🇩🇪" },
-            { slug: "third_bundesliga", name: "3. Bundesliga", flag: "🇩🇪" },
-            { slug: "dfb_pokal", name: "DFB Pokal", flag: "🇩🇪" }
+            { slug: "third_bundesliga", name: "3. Liga", flag: "🇩🇪" },
+            { slug: "dfb_pokal", name: "DFB-Pokal", flag: "🇩🇪" }
         ]
     },
     {
@@ -23,6 +23,18 @@ export const LEAGUE_CLUSTERS = [
             { slug: "europa_league", name: "Europa League", flag: "🏅" },
             { slug: "conference_league", name: "Conference League", flag: "🏅" },
             { slug: "club_world_cup", name: "Klub-Weltmeisterschaft", flag: "🌍" }
+        ]
+    },
+    {
+        name: "🌐 Nationalteams",
+        key: "nationalteams",
+        color: "bg-green-50 border-green-200",
+        headerColor: "bg-green-100 text-green-800",
+        expandedByDefault: false,
+        leagues: [
+            { slug: "nations_league", name: "Nations League", flag: "🏆" },
+            { slug: "em_qualifikation", name: "EM-Qualifikation 2028", flag: "🏆" },
+            { slug: "frauen_wm", name: "Frauen-WM 2027", flag: "🌍" }
         ]
     },
     {
@@ -40,7 +52,7 @@ export const LEAGUE_CLUSTERS = [
             { slug: "eredevise", name: "Eredivisie", flag: "🇳🇱" },
             { slug: "liga_portugal", name: "Liga Portugal", flag: "🇵🇹" },
             { slug: "saudi_pro_league", name: "Saudi Pro League", flag: "🇸🇦" },
-            { slug: "mls", name: "Major Soccer League", flag: "🇺🇸" }
+            { slug: "mls", name: "Major League Soccer", flag: "🇺🇸" }
         ]
     },
     {
