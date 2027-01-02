@@ -21,7 +21,7 @@ const PageHead = ({ title, intro, breadcrumb, badge, large, children }: PageHead
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
-      className="pointer-events-none absolute right-[3%] top-0 -z-10 hidden h-60 w-60 text-green-700/15 md:block"
+      className="pointer-events-none absolute right-[3%] top-0 -z-10 hidden h-56 w-56 text-green-700/15 md:block"
     >
       <path d="M200 0v240" />
       <circle cx="200" cy="130" r="110" />

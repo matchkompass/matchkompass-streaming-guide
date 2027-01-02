@@ -13,7 +13,8 @@ import NotFound from "./pages/NotFound";
 
 // Neue Seiten oben beginnen, bei „Zurück“ bleibt die alte Position. Mit #abschnitt dorthin, sobald die Daten da sind.
 const ScrollToTop = () => {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key: entryKey } = useLocation();
+  const key = entryKey + hash; // Zwei Sprünge auf derselben Seite sind zwei Stellen
   const type = useNavigationType();
   const entry = useRef({ key, type });
   entry.current = { key, type };

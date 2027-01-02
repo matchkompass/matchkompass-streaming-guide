@@ -12,6 +12,8 @@ import { groupByProvider, priceRange } from "@/lib/providerGroups";
 import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 
 const MAX_NAMES = 4;
+/** Die bekanntesten Anbieter, so wie sie in der Datenbank heißen. Die Reihenfolge ergibt sich aus den Spielen. */
+const FEATURED = ["Sky", "WOW", "DAZN", "MagentaTV", "waipu.tv", "Amazon Prime Video"];
 
 const namesOf = (slugs: string[]) => {
   const names = slugs.map(slug => LEAGUE_SLUG_TO_NAME[slug]);
@@ -19,9 +21,9 @@ const namesOf = (slugs: string[]) => {
   return rest > 1 ? `${names.slice(0, MAX_NAMES).join(", ")} und ${rest} weitere` : list(names);
 };
 
-/** Die sechs Anbieter mit den meisten Bundesliga-Spielen, am Handy fünf: was sie zeigen, was ihre Abos kosten, und der Knopf dorthin */
+/** Sechs bekannte Anbieter, die meisten Bundesliga-Spiele zuerst, am Handy fünf: was sie zeigen, was ihre Abos kosten, und der Knopf dorthin */
 const ProviderOverview = ({ leagues, providers }: { leagues: LeagueEnhanced[]; providers: StreamingProviderEnhanced[] }) => {
-  const groups = useMemo(() => groupByProvider(providers, leagues).slice(0, 6), [providers, leagues]);
+  const groups = useMemo(() => groupByProvider(providers, leagues).filter(({ name }) => FEATURED.includes(name)), [providers, leagues]);
 
   return (
     <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">

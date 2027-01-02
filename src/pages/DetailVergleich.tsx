@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { Download, Minus, Pin, X, Check, TrendingUp, Users, Shield, Sparkles, CreditCard, Monitor, Trophy, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -28,7 +28,8 @@ import AdSlot from "@/components/AdSlot";
 import LeagueName from "@/components/LeagueName";
 import StackBar from "@/components/StackBar";
 import { cheapest, costPerGame, leagueCoverage, measurePackage, sortPackages } from "@/lib/comparison";
-import { count, coverageText, packageNames } from "@/lib/combinationText";
+import { count, coverageText, list, packageNames } from "@/lib/combinationText";
+import { allFree } from "@/lib/nations";
 import { providerColor } from "@/lib/providerColor";
 import { describePackage, isInSeason, packagePrice, YEARLY_ONLY, type Billing } from "@/lib/wizard";
 import { LEAGUE_CLUSTERS, LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
@@ -238,9 +239,10 @@ const DetailVergleich = () => {
   const subject = selectedClubs.length === 1 ? selectedClubs[0].name
     : selectedClubs.length === 0 && selectedLeagues.length === 1 ? LEAGUE_SLUG_TO_NAME[selectedLeagues[0]]
     : "deine Auswahl";
-  const title = selectedClubs.length === 1 ? `Abos für ${subject}`
-    : selectedClubs.length > 1 ? "Abos für deine Auswahl"
-    : `Fußball-Abos im Vergleich ${CURRENT_SEASON}`;
+  // Ohne Wettbewerb stehen alle Abos da, und für Deutschland allein braucht es keins. Beides wären keine „Abos für …“.
+  const title = !hasSelection || selectedClubs.length === 0 || allFree(selectedClubs) ? `Fußball-Abos im Vergleich ${CURRENT_SEASON}`
+    : selectedClubs.length === 1 ? `Abos für ${subject}`
+    : "Abos für deine Auswahl";
 
   // Gezählt werden immer ganze Wettbewerbe. Ein Vereinsname an der Zahl wäre deshalb falsch.
   const onlyLeague = selectedClubs.length === 0 && selectedLeagues.length === 1 ? LEAGUE_SLUG_TO_NAME[selectedLeagues[0]] : "";
@@ -312,6 +314,7 @@ const DetailVergleich = () => {
     ));
 
   const lowest = [...best].sort((a, b) => a.option.price - b.option.price)[0];
+  const unknown = lowest ? selectedLeagues.filter(slug => isInSeason(slug) && !lowest.option.leagues.some(l => l.slug === slug)) : [];
   /** Steht direkt über den Abos: das Ergebnis in einem Satz, dann die Reihenfolge */
   const lead = (
     <div>
@@ -321,6 +324,8 @@ const DetailVergleich = () => {
         </p>
       )}
       <p className="text-sm text-gray-600">
+        {hasSelection && selectedClubs.length > 0 && "Gezählt werden alle Spiele der Wettbewerbe, nicht nur die eines einzelnen Teams. "}
+        {unknown.length > 0 && `Kein Anbieter bekannt: ${list(unknown.map(slug => LEAGUE_SLUG_TO_NAME[slug]))}. `}
         {hasSelection ? "Sortiert nach gezeigten Spielen, dann nach Preis." : "Sortiert nach Spielen in Bundesliga, Premier League, La Liga, Serie A, Ligue 1, Champions League und Europa League, dann nach Preis."}
         {" "}Provisionen ändern daran nichts.
       </p>
@@ -407,7 +412,7 @@ const DetailVergleich = () => {
                 const furtherOffers = otherSports(provider);
 
                 return (
-                  <Card key={provider.streamer_id} onFocus={keepFocusBelowTitle} className="overflow-clip border-2 border-gray-100 shadow-sm transition-all hover:shadow-md">
+                  <div key={provider.streamer_id} onFocus={keepFocusBelowTitle} className="card overflow-clip">
                     {/* Aufgeklappt ist die Karte oft höher als der Bildschirm, dann bleibt die Titelzeile stehen */}
                     <div className={`flex items-start justify-between gap-3 bg-white px-4 min-[360px]:px-6 ${isExpanded ? "sticky top-0 z-10 border-b border-gray-100 py-3" : "pt-6"}`}>
                       <div className="flex min-w-0 items-center gap-3">
@@ -464,7 +469,7 @@ const DetailVergleich = () => {
                                 type="button"
                                 aria-pressed={activeTab === tab.id}
                                 onClick={() => setActiveTabs(prev => ({ ...prev, [provider.streamer_id]: tab.id }))}
-                                className={`flex-1 flex flex-col items-center justify-center py-1.5 rounded-md transition-all ${activeTab === tab.id
+                                className={`flex-auto flex flex-col items-center justify-center py-1.5 rounded-md transition-all ${activeTab === tab.id
                                   ? 'bg-white text-green-700 shadow-sm border border-green-200'
                                   : 'text-gray-600 hover:text-green-700'
                                   }`}
@@ -578,7 +583,7 @@ const DetailVergleich = () => {
                                           </div>
                                           <span className={`text-xs font-medium ${active ? "text-gray-700" : "text-gray-600"}`}>{label}</span>
                                         </div>
-                                        <Mark role="img" aria-label={active ? "ja" : Mark === X ? "nein" : undefined} aria-hidden={Mark === Minus || undefined} className={`h-5 w-5 ${active ? "text-green-700" : "text-gray-400"}`} />
+                                        <Mark role="img" aria-label={active ? "ja" : Mark === X ? "nein" : undefined} aria-hidden={Mark === Minus || undefined} className={`h-5 w-5 ${active ? "text-green-700" : "text-gray-500"}`} />
                                       </div>
                                     );
                                   })}
@@ -616,7 +621,7 @@ const DetailVergleich = () => {
                         </div>
                       )}
                     </CardContent>
-                  </Card>
+                  </div>
                 );
               })}
             </div>
@@ -741,9 +746,9 @@ const DetailVergleich = () => {
 
                     {/* Highlights Section */}
                     <tr className="border-b">
-                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Besonderheiten</th>
+                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 align-top bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Besonderheiten</th>
                       {displayProviders.map(provider => (
-                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] px-3 py-2 border-r last:border-r-0">
+                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 align-top border-r last:border-r-0">
                           <div className="space-y-1">
                             {highlightsOf(provider).map(text => <div key={text} className={TAG}>{text}</div>)}
                           </div>
@@ -753,13 +758,13 @@ const DetailVergleich = () => {
 
                     {/* Features Section */}
                     <tr className="border-b">
-                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Funktionen</th>
+                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 align-top bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Funktionen</th>
                       {displayProviders.map(provider => (
-                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] px-3 py-2 border-r last:border-r-0">
+                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 align-top border-r last:border-r-0">
                           <ul className="space-y-1 text-xs text-gray-700">
                             {featureList(provider).map(({ label, Mark }) => (
-                              <li key={label} className="flex items-center gap-1.5">
-                                <Mark role="img" aria-label={Mark === Check ? "ja" : Mark === X ? "nein" : undefined} aria-hidden={Mark === Minus || undefined} className={`h-3 w-3 shrink-0 ${Mark === Check ? "text-green-700" : "text-gray-400"}`} />
+                              <li key={label} className="flex items-center gap-1.5 whitespace-nowrap">
+                                <Mark role="img" aria-label={Mark === Check ? "ja" : Mark === X ? "nein" : undefined} aria-hidden={Mark === Minus || undefined} className={`h-3 w-3 shrink-0 ${Mark === Check ? "text-green-700" : "text-gray-500"}`} />
                                 {label}
                               </li>
                             ))}
@@ -770,12 +775,12 @@ const DetailVergleich = () => {
 
                     {/* Weitere Sportangebote Section */}
                     <tr className="border-b">
-                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Weitere Sportangebote</th>
+                      <th scope="row" className="w-40 min-w-[8.5rem] p-3 align-top bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Weitere Sportangebote</th>
                       {displayProviders.map(provider => {
                         const offersList = otherSports(provider);
 
                         return (
-                          <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] px-3 py-2 border-r last:border-r-0">
+                          <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] py-3 pl-3 pr-1 align-top border-r last:border-r-0">
                             {offersList.length > 0 ? (
                               <div className="flex flex-wrap gap-1">
                                 {offersList.map((sport: string) => (

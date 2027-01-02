@@ -47,7 +47,7 @@ const start = () => {
   const { pressed, entered } = earlyInput();
   const focused = remember(document.activeElement);
   // Wer schon beim #abschnitt liest, bleibt dort. Ein zweiter Sprung risse zurück.
-  if (root.querySelector(":target") && window.scrollY > 0 && !root.classList.contains("wait")) positions.set(window.history.state?.key ?? "default", window.scrollY);
+  if (root.querySelector(":target") && window.scrollY > 0 && !root.classList.contains("wait")) positions.set((window.history.state?.key ?? "default") + window.location.hash, window.scrollY);
 
   flushSync(() => createRoot(root).render(<BrowserRouter><App client={client} /></BrowserRouter>));
 

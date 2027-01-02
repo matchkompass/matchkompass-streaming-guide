@@ -39,7 +39,7 @@ const Deals = () => {
     <div className="page">
       <SEOHead
         title={`Fußball-Streaming: Übertragungsrechte ${CURRENT_SEASON} & Angebote | MatchStream`}
-        description="Wer zeigt Bundesliga und Champions League? Die Übertragungsrechte der Saison im Überblick, dazu aktuelle Angebote der Streaming-Anbieter."
+        description="Wer zeigt Bundesliga und Champions League? Die Übertragungsrechte der Saison im Überblick."
         canonical="https://matchstream.de/deals"
       />
       <Header />

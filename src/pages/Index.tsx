@@ -38,7 +38,7 @@ const FREE = Object.entries(["bundesliga", "champions_league", "nations_league"]
 }, {}));
 
 const REASONS = [
-  { Icon: Scale, title: "Sortiert nach Spielen und Preis", text: "Wer die meisten Spiele zeigt, steht vorn. Bei Gleichstand zählt der Preis, nie unsere Provision." },
+  { Icon: Scale, title: "Sortiert nach Spielen und Preis", text: "In Vergleich und Abo-Finder steht vorn, wer die meisten Spiele deiner Auswahl zeigt. Bei Gleichstand zählt der Preis, nie unsere Provision." },
   { Icon: Tv, title: "Kein Spiel doppelt gezählt", text: "Zeigen zwei Anbieter dieselben Spiele, zählen sie einmal. So siehst du, was ein zweites Abo zusätzlich bringt." },
   { Icon: CalendarDays, title: "Preise für beide Laufzeiten", text: "Monatlich kündbar und 12 Monate Laufzeit, samt Tarifen, die du zusätzlich brauchst." },
 ];
