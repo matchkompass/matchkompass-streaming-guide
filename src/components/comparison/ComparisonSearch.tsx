@@ -43,7 +43,7 @@ const ComparisonSearch = ({ clubs, leagues, selectedClubs, clubLeagues, selected
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
+      <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-4">
         <div className="lg:w-96 lg:shrink-0">
           <ClubSearch
             compact
