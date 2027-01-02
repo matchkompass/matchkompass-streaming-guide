@@ -56,12 +56,10 @@ const Footer = () => {
             </a>
           </div>
 
-          {/* Product Links */}
+          {/* Die Rubriken sind Beschriftungen, keine Überschriften: Sonst stünden sie auf jeder Seite in der Gliederung */}
           <div>
-            <h2 className="mb-2 font-medium text-gray-900">
-              Produkt
-            </h2>
-            <ul>
+            <p id="footer-produkt" className="mb-2 font-medium text-gray-900">Produkt</p>
+            <ul aria-labelledby="footer-produkt">
               {footerLinks.produkt.map((link) => (
                 <li key={link.name}>
                   <Link to={link.href} className={LINK}>
@@ -74,10 +72,8 @@ const Footer = () => {
 
           {/* Anbieter und Ligen stehen am Handy schon im Menü */}
           <div className="hidden md:block">
-            <h2 className="mb-2 font-medium text-gray-900">
-              Anbieter
-            </h2>
-            <ul>
+            <p id="footer-anbieter" className="mb-2 font-medium text-gray-900">Anbieter</p>
+            <ul aria-labelledby="footer-anbieter">
               {footerLinks.anbieter.map((link) => (
                 <li key={link.name}>
                   <Link to={link.href} className={LINK}>
@@ -89,10 +85,8 @@ const Footer = () => {
           </div>
 
           <div className="hidden md:block">
-            <h2 className="mb-2 font-medium text-gray-900">
-              Ligen
-            </h2>
-            <ul>
+            <p id="footer-ligen" className="mb-2 font-medium text-gray-900">Ligen</p>
+            <ul aria-labelledby="footer-ligen">
               {footerLinks.ligen.map((link) => (
                 <li key={link.name}>
                   <Link to={link.href} className={LINK}>
@@ -105,10 +99,8 @@ const Footer = () => {
 
           {/* Legal & Contact Links */}
           <div>
-            <h2 className="mb-2 font-medium text-gray-900">
-              Rechtliches
-            </h2>
-            <ul>
+            <p id="footer-rechtliches" className="mb-2 font-medium text-gray-900">Rechtliches</p>
+            <ul aria-labelledby="footer-rechtliches">
               {footerLinks.rechtliches.map((link) => (
                 <li key={link.name}>
                   <Link to={link.href} className={LINK}>

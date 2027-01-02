@@ -39,13 +39,13 @@ const Deals = () => {
     <div className="page">
       <SEOHead
         title={`Fußball-Streaming: Übertragungsrechte ${CURRENT_SEASON} & Angebote | MatchStream`}
-        description="Wer zeigt Bundesliga und Champions League? Die Übertragungsrechte der Saison im Überblick."
+        description={`Wer zeigt ${CURRENT_SEASON} Bundesliga und Champions League? Die Übertragungsrechte im Überblick und was sich ab 2027/28 ändert.`}
         canonical="https://matchstream.de/deals"
       />
       <Header />
       <main className="min-h-[60vh] pb-20">
         <PageHead
-          title="TV-Rechte und Angebote"
+          title={`Fußball-TV-Rechte ${CURRENT_SEASON} und Angebote`}
           intro={none
             ? <>Wer in der Saison {CURRENT_SEASON} was überträgt. Laufende Angebote kennen wir gerade keine, die normalen Preise stehen bei den <Link to="/streaming-provider" className="text-link">Anbietern</Link>.</>
             : `Wer in der Saison ${CURRENT_SEASON} was überträgt, dazu laufende Angebote der Anbieter.`}

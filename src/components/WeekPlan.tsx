@@ -18,7 +18,7 @@ const WeekPlan = ({ days }: { days: PlanDay[] }) => {
     {days.map(({ day, note, slots }) => (
       <section key={day + (note ?? "")} className="px-5 py-5 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4 sm:px-6">
         <h3 className="font-medium text-gray-900">
-          {day}
+          {day}{" "}
           {note && <span className="block text-sm font-normal text-gray-600">{note}</span>}
         </h3>
         <ul className="mt-3 space-y-4 sm:mt-0 sm:space-y-3">

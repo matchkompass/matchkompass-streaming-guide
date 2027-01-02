@@ -19,7 +19,7 @@ import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 const Step = ({ number, title, text, children }: { number: number; title: string; text?: string; children?: ReactNode }) => (
   <li className="py-6 first:pt-0 last:pb-0">
     <h2 className="flex items-center gap-3 subheading">
-      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-base tabular-nums text-green-800">{number}</span>
+      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-base tabular-nums text-green-800">{number}</span>{" "}
       {title}
     </h2>
     {text && <p className="mt-1.5 text-gray-700">{text}</p>}
@@ -49,7 +49,7 @@ const Wizard = () => {
       />
       <Header />
       <main className="pb-20">
-        <PageHead title="Welche Abos brauchst du?" intro="Die günstigste Kombination für alle deine Vereine. Vorhandene Abos rechnen wir an." />
+        <PageHead title="Welche Fußball-Abos brauchst du?" intro="Die günstigste Kombination für alle deine Vereine. Vorhandene Abos rechnen wir an." />
         <div className="wrap">
           {error ? <DataError /> : loading ? (
             <p role="status" className="mt-6 min-h-[24rem] text-gray-700">Vereine und Preise werden geladen.</p>

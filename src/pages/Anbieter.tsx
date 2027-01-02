@@ -55,7 +55,7 @@ const Anbieter = () => {
       />
       <Header />
       <main className="min-h-[60vh] pb-20">
-        <PageHead title="Alle Anbieter und ihre Abos" intro="Was jedes Abo zeigt und was es im Monat kostet. Oben stehen die Anbieter mit den meisten Bundesliga-Spielen.">
+        <PageHead title="Fußball-Streaming: alle Anbieter und Abos" intro="Was jedes Abo zeigt und was es im Monat kostet. Oben stehen die Anbieter mit den meisten Bundesliga-Spielen.">
           {groups.length > 0 && !loading && (
             <ul aria-label="Zum Anbieter springen" className="mt-6 flex flex-wrap gap-2">
               {groups.map(({ name, items: [{ pkg }] }) => (

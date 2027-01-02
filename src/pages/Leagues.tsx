@@ -43,7 +43,7 @@ const Leagues = () => {
       />
       <Header />
       <main className="min-h-[60vh] pb-20">
-        <PageHead title="Vereine & Ligen" intro="Welche Abos du für deinen Verein oder eine Liga brauchst">
+        <PageHead title="Vereine und Ligen live sehen" intro="Welche Abos du für deinen Verein oder eine Liga brauchst">
           {!error && (
             <ul aria-label="Auf dieser Seite" className="mt-5 flex flex-wrap gap-2">
               <li><a href="#wettbewerbe" className="chip-link">Wettbewerbe und Preise</a></li>
