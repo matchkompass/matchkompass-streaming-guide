@@ -14,6 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
+      ads: {
+        Row: {
+          active: boolean
+          advertiser: string | null
+          button: string
+          created_at: string
+          end_date: string
+          headline: string | null
+          id: number
+          image_alt: string | null
+          image_desktop: string | null
+          image_mobile: string | null
+          kind: Database["public"]["Enums"]["ad_kind"]
+          note: string | null
+          placement: Database["public"]["Enums"]["ad_placement"]
+          rank: number
+          start_date: string
+          text: string | null
+          url: string
+        }
+        Insert: {
+          active?: boolean
+          advertiser?: string | null
+          button?: string
+          created_at?: string
+          end_date: string
+          headline?: string | null
+          id?: never
+          image_alt?: string | null
+          image_desktop?: string | null
+          image_mobile?: string | null
+          kind?: Database["public"]["Enums"]["ad_kind"]
+          note?: string | null
+          placement: Database["public"]["Enums"]["ad_placement"]
+          rank?: number
+          start_date?: string
+          text?: string | null
+          url: string
+        }
+        Update: {
+          active?: boolean
+          advertiser?: string | null
+          button?: string
+          created_at?: string
+          end_date?: string
+          headline?: string | null
+          id?: never
+          image_alt?: string | null
+          image_desktop?: string | null
+          image_mobile?: string | null
+          kind?: Database["public"]["Enums"]["ad_kind"]
+          note?: string | null
+          placement?: Database["public"]["Enums"]["ad_placement"]
+          rank?: number
+          start_date?: string
+          text?: string | null
+          url?: string
+        }
+        Relationships: []
+      }
       club_leagues: {
         Row: {
           club_id: number | null
@@ -433,7 +493,8 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      ad_kind: "extern" | "intern"
+      ad_placement: "startseite_oben" | "startseite" | "wettbewerb" | "verein" | "vergleich" | "anbieter"
     }
     CompositeTypes: {
       [_ in never]: never

@@ -3,10 +3,12 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import App from "./App";
 import { collected, JSON_LD_ID } from "./components/SEOHead";
+import { adsQuery } from "./hooks/useAds";
 import { clubsQuery } from "./hooks/useClubs";
 import { leaguesQuery } from "./hooks/useLeaguesEnhanced";
 import { providersQuery } from "./hooks/useStreamingEnhanced";
 import { SUPABASE_URL } from "./integrations/supabase/client";
+import { currentAd, type Ad } from "./lib/ads";
 import { getClubCompetitions } from "./lib/clubs";
 import { createQueryClient, load, QUERIES, type Snapshot } from "./lib/queries";
 import { llmsText, sitemapXml } from "./lib/siteFiles";
@@ -26,6 +28,10 @@ const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quo
 // Bis dahin sammelt das Skript, was jemand antippt. main.tsx holt es nach.
 const UNTIL_READY = `<style>.wait main,.early .wide-only{visibility:hidden}@media(min-width:768px){.early:not(.wait) .wide-only{visibility:visible}}</style>`
   + `<script>(function(r,c){r.early=[];["click","input"].forEach(function(t){r.addEventListener(t,function(e){r.early&&r.early.push(e)})});c=r.classList;c.add("early");/[?&](club|league|abo|laufzeit)=/.test(location.search)&&c.add("wait");setTimeout(function(){c.remove("early","wait")},6000)})(document.getElementById("root"))</script>`;
+
+// Ist die Buchung ganz oben seit dem Build abgelaufen, fehlt sie schon im ersten Bild, und nichts springt nach oben
+const hideAfter = (day: string) => `<style>.ad-over .ad-top{display:none}</style>`
+  + `<script>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"})>"${day}"&&document.getElementById("root").classList.add("ad-over")</script>`;
 
 /** Alle Dateien der fertigen Seite: Pfad → Inhalt */
 export const prerender = async (template: string) => {
@@ -49,6 +55,8 @@ export const prerender = async (template: string) => {
     return build(queryClient, options, state);
   };
 
+  const topAd = currentAd(client.getQueryData<Ad[] | null>(adsQuery.queryKey) ?? [], "startseite_oben");
+
   const page = (path: string) => {
     used.clear();
     collected.head = undefined;
@@ -71,7 +79,7 @@ export const prerender = async (template: string) => {
       // Ohne „async“ springt der Browser bei #abschnitt erst, wenn das ganze Programm geladen ist
       .replace('<script type="module"', '<script type="module" async')
       .replace("</head>", () => `  ${tags.join("\n    ")}\n  </head>`)
-      .replace('<div id="root"></div>', () => `<div id="root"${used.size > 0 ? ` data-snapshot="/${snapshotFile}"` : ""}>${UNTIL_READY}${body}</div>`);
+      .replace('<div id="root"></div>', () => `<div id="root"${used.size > 0 ? ` data-snapshot="/${snapshotFile}"` : ""}>${UNTIL_READY}${path === "/" && topAd ? hideAfter(topAd.end_date) : ""}${body}</div>`);
     return { html, noindex: head.noindex };
   };
 

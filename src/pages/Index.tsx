@@ -94,6 +94,7 @@ const Index = () => {
       />
       <Header />
       <main className="pb-16">
+        <div className="wrap"><AdSlot top placement="startseite_oben" className="ad-top mt-2 sm:mt-3" /></div>
         <HomeIntro />
         <div className="wrap">
           {error ? <DataError /> : (

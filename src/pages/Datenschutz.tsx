@@ -31,7 +31,7 @@ const Datenschutz = () => (
 
     <h2>Vereine, Spiele und Preise</h2>
     <p>
-      Diese Angaben lädt dein Browser aus unserer Datenbank bei Supabase. Sie steht in Frankfurt am Main. Auch dabei wird deine IP-Adresse übertragen. Die Zugriffsprotokolle hält Supabase in unserem Tarif einen Tag lang vor.
+      Diese Angaben lädt dein Browser aus unserer Datenbank bei Supabase, ebenso die Bilder gebuchter Anzeigen. Sie steht in Frankfurt am Main. Auch dabei wird deine IP-Adresse übertragen. Die Zugriffsprotokolle hält Supabase in unserem Tarif einen Tag lang vor.
       Mehr dazu in der <a href="https://supabase.com/privacy" target="_blank" rel="noopener" className="text-link">Datenschutzerklärung von Supabase</a>.
     </p>
     <p>

@@ -1,30 +1,45 @@
-export type AdPlacement = "startseite" | "wettbewerb" | "verein" | "vergleich" | "anbieter";
+export type AdPlacement = "startseite_oben" | "startseite" | "wettbewerb" | "verein" | "vergleich" | "anbieter";
 
+/** Öffentliche Namen der Plätze, stehen auch auf „Über uns“ */
 export const AD_PLACES: Record<AdPlacement, string> = {
-  startseite: "Startseite, unter den beliebten Ligen",
+  startseite_oben: "Startseite, schmales Banner ganz oben",
+  startseite: "Startseite, über der Preistabelle",
   wettbewerb: "Seiten zu Ligen und Wettbewerben",
   verein: "Vereinsseiten",
   vergleich: "Vergleich, unter der Tabelle",
   anbieter: "Anbieterübersicht",
 };
 
+/** Eine Zeile der Tabelle „ads“, ohne die internen Spalten */
 export interface Ad {
+  id: number;
   placement: AdPlacement;
-  advertiser: string;
-  headline: string;
-  text?: string;
+  /** extern: Werbekunde, mit Kennzeichnung. intern: Hinweis auf eine eigene Seite. */
+  kind: "extern" | "intern";
+  advertiser: string | null;
+  /** Ohne Überschrift ist das Bild ein fertiges Banner */
+  headline: string | null;
+  text: string | null;
   button: string;
+  /** https://… oder eine eigene Seite wie /wizard */
   url: string;
-  /** Bild aus public/, z. B. "/anzeigen/kunde.jpg" */
-  image?: string;
+  /** Dateinamen im Storage-Ordner „ads“ */
+  image_desktop: string | null;
+  image_mobile: string | null;
+  image_alt: string | null;
   /** Laufzeit, JJJJ-MM-TT, beide Tage zählen mit */
-  from: string;
-  until: string;
+  start_date: string;
+  end_date: string;
+  /** Laufen mehrere auf einem Platz, gewinnt die kleinste Zahl */
+  rank: number;
 }
 
-// Gebuchte Anzeigen. Ein Platz ohne laufende Anzeige bleibt auf der Seite unsichtbar.
-// Die Plätze zeigt http://127.0.0.1:8848/?werbeplaetze (nur beim Entwickeln, nie auf der echten Seite).
-export const ADS: Ad[] = [];
+export const AD_COLUMNS = "id, placement, kind, advertiser, headline, text, button, url, image_desktop, image_mobile, image_alt, start_date, end_date, rank";
 
-export const currentAd = (placement: AdPlacement, ads = ADS, today = new Date().toLocaleDateString("sv-SE")): Ad | undefined =>
-  ads.find(ad => ad.placement === placement && ad.from <= today && today <= ad.until);
+const TIME_ZONE = "Europe/Berlin";
+export const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: TIME_ZONE });
+
+export const currentAd = (ads: Ad[], placement: AdPlacement, day = today()): Ad | undefined =>
+  ads
+    .filter(ad => ad.placement === placement && ad.start_date <= day && day <= ad.end_date)
+    .sort((a, b) => a.rank - b.rank || a.id - b.id)[0];
