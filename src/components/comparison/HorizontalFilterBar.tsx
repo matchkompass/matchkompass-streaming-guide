@@ -48,6 +48,14 @@ interface HorizontalFilterBarProps {
   children?: React.ReactNode;
 }
 
+// Dieselben Wörter wie in der Tabelle
+const FEATURES: [keyof HorizontalFilterBarFilters["features"], string][] = [
+  ["fourK", "4K"],
+  ["mobile", "App für Handy und Tablet"],
+  ["download", "Offline schauen"],
+  ["multiStream", "Mehrere Geräte gleichzeitig"],
+];
+
 const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
   filters,
   onFiltersChange,
@@ -285,7 +293,7 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
               >
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-green-700" />
-                  <span>Features</span>
+                  <span>Funktionen</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {Object.values(filters.features).some(Boolean) && (
@@ -299,36 +307,14 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
             </PopoverTrigger>
             <PopoverContent className="w-[calc(100vw-32px)] sm:w-80 p-4" align="end">
               <div className="space-y-4">
-                <h4 className="font-medium">Features</h4>
+                <h4 className="font-medium">Funktionen</h4>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm">4K Streaming</label>
-                    <Switch
-                      checked={filters.features.fourK}
-                      onCheckedChange={checked => updateFeatures('fourK', checked)}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm">Mobile App</label>
-                    <Switch
-                      checked={filters.features.mobile}
-                      onCheckedChange={checked => updateFeatures('mobile', checked)}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm">Download/Offline</label>
-                    <Switch
-                      checked={filters.features.download}
-                      onCheckedChange={checked => updateFeatures('download', checked)}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm">Multi-Stream</label>
-                    <Switch
-                      checked={filters.features.multiStream}
-                      onCheckedChange={checked => updateFeatures('multiStream', checked)}
-                    />
-                  </div>
+                  {FEATURES.map(([feature, label]) => (
+                    <label key={feature} className="flex items-center justify-between gap-4 text-sm">
+                      {label}
+                      <Switch checked={filters.features[feature]} onCheckedChange={checked => updateFeatures(feature, checked)} />
+                    </label>
+                  ))}
                 </div>
               </div>
             </PopoverContent>

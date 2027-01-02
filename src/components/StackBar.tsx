@@ -12,13 +12,15 @@ interface StackBarProps {
   /** Ohne Balken, wenn es keine Zahlen gibt */
   hideBar?: boolean;
   hideLegend?: boolean;
+  /** Für Tabellenzellen und dichte Listen */
+  thin?: boolean;
 }
 
 /** Gestapelter Balken in Anbieterfarben, darunter die Legende */
-const StackBar = ({ parts, total, hideBar, hideLegend }: StackBarProps) => (
+const StackBar = ({ parts, total, hideBar, hideLegend, thin }: StackBarProps) => (
   <>
     {!hideBar && (
-      <div aria-hidden className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-gray-200">
+      <div aria-hidden className={`flex gap-0.5 overflow-hidden rounded-full bg-gray-200 ${thin ? "h-1.5" : "h-3"}`}>
         {parts.map(part => <span key={part.id} className="last:rounded-r-full" style={{ width: `${(part.value / total) * 100}%`, backgroundColor: part.color }} />)}
       </div>
     )}

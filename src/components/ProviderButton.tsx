@@ -6,16 +6,18 @@ interface ProviderButtonProps {
   provider: StreamingProviderEnhanced;
   /** Für Listen: schmaler und nur umrandet, damit nicht jede Zeile gleich laut ist */
   small?: boolean;
+  /** Im Vergleich: kurz wie small, aber gefüllt. Dort ist es der einzige Knopf je Abo. */
+  solid?: boolean;
   className?: string;
 }
 
 /** Zum Anbieter. Das Sternchen kennzeichnet den Werbelink, erklärt wird es auf derselben Seite. */
-const ProviderButton = ({ provider, small, className = "" }: ProviderButtonProps) => provider.affiliate_url ? (
+const ProviderButton = ({ provider, small, solid, className = "" }: ProviderButtonProps) => provider.affiliate_url ? (
   <a
     href={provider.affiliate_url}
     target="_blank"
     rel="sponsored nofollow noopener"
-    className={`${small ? "btn-outline px-3 text-sm" : "btn"} whitespace-nowrap ${className}`}
+    className={`${!small ? "btn" : solid ? "btn px-3" : "btn-outline px-3 text-sm"} whitespace-nowrap ${className}`}
   >
     {small ? `Zu ${providerLabel(provider)}*` : `Bei ${providerLabel(provider)} abschließen*`}
   </a>
