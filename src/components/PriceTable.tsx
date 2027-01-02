@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import AdNote from "@/components/AdNote";
 import BillingSwitch from "@/components/BillingSwitch";
 import LeagueName from "@/components/LeagueName";
@@ -17,8 +17,8 @@ import { FREE_GAMES, isInSeason, recommend, type Combination } from "@/lib/wizar
 interface PriceTableProps {
   leagues: LeagueEnhanced[];
   providers: StreamingProviderEnhanced[];
-  groups: { name: string; slugs: string[] }[];
-  /** Zeigt eine Gruppe auf einmal, mit Auswahl darüber. Sonst stehen alle untereinander, jede mit Überschrift. */
+  groups: { id?: string; name: string; slugs: string[] }[];
+  /** Zeigt eine Gruppe auf einmal, mit Auswahl darüber, die in der Adresse steht. Sonst stehen alle untereinander, jede mit Überschrift. */
   filter?: boolean;
 }
 
@@ -32,8 +32,25 @@ const shares = ({ packages, leagues: [league] }: Combination<StreamingProviderEn
 /** Was jeder Wettbewerb kostet. Der volle Balken sind alle Spiele, jede Farbe ein Abo. Knöpfe führen direkt zum Abo. */
 const PriceTable = ({ leagues, providers, groups, filter }: PriceTableProps) => {
   const [billing, setBilling] = useBilling();
-  const [group, setGroup] = useState(groups[0].name);
-  const tables = useMemo(() => groups.filter(({ name }) => !filter || name === group).map(({ name, slugs }) => ({
+  const [params, setParams] = useSearchParams();
+  const region = params.get("region");
+  const shown = useMemo(() => filter ? [groups.find(({ id }) => id === region) ?? groups[0]] : groups, [groups, filter, region]);
+  const showGroup = (id?: string) => setParams(current => {
+    const next = new URLSearchParams(current);
+    if (id) next.set("region", id);
+    else next.delete("region");
+    return next;
+  }, { replace: true });
+
+  // Am Handy die gewählte Gruppe in die Mitte holen, auch nach „Zurück“ und mit der Tastatur
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const chosen = row.current?.querySelector(":checked")?.parentElement?.getBoundingClientRect();
+    if (!row.current || !chosen) return;
+    const frame = row.current.getBoundingClientRect();
+    row.current.scrollLeft += chosen.left + chosen.width / 2 - (frame.left + frame.width / 2);
+  }, [shown]);
+  const tables = useMemo(() => shown.map(({ name, slugs }) => ({
     name,
     rows: slugs.flatMap(slug => {
       const league = leagues.find(l => l.league_slug === slug);
@@ -46,18 +63,24 @@ const PriceTable = ({ leagues, providers, groups, filter }: PriceTableProps) => 
       const single = best?.packages.length > 1 && second?.packages.length === 1 ? second : undefined;
       return [{ slug, best, single, note, games: league["number of games"] }];
     }),
-  })), [groups, filter, group, providers, leagues, billing]);
+  })), [shown, providers, leagues, billing]);
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         {filter && (
           // Am Handy seitlich wischbar, bis an den Bildschirmrand
-          <div role="radiogroup" aria-label="Wettbewerbe" className="flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none] sm:flex-wrap">
-            {groups.map(({ name }) => (
-              <label key={name} className={`chip-link shrink-0 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-green-700 has-[:focus-visible]:ring-offset-2 ${name === group ? "border-green-700 bg-green-100 text-green-900" : ""}`}>
-                <input type="radio" name="gruppe" checked={name === group} onChange={() => setGroup(name)} className="sr-only" />
-                {name}
+          <div ref={row} role="radiogroup" aria-label="Wettbewerbe" className="flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none] sm:flex-wrap">
+            {groups.map(group => (
+              <label key={group.name} className={`chip-link relative shrink-0 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-green-700 has-[:focus-visible]:ring-offset-2 ${group === shown[0] ? "border-green-700 bg-green-100 text-green-900" : ""}`}>
+                <input
+                  type="radio"
+                  name="region"
+                  checked={group === shown[0]}
+                  onChange={() => showGroup(group.id)}
+                  className="sr-only"
+                />
+                {group.name}
               </label>
             ))}
           </div>

@@ -26,7 +26,7 @@ const HomeIntro = () => {
   ].filter(Boolean);
   const ways = [
     { to: "/wizard", Icon: ListChecks, name: "Abo-Finder", text: "Günstigste Abos für deine Vereine" },
-    { to: "/vergleich", Icon: Table2, name: "Vergleich", text: providers.length > 0 ? `Alle ${providers.length} Abos nebeneinander` : "Alle Abos nebeneinander" },
+    { to: "/vergleich", Icon: Table2, name: "Vergleich", text: "Spiele und Preise nebeneinander" },
     { to: "/streaming-provider", Icon: Tv, name: "Anbieter", text: "Was jeder zeigt und kostet" },
     { to: "/deals", Icon: CalendarDays, name: "TV-Rechte", text: `Wer ${CURRENT_SEASON} was überträgt` },
   ];

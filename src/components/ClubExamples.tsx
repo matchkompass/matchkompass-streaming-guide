@@ -19,7 +19,8 @@ const SECONDS = 5;
 const ClubExamples = ({ className = "" }: { className?: string }) => {
   const { clubs, leagues, providers } = useCatalog();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [chosen, setChosen] = useState(false);
 
   const examples = useMemo(() => pickClubs(clubs, EXAMPLES).flatMap(club => {
@@ -29,20 +30,20 @@ const ClubExamples = ({ className = "" }: { className?: string }) => {
   }), [clubs, leagues, providers]);
 
   useEffect(() => {
-    if (paused || chosen || examples.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (hovered || focused || chosen || examples.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => setActive(i => (i + 1) % examples.length), SECONDS * 1000);
     return () => clearInterval(timer);
-  }, [paused, chosen, examples.length]);
+  }, [hovered, focused, chosen, examples.length]);
 
   if (!examples.length) return null;
 
   return (
     <div
       className={`card p-5 ${className}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
     >
       {/* Alle liegen übereinander, so bestimmt der höchste Inhalt die Höhe und beim Wechsel springt nichts */}
       <div className="grid">

@@ -34,8 +34,10 @@ const REGIONS = [["deutschland", "Deutschland"], ["int_wettbewerbe", "Europapoka
 const PRICE_GROUPS = [
   { name: "Beliebt", slugs: [...POPULAR.slice(0, 4), "third_bundesliga", ...POPULAR.slice(4), "ligue_1"] },
   ...REGIONS.map(([key, name]) => ({
+    id: key,
     name,
-    slugs: LEAGUE_CLUSTERS.filter(cluster => cluster.key === key).flatMap(cluster => cluster.leagues.map(league => league.slug)).filter(isInSeason),
+    // Den FA Cup kennt die Datenbank bei DAZN noch nicht, der Preis wäre hier viel zu hoch
+    slugs: LEAGUE_CLUSTERS.filter(cluster => cluster.key === key).flatMap(cluster => cluster.leagues.map(league => league.slug)).filter(slug => isInSeason(slug) && slug !== "fa_cup"),
   })),
 ];
 const FREE = Object.entries(["bundesliga", "champions_league", "nations_league"].reduce<Record<string, string>>((all, slug) => {
@@ -94,7 +96,7 @@ const Index = () => {
       />
       <Header />
       <main className="pb-16">
-        <div className="wrap"><AdSlot top placement="startseite_oben" className="ad-top mt-2 sm:mt-3" /></div>
+        <div className="wrap"><AdSlot top placement="startseite_oben" className="mt-2 sm:mt-3" /></div>
         <HomeIntro />
         <div className="wrap">
           {error ? <DataError /> : (
@@ -133,7 +135,7 @@ const Index = () => {
               <Section
                 id="preise"
                 title="Was kostet welcher Wettbewerb?"
-                intro={`Der volle Balken steht für alle Spiele ${CURRENT_SEASON}, jede Farbe für ein Abo.`}
+                intro="Der volle Balken steht für alle Spiele, jede Farbe für ein Abo."
               >
                 {loading ? wait : <PriceTable leagues={leagues} providers={providers} groups={PRICE_GROUPS} filter />}
               </Section>

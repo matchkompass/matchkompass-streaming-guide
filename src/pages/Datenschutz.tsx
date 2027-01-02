@@ -7,7 +7,7 @@ const Datenschutz = () => (
     title="Datenschutz"
     description="MatchStream setzt keine Cookies und verfolgt dich nicht. Welche Daten beim Aufruf der Seite trotzdem anfallen und welche Rechte du hast."
     path="/datenschutz"
-    updated="31.12.2026"
+    updated="02.01.2027"
   >
     <p>
       MatchStream setzt keine Cookies, speichert nichts auf deinem Gerät und wertet nicht aus, was du dir ansiehst. Ein Konto gibt es nicht.
@@ -31,7 +31,7 @@ const Datenschutz = () => (
 
     <h2>Vereine, Spiele und Preise</h2>
     <p>
-      Diese Angaben lädt dein Browser aus unserer Datenbank bei Supabase, ebenso die Bilder gebuchter Anzeigen. Sie steht in Frankfurt am Main. Auch dabei wird deine IP-Adresse übertragen. Die Zugriffsprotokolle hält Supabase in unserem Tarif einen Tag lang vor.
+      Diese Angaben und die Bilder gebuchter Anzeigen lädt dein Browser von Supabase. Unsere Datenbank dort steht in Frankfurt am Main. Auch dabei wird deine IP-Adresse übertragen. Die Zugriffsprotokolle hält Supabase in unserem Tarif einen Tag lang vor.
       Mehr dazu in der <a href="https://supabase.com/privacy" target="_blank" rel="noopener" className="text-link">Datenschutzerklärung von Supabase</a>.
     </p>
     <p>
