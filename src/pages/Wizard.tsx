@@ -49,7 +49,7 @@ const Wizard = () => {
       />
       <Header />
       <main className="pb-20">
-        <PageHead title="Welche Abos brauchst du?" intro="In drei Schritten zur günstigsten Kombination für deine Vereine. Was du schon hast, rechnen wir an." />
+        <PageHead title="Welche Abos brauchst du?" intro="Die günstigste Kombination für alle deine Vereine. Vorhandene Abos rechnen wir an." />
         <div className="wrap">
           {error ? <DataError /> : loading ? (
             <p role="status" className="mt-6 min-h-[24rem] text-gray-700">Vereine und Preise werden geladen.</p>

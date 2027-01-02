@@ -25,7 +25,7 @@ import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 
 const POPULAR = ["bundesliga", "champions_league", "second_bundesliga", "dfb_pokal", "premier_league", "la_liga", "serie_a", "europa_league"];
 const TOP_TEAMS = [
-  { label: "Beliebte Vereine der Bundesliga", slugs: TOP_BUNDESLIGA, more: { to: "/competition", label: "Alle Bundesliga-Teams" } },
+  { label: "Beliebte Vereine der Bundesliga", slugs: TOP_BUNDESLIGA, more: { to: "/competition", label: "Alle Bundesligisten" } },
   { label: "Beliebte internationale Vereine", slugs: TOP_INTERNATIONAL, more: { to: "/competition#wettbewerbe", label: "Alle Top-Ligen" } },
   { label: "Beliebte Nationalteams", slugs: ["deutschland", "deutschland-frauen", "spanien", "frankreich", "england"], more: { to: "/competition#nationalteams", label: "Alle Nationalteams" } },
 ];
@@ -38,13 +38,13 @@ const FREE = Object.entries(["bundesliga", "champions_league", "nations_league"]
 }, {}));
 
 const REASONS = [
-  { Icon: Scale, title: "Provision ändert nichts", text: "Wir bekommen Geld, wenn du über uns abschließt. Sortiert wird trotzdem nur nach gezeigten Spielen und Preis." },
-  { Icon: Tv, title: "Kein Spiel doppelt gezählt", text: "Zeigen zwei Anbieter dieselben Spiele, zählen sie einmal. So siehst du, ob sich ein zweites Abo wirklich lohnt." },
-  { Icon: CalendarDays, title: "Beide Laufzeiten im Blick", text: "Monatlich kündbar oder zwölf Monate gebunden: Wir rechnen beides aus, samt Tarifen, die du zusätzlich brauchst." },
+  { Icon: Scale, title: "Sortiert nach Spielen und Preis", text: "Wer die meisten Spiele zeigt, steht vorn. Bei Gleichstand zählt der Preis, nie unsere Provision." },
+  { Icon: Tv, title: "Kein Spiel doppelt gezählt", text: "Zeigen zwei Anbieter dieselben Spiele, zählen sie einmal. So siehst du, was ein zweites Abo zusätzlich bringt." },
+  { Icon: CalendarDays, title: "Preise für beide Laufzeiten", text: "Monatlich kündbar und 12 Monate Laufzeit, samt Tarifen, die du zusätzlich brauchst." },
 ];
 
-const Section = ({ id, title, intro, more, children }: { id: string; title: string; intro?: ReactNode; more?: { to: string; label: string }; children: ReactNode }) => (
-  <section aria-labelledby={id} className="mt-16">
+const Section = ({ id, title, intro, more, className = "", children }: { id: string; title: string; intro?: ReactNode; more?: { to: string; label: string }; className?: string; children: ReactNode }) => (
+  <section aria-labelledby={id} className={`mt-16 ${className}`}>
     <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
       <div>
         <h2 id={id} className="heading">{title}</h2>
@@ -58,6 +58,7 @@ const Section = ({ id, title, intro, more, children }: { id: string; title: stri
 
 const Index = () => {
   const { clubs, leagues, providers, loading, error } = useCatalog();
+  const providerCount = new Set(providers.map(p => p.provider_name)).size;
   const wait = <p role="status" className="min-h-[24rem] text-gray-700">Preise werden geladen.</p>;
 
   return (
@@ -88,7 +89,7 @@ const Index = () => {
         <PageHead
           large
           title="Wo läuft dein Verein live?"
-          intro="Such deinen Verein, eine Liga oder einen Anbieter. Du siehst, welche Abos du brauchst, was sie kosten, und kannst direkt abschließen."
+          intro="Welche Abos du dafür brauchst und was sie im Monat kosten"
         />
         <div className="wrap">
           {error ? <DataError /> : (
@@ -109,7 +110,8 @@ const Index = () => {
                 </div>
               </div>
 
-              <Section id="ligen" title="Beliebte Ligen" more={{ to: "/competition", label: "Alle Wettbewerbe" }}>
+              {/* Am Handy steht direkt darunter dieselbe Liste mit Preisen */}
+              <Section id="ligen" title="Beliebte Ligen" more={{ to: "/competition", label: "Alle Wettbewerbe" }} className="max-sm:hidden">
                 <ul className="grid min-h-[20rem] grid-cols-2 gap-2.5 sm:gap-3 lg:min-h-[9.5rem] lg:grid-cols-4">
                   {POPULAR.flatMap(slug => leagues.find(l => l.league_slug === slug) ?? []).map(league => (
                     <li key={league.league_slug}>
@@ -146,11 +148,16 @@ const Index = () => {
 
               <Section
                 id="anbieter"
-                title="Alle Streaming-Anbieter"
+                title="Streaming-Anbieter"
                 intro="Vorn steht, wer die meisten Bundesliga-Spiele zeigt."
-                more={{ to: "/streaming-provider", label: "Alle Abos mit Preisen" }}
               >
-                {loading ? wait : <><ProviderOverview leagues={leagues} providers={providers} /><AdNote className="mt-4" /></>}
+                {loading ? wait : (
+                  <>
+                    <ProviderOverview leagues={leagues} providers={providers} />
+                    <Link to="/streaming-provider" className="btn-outline mt-5 max-sm:w-full">Alle {providerCount} Anbieter mit Preisen</Link>
+                    <AdNote className="mt-4" />
+                  </>
+                )}
               </Section>
             </>
           )}
@@ -164,12 +171,11 @@ const Index = () => {
             <Rows rows={FREE} />
           </Section>
 
-          <Section id="warum" title="Warum MatchStream?" more={{ to: "/ueber-uns", label: "So rechnen wir" }}>
+          <Section id="warum" title="So rechnen wir" more={{ to: "/ueber-uns", label: "Mehr über MatchStream" }}>
             <ul className="grid gap-4 md:grid-cols-3">
               {REASONS.map(({ Icon, title, text }) => (
                 <li key={title} className="card p-5 sm:p-6">
-                  <Icon aria-hidden className="h-7 w-7 text-green-700" strokeWidth={1.75} />
-                  <h3 className="mt-4 subheading">{title}</h3>
+                  <h3 className="flex items-center gap-2.5 subheading"><Icon aria-hidden className="h-5 w-5 shrink-0 text-gray-500" />{title}</h3>
                   <p className="mt-1.5 text-gray-700">{text}</p>
                 </li>
               ))}

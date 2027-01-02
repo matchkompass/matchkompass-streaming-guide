@@ -14,8 +14,6 @@ interface CoverageListProps {
   hideLegend?: boolean;
 }
 
-const LINK = "underline decoration-gray-300 underline-offset-4 hover:decoration-green-700";
-
 /** Je Wettbewerb: wie viele Spiele laufen, und bei wem */
 const CoverageList = ({ leagues, linked, hideLegend }: CoverageListProps) => (
   <ul className="space-y-6">
@@ -23,7 +21,7 @@ const CoverageList = ({ leagues, linked, hideLegend }: CoverageListProps) => (
       <li key={slug}>
         <div className="mb-2 flex items-baseline justify-between gap-4">
           <span className="font-medium text-gray-900">
-            {linked ? <Link to={`/competition/${slug}`} className={LINK}><LeagueName slug={slug} /></Link> : <LeagueName slug={slug} />}
+            {linked ? <Link to={`/competition/${slug}`} className="group"><LeagueName slug={slug} linked /></Link> : <LeagueName slug={slug} />}
           </span>
           <span className="text-right text-sm tabular-nums text-gray-700">
             {covered === 0 ? "nicht dabei"

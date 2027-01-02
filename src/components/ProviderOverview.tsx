@@ -19,18 +19,18 @@ const namesOf = (slugs: string[]) => {
   return rest > 1 ? `${names.slice(0, MAX_NAMES).join(", ")} und ${rest} weitere` : list(names);
 };
 
-/** Alle Anbieter auf einen Blick: was sie zeigen, was ihre Abos kosten, und der Knopf dorthin */
+/** Die sechs Anbieter mit den meisten Bundesliga-Spielen, am Handy fünf: was sie zeigen, was ihre Abos kosten, und der Knopf dorthin */
 const ProviderOverview = ({ leagues, providers }: { leagues: LeagueEnhanced[]; providers: StreamingProviderEnhanced[] }) => {
-  const groups = useMemo(() => groupByProvider(providers, leagues), [providers, leagues]);
+  const groups = useMemo(() => groupByProvider(providers, leagues).slice(0, 6), [providers, leagues]);
 
   return (
     <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-      {groups.map(group => {
+      {groups.map((group, i) => {
         const [{ pkg }] = group.items;
         const shown = [...new Set(group.items.flatMap(({ details }) => details.leagues.map(l => l.slug)))];
         const flags = uniqueFlags(shown);
         return (
-          <li key={group.name} className="card relative flex items-center gap-3 p-4 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5">
+          <li key={group.name} className={`card relative flex items-center gap-3 p-4 ${i > 4 ? "max-sm:hidden" : ""} sm:flex-col sm:items-stretch sm:gap-0 sm:p-5`}>
             <div className="flex min-w-0 flex-1 items-center gap-3 sm:flex-none">
               <ProviderBadge provider={pkg} />
               <div className="min-w-0">
