@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import ClubBadge from "@/components/ClubBadge";
 import StackBar from "@/components/StackBar";
 import { useCatalog } from "@/hooks/useCatalog";
+import { clubCode } from "@/lib/clubColors";
 import { getClubCompetitions, pickClubs } from "@/lib/clubs";
 import { coverageText, list } from "@/lib/combinationText";
 import { formatEuro } from "@/lib/format";
@@ -79,7 +80,7 @@ const ClubExamples = ({ className = "" }: { className?: string }) => {
           <li key={club.slug}>
             <button
               type="button"
-              aria-label={club.name ?? undefined}
+              aria-label={`${clubCode(club.slug ?? "")}, ${club.name}`}
               aria-pressed={i === active}
               onClick={() => { setActive(i); setChosen(true); }}
               className={`flex rounded-lg border p-1.5 transition-colors ${i === active ? "border-green-700 bg-green-50" : "border-transparent hover:bg-gray-100"}`}

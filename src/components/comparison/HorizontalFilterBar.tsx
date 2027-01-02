@@ -126,7 +126,7 @@ const HorizontalFilterBar: React.FC<HorizontalFilterBarProps> = ({
 
   return (
     <div className="my-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 lg:flex-nowrap">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 lg:flex-nowrap lg:items-start">
         {children}
         <div className="flex items-center gap-1 sm:ml-auto">
           {activeFilterCount > 0 && (
