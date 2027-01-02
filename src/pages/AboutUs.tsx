@@ -72,7 +72,7 @@ const AboutUs = () => {
             <div>
               <h2 id="werben" className="scroll-mt-6 subheading">Werben auf MatchStream</h2>
               <p className="mt-2 text-gray-700">
-                Wer hier ist, will Fußball sehen und sucht gerade ein Abo. Deine Anzeige steht direkt daneben, mit Bild, kurzem Text und Knopf.
+                Wer hier ist, will Fußball sehen und sucht gerade ein Abo. Deine Anzeige steht direkt daneben, als fertiges Banner oder mit Bild, Überschrift und Link.
               </p>
               <p className="mt-3 text-gray-700">
                 Jede Anzeige ist als solche gekennzeichnet. Auf Reihenfolge und Rechnung hat sie keinen Einfluss.

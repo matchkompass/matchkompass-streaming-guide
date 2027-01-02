@@ -39,7 +39,8 @@ export const AD_COLUMNS = "id, placement, kind, advertiser, headline, text, butt
 const TIME_ZONE = "Europe/Berlin";
 export const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: TIME_ZONE });
 
-export const currentAd = (ads: Ad[], placement: AdPlacement, day = today()): Ad | undefined =>
+/** Alle laufenden Anzeigen eines Platzes. Zu sehen ist nur die erste, die nächste rückt nach, wenn sie endet. */
+export const runningAds = (ads: Ad[], placement: AdPlacement, day = today()): Ad[] =>
   ads
     .filter(ad => ad.placement === placement && ad.start_date <= day && day <= ad.end_date)
-    .sort((a, b) => a.rank - b.rank || a.id - b.id)[0];
+    .sort((a, b) => a.rank - b.rank || a.id - b.id);
