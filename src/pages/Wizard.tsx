@@ -99,6 +99,7 @@ const Wizard = () => {
                     leagues={leagues}
                     selected={selectedLeagues}
                     compare={query}
+                    team={selectedClubs.length > 0}
                     billing={billing}
                     onBillingChange={setBilling}
                     owned={owned}

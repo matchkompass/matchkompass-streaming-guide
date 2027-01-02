@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CURRENT_SEASON } from "@/lib/season";
-import { formatEuro, parsePrice } from "@/lib/format";
+import { formatEuro } from "@/lib/format";
 import SEOHead from "@/components/SEOHead";
 import { useCatalog } from "@/hooks/useCatalog";
 import { useSelection } from "@/hooks/useSelection";
@@ -26,10 +26,10 @@ import AdNote from "@/components/AdNote";
 import AdSlot from "@/components/AdSlot";
 import LeagueName from "@/components/LeagueName";
 import StackBar from "@/components/StackBar";
-import { cheapest, costPerGame, leagueCoverage, measurePackage, requiredPackage, sortPackages } from "@/lib/comparison";
+import { cheapest, costPerGame, leagueCoverage, measurePackage, sortPackages } from "@/lib/comparison";
 import { coverageText, packageNames } from "@/lib/combinationText";
 import { providerColor, providerLabel } from "@/lib/providerColor";
-import { isInSeason, packagePrice, YEARLY_ONLY, type Billing } from "@/lib/wizard";
+import { describePackage, isInSeason, packagePrice, YEARLY_ONLY, type Billing } from "@/lib/wizard";
 import { LEAGUE_CLUSTERS, LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 import { Link } from "react-router-dom";
 
@@ -246,9 +246,16 @@ const DetailVergleich = () => {
 
   const yearlyOnly = (provider: StreamingProviderEnhanced) => YEARLY_ONLY.includes(provider.streamer_id);
 
+  // Preise wie auf den Abo-Seiten, samt Pflichttarif
+  const prices = useMemo(() => new Map(providers.map(p => [p.streamer_id, describePackage(p, providers, [])])), [providers]);
+  const pricesOf = (provider: StreamingProviderEnhanced) => {
+    const { monthly, yearly, required } = prices.get(provider.streamer_id) ?? describePackage(provider, providers, []);
+    return { monthly, yearly, required, savings: monthly !== null && yearly !== null ? 12 * (monthly - yearly) : 0 };
+  };
+
   const requiredNote = (provider: StreamingProviderEnhanced, billing: Billing = yearlyOnly(provider) ? "yearly" : "monthly") => {
-    const required = requiredPackage(provider, providers);
-    return required && <div className="mt-1 text-xs text-gray-600">zusätzlich nötig: {required.name}, {formatEuro(packagePrice(required, billing))}</div>;
+    const { required } = pricesOf(provider);
+    return required && <div className="mt-1 text-xs text-gray-600">davon {formatEuro(packagePrice(required, billing))} für {required.name}</div>;
   };
 
   const leagueRows = Object.entries(groupedLeagues)
@@ -284,7 +291,7 @@ const DetailVergleich = () => {
     <div>
       {lowest && (
         <p className="text-gray-900">
-          {coverageText(lowest.option)} ab <strong className="whitespace-nowrap">{formatEuro(lowest.option.price)}</strong> im Monat: <a href="#guenstigste" className="text-link">{packageNames(lowest.option)}</a>
+          {coverageText(lowest.option, true)} ab <strong className="whitespace-nowrap">{formatEuro(lowest.option.price)}</strong> im Monat{lowest.billing === "monthly" && ","} {lowest.term}: <a href="#guenstigste" className="text-link">{packageNames(lowest.option)}</a>
         </p>
       )}
       <p className="text-sm text-gray-600">
@@ -359,11 +366,10 @@ const DetailVergleich = () => {
             <div className="space-y-4">
               {displayProviders.length === 0 && noResults}
               {displayProviders.map((provider) => {
-                const monthlyPrice = parsePrice(provider.monthly_price);
-                const yearlyPrice = parsePrice(provider.yearly_price);
+                const { monthly, yearly, savings } = pricesOf(provider);
+                const price = monthly ?? yearly;
                 const isExpanded = expandedProvider === provider.streamer_id;
                 const activeTab = activeTabs[provider.streamer_id] || 'coverage';
-                const savings = (monthlyPrice * 12) - (yearlyPrice * 12);
 
                 const tabs = [
                   { id: 'coverage', label: 'Spiele', icon: Trophy },
@@ -388,13 +394,14 @@ const DetailVergleich = () => {
                       </div>
                       <div className="shrink-0 whitespace-nowrap text-right">
                         <div className="price leading-tight text-green-700">
-                          {formatEuro(monthlyPrice)}
+                          {price === null ? "unbekannt" : formatEuro(price)}
                         </div>
-                        <div className="text-xs text-gray-600 font-medium">Pro Monat</div>
+                        <div className="text-xs text-gray-600">im Monat</div>
                         {yearlyOnly(provider) && <div className="text-xs text-gray-600">12 Monate Laufzeit</div>}
                       </div>
                     </div>
                     <CardHeader className={`px-4 pb-4 min-[360px]:px-6 ${isExpanded ? "pt-3" : "pt-1.5"}`}>
+                      {monthly !== null && yearly !== null && <p className="text-right text-xs text-gray-600">{formatEuro(yearly)} bei 12 Monaten Laufzeit</p>}
                       {requiredNote(provider)}
                       {hasSelection && <div className="pt-2.5">{selectionCoverage(provider)}</div>}
 
@@ -478,14 +485,14 @@ const DetailVergleich = () => {
                                   <div className="bg-gray-50 rounded-xl p-4 border border-gray-100 flex justify-between items-center">
                                     <div className="flex flex-col">
                                       <span className="text-xs text-gray-600 font-medium">Monatlich kündbar</span>
-                                      <span className="subheading">{yearlyOnly(provider) ? "nicht möglich" : formatEuro(monthlyPrice)}</span>
+                                      <span className="subheading">{monthly !== null ? formatEuro(monthly) : yearlyOnly(provider) ? "nicht möglich" : "nicht bekannt"}</span>
                                     </div>
                                     {/^1 Monat\b/.test(provider.min_contract_duration || "1 Monat") && <Badge className="bg-green-100 text-green-700 border-green-200">Flexibel</Badge>}
                                   </div>
                                   <div className="bg-gray-50 rounded-xl p-4 border border-gray-100 flex justify-between items-center">
                                     <div className="flex flex-col">
                                       <span className="text-xs text-gray-600 font-medium">Im Jahresabo pro Monat</span>
-                                      <span className="subheading">{formatEuro(yearlyPrice)}</span>
+                                      <span className="subheading">{price === null ? "nicht bekannt" : formatEuro(yearly ?? price)}</span>
                                       {requiredNote(provider, "yearly")}
                                     </div>
                                     <div className="text-right">
@@ -682,37 +689,39 @@ const DetailVergleich = () => {
                     {/* Monthly Price Section */}
                     <tr className="border-b">
                       <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Monatlich kündbar</th>
-                      {displayProviders.map(provider => (
-                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
-                          {yearlyOnly(provider) ? <span className="text-xs text-gray-600">nicht möglich</span> : (
-                            <>
-                              <span className="text-sm font-medium text-green-700">{formatEuro(parsePrice(provider.monthly_price))}</span>
-                              {requiredNote(provider)}
-                            </>
-                          )}
-                        </td>
-                      ))}
+                      {displayProviders.map(provider => {
+                        const { monthly } = pricesOf(provider);
+                        return (
+                          <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
+                            {monthly === null ? <span className="text-xs text-gray-600">{yearlyOnly(provider) ? "nicht möglich" : "nicht bekannt"}</span> : (
+                              <>
+                                <span className="text-sm font-medium text-green-700">{formatEuro(monthly)}</span>
+                                {requiredNote(provider)}
+                              </>
+                            )}
+                          </td>
+                        );
+                      })}
                     </tr>
 
                     {/* Yearly Price Section */}
                     <tr className="border-b">
                       <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">12 Monate Laufzeit</th>
-                      {displayProviders.map(provider => (
-                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
-                          <span className="text-sm font-medium">
-                            {formatEuro(parsePrice(provider.yearly_price))}
-                          </span>
-                          {requiredNote(provider, "yearly")}
-                          {provider.yearly_price && provider.monthly_price && (
-                            <div className="text-xs text-green-700 font-medium mt-1">
-                              {(() => {
-                                const savings = (parsePrice(provider.monthly_price) * 12 - parsePrice(provider.yearly_price) * 12);
-                                return savings > 0 ? `Ersparnis: ${formatEuro(savings)}/Jahr` : null;
-                              })()}
-                            </div>
-                          )}
-                        </td>
-                      ))}
+                      {displayProviders.map(provider => {
+                        const { monthly, yearly, savings } = pricesOf(provider);
+                        const price = yearly ?? monthly;
+                        return (
+                          <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-3 text-center border-r last:border-r-0">
+                            {price === null ? <span className="text-xs text-gray-600">nicht bekannt</span> : (
+                              <>
+                                <span className="text-sm font-medium">{formatEuro(price)}</span>
+                                {requiredNote(provider, "yearly")}
+                                {savings > 0 && <div className="mt-1 text-xs font-medium text-green-700">{formatEuro(savings)} im Jahr gespart</div>}
+                              </>
+                            )}
+                          </td>
+                        );
+                      })}
                     </tr>
 
                     {/* Cost Per Game Section */}

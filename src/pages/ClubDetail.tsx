@@ -91,7 +91,7 @@ const ClubDetail = () => {
                 <FreeTvNote clubs={[club]} className="mb-10" />
                 {loading ? <p role="status" className="min-h-[40rem] text-gray-700">Preise werden geladen.</p>
                   : competitions.length > 0 ? (
-                    <Result title={allFree([club]) ? "Abos für alle anderen Spiele" : "Diese Abos brauchst du"} providers={providers} leagues={leagues} selected={competitions} compare={`?club=${club.slug}`} billing={billing} onBillingChange={setBilling} />
+                    <Result title={allFree([club]) ? "Abos für alle anderen Spiele" : "Diese Abos brauchst du"} providers={providers} leagues={leagues} selected={competitions} compare={`?club=${club.slug}`} team billing={billing} onBillingChange={setBilling} />
                   ) : (
                     <p className="card p-5 text-gray-700 sm:p-6">Für {club.name} ist in der Saison {CURRENT_SEASON} kein Wettbewerb hinterlegt.</p>
                   )}

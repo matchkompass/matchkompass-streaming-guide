@@ -24,7 +24,7 @@ const PriceOptions = ({ options, className = "" }: { options: Options; className
           <li key={packageNames(option)} className="flex flex-wrap justify-between gap-x-10 gap-y-3 py-4">
             <div className="min-w-0 flex-1 basis-60">
               <p className="flex flex-wrap gap-x-4 gap-y-1">{option.packages.map(p => <PackageName key={p.streamer_id} provider={p} />)}</p>
-              <p className="mt-1 text-sm text-gray-600">{coverageText(option)}</p>
+              <p className="mt-1 text-sm text-gray-600">{coverageText(option, true)}</p>
               <OfferButtons packages={option.packages} className="mt-3 max-w-md" />
             </div>
             <div className="w-full sm:w-auto">

@@ -25,6 +25,8 @@ interface ResultProps {
   selected: string[];
   /** Dieselbe Auswahl als Adressanhang für den Vergleich */
   compare: string;
+  /** Die Auswahl gehört zu einem Team. Dann steht oben dabei, dass ganze Wettbewerbe gezählt werden. */
+  team?: boolean;
   billing: Billing;
   onBillingChange: (billing: Billing) => void;
   /** streamer_id der Abos, die schon da sind */
@@ -33,7 +35,7 @@ interface ResultProps {
 
 const NONE: number[] = [];
 
-const Result = ({ title, providers, leagues, selected, compare, billing, onBillingChange, owned = NONE }: ResultProps) => {
+const Result = ({ title, providers, leagues, selected, compare, team, billing, onBillingChange, owned = NONE }: ResultProps) => {
   const { options, singles, unavailable, yearlyOnly } = useMemo(
     () => recommend(providers, leagues, selected, billing, owned), [providers, leagues, selected, billing, owned]);
   const [index, setIndex] = useState(0);
@@ -63,7 +65,9 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
         <button type="button" onClick={share} className="text-link min-h-11 text-sm">Link kopieren</button>
       </div>
 
-      <div className="mt-2"><BillingSwitch value={billing} onChange={onBillingChange} /></div>
+      {team && <p className="max-w-prose text-sm text-gray-600">Gezählt werden alle Spiele der Wettbewerbe, nicht nur die eines einzelnen Teams.</p>}
+
+      <div className="mt-3"><BillingSwitch value={billing} onChange={onBillingChange} /></div>
 
       {!option ? (
         <p className="card mt-5 p-5 text-gray-700">
@@ -90,7 +94,7 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
                     <span className="flex flex-wrap gap-x-4 gap-y-1">
                       {o.packages.map(p => <PackageName key={p.streamer_id} provider={p} />)}
                     </span>
-                    <span className="mt-1 block text-sm text-gray-600">{coverageText(o)}</span>
+                    <span className="mt-1 block text-sm text-gray-600">{coverageText(o, true)}</span>
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block price">{formatEuro(o.price)}</span>
@@ -144,7 +148,7 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
                 <li key={single.packages[0].streamer_id} className="flex flex-wrap items-center gap-x-5 gap-y-3 py-4">
                   <span className="min-w-0 flex-1 basis-40">
                     <span className="block font-medium text-gray-900">{packageNames(single)}</span>
-                    <span className="block text-sm text-gray-600">{coverageText(single)}</span>
+                    <span className="block text-sm text-gray-600">{coverageText(single, true)}</span>
                   </span>
                   {isOwned(single.packages[0], owned) ? <span className="font-medium text-green-800">Hast du schon</span> : (
                     <>
@@ -161,7 +165,6 @@ const Result = ({ title, providers, leagues, selected, compare, billing, onBilli
           </details>
 
           <div className="mt-6 max-w-prose space-y-2 text-sm text-gray-600">
-            <p>Gezählt werden alle Spiele der Wettbewerbe, nicht nur die eines einzelnen Teams.</p>
             {notes.map(note => <p key={note}>{note}</p>)}
             {unavailable.length > 0 && <p>Kein Anbieter bekannt, deshalb nicht eingerechnet: {list(unavailable.map(slug => LEAGUE_SLUG_TO_NAME[slug]))}.</p>}
             {yearlyOnly.length > 0 && <p>Nur mit 12 Monaten Laufzeit zu haben: {list([...new Set(yearlyOnly.map(p => p.name))])}.</p>}

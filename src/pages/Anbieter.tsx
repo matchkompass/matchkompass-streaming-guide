@@ -12,10 +12,11 @@ import ProviderButton from "@/components/ProviderButton";
 import SEOHead from "@/components/SEOHead";
 import { useCatalog } from "@/hooks/useCatalog";
 import { count, list } from "@/lib/combinationText";
+import { formatEuro } from "@/lib/format";
 import { providerAnchor, providerColor, providerLabel } from "@/lib/providerColor";
 import { CURRENT_SEASON } from "@/lib/season";
 import { groupByProvider } from "@/lib/providerGroups";
-import type { LeagueCoverage } from "@/lib/wizard";
+import { packagePrice, type LeagueCoverage } from "@/lib/wizard";
 import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 
 const MAX_NAMES = 5;
@@ -98,7 +99,7 @@ const Anbieter = () => {
                         </div>
                         <div className="mt-3 lg:mt-0">
                           <PackagePrices details={details} />
-                          {details.required && <p className={`mt-1 text-sm text-gray-600 ${details.monthly === null ? "lg:ml-[calc(50%+0.5rem)]" : ""}`}>zusammen mit {details.required.name}, das du dafür brauchst</p>}
+                          {details.required && <p className={`mt-1 text-sm text-gray-600 ${details.monthly === null ? "lg:ml-[calc(50%+0.5rem)]" : ""}`}>davon {formatEuro(packagePrice(details.required, details.monthly === null ? "yearly" : "monthly"))} für {details.required.name}, das du dafür brauchst</p>}
                         </div>
                         <ProviderButton provider={pkg} small className="relative z-10 mt-4 w-full lg:mt-0 lg:self-start" />
                       </li>
