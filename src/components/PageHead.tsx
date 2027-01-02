@@ -7,13 +7,11 @@ interface PageHeadProps {
   breadcrumb?: { label: string; href?: string }[];
   /** Vereins- oder Anbieterzeichen neben der Überschrift */
   badge?: ReactNode;
-  /** Größere Überschrift für die Startseite */
-  large?: boolean;
   children?: ReactNode;
 }
 
 /** Heller Seitenkopf. Rechts oben deuten feine Linien Mittellinie und Anstoßkreis an. */
-const PageHead = ({ title, intro, breadcrumb, badge, large, children }: PageHeadProps) => (
+const PageHead = ({ title, intro, breadcrumb, badge, children }: PageHeadProps) => (
   <div className="relative">
     <svg
       aria-hidden
@@ -27,12 +25,12 @@ const PageHead = ({ title, intro, breadcrumb, badge, large, children }: PageHead
       <circle cx="200" cy="130" r="110" />
       <circle cx="200" cy="130" r="4" fill="currentColor" />
     </svg>
-    <div className={`wrap relative ${breadcrumb ? "pt-5" : large ? "pt-10 md:pt-14" : "pt-8 md:pt-10"}`}>
+    <div className={`wrap relative ${breadcrumb ? "pt-5" : "pt-8 md:pt-10"}`}>
       {breadcrumb && <AppBreadcrumb items={breadcrumb} />}
       {/* Passt ein langer Name nicht neben das Zeichen, rutscht er darunter */}
       <div className={`flex flex-wrap items-center gap-x-4 gap-y-3 md:gap-x-5 ${breadcrumb ? "pt-3" : ""}`}>
         {badge}
-        <h1 className={`min-w-min flex-1 text-balance ${large ? "title-xl" : "title"}`}>{title}</h1>
+        <h1 className="title min-w-min flex-1 text-balance">{title}</h1>
       </div>
       {intro && <p className="mt-3 max-w-2xl text-pretty text-lg text-gray-700">{intro}</p>}
       {children}

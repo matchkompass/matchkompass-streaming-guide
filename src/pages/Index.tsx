@@ -10,8 +10,8 @@ import DealsSection from "@/components/DealsSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import HomeIntro from "@/components/HomeIntro";
 import LeagueFlag from "@/components/LeagueFlag";
-import PageHead from "@/components/PageHead";
 import PriceTable from "@/components/PriceTable";
 import ProviderOverview from "@/components/ProviderOverview";
 import Rows from "@/components/Rows";
@@ -86,15 +86,11 @@ const Index = () => {
       />
       <Header />
       <main className="pb-16">
-        <PageHead
-          large
-          title="Wo läuft dein Verein live?"
-          intro="Welche Abos du dafür brauchst und was sie im Monat kosten"
-        />
+        <HomeIntro />
         <div className="wrap">
           {error ? <DataError /> : (
             <>
-              <div className="card-focus mt-8 p-4 sm:p-7">
+              <div className="card-focus mt-4 p-4 sm:mt-5 sm:p-7">
                 <SiteSearch />
                 <div className="mt-4 space-y-5 sm:space-y-4 xl:space-y-3">
                   {TOP_TEAMS.map(({ label, slugs, more }) => (
@@ -102,11 +98,6 @@ const Index = () => {
                       <ClubTiles label={label} clubs={pickClubs(clubs, slugs)} more={more} className="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" />
                     </div>
                   ))}
-                </div>
-                <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
-                  <Link to="/wizard" className="btn">Abo-Finder starten</Link>
-                  <Link to="/vergleich" className="btn-outline">Anbieter vergleichen</Link>
-                  <p className="text-gray-700 sm:basis-full lg:ml-2 lg:flex-1 lg:basis-0">Mehrere Vereine, oder schon ein Abo? Der Abo-Finder rechnet alles zusammen.</p>
                 </div>
               </div>
 
