@@ -428,7 +428,7 @@ const DetailVergleich = () => {
                     </div>
                     <CardHeader className={`px-4 pb-4 min-[360px]:px-6 ${isExpanded ? "pt-3" : "pt-1.5"}`}>
                       {monthly !== null && yearly !== null && <p className="text-right text-xs text-gray-600">{formatEuro(yearly)} bei 12 Monaten Laufzeit</p>}
-                      {requiredNote(provider)}
+                      <div className="text-right">{requiredNote(provider)}</div>
                       {hasSelection && <div className="pt-2.5">{selectionCoverage(provider)}</div>}
 
                       <div className="flex flex-wrap gap-1.5 pt-2">
@@ -743,7 +743,7 @@ const DetailVergleich = () => {
                     <tr className="border-b">
                       <th scope="row" className="w-40 min-w-[8.5rem] p-3 bg-gray-50 font-medium border-r text-sm text-left sticky left-0 z-10">Besonderheiten</th>
                       {displayProviders.map(provider => (
-                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-2 border-r last:border-r-0">
+                        <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] px-3 py-2 border-r last:border-r-0">
                           <div className="space-y-1">
                             {highlightsOf(provider).map(text => <div key={text} className={TAG}>{text}</div>)}
                           </div>
@@ -775,7 +775,7 @@ const DetailVergleich = () => {
                         const offersList = otherSports(provider);
 
                         return (
-                          <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] p-2 border-r last:border-r-0">
+                          <td key={provider.streamer_id} className="w-72 min-w-[11.5rem] px-3 py-2 border-r last:border-r-0">
                             {offersList.length > 0 ? (
                               <div className="flex flex-wrap gap-1">
                                 {offersList.map((sport: string) => (
