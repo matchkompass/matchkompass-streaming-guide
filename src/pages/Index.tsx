@@ -21,7 +21,8 @@ import { useCatalog } from "@/hooks/useCatalog";
 import { pickClubs, TOP_BUNDESLIGA, TOP_INTERNATIONAL } from "@/lib/clubs";
 import { GUIDES } from "@/lib/guides";
 import { CURRENT_SEASON } from "@/lib/season";
-import { LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
+import { isInSeason } from "@/lib/wizard";
+import { LEAGUE_CLUSTERS, LEAGUE_SLUG_TO_NAME } from "@/utils/constants";
 
 const POPULAR = ["bundesliga", "champions_league", "second_bundesliga", "dfb_pokal", "premier_league", "la_liga", "serie_a", "europa_league"];
 const TOP_TEAMS = [
@@ -29,7 +30,14 @@ const TOP_TEAMS = [
   { label: "Beliebte internationale Vereine", slugs: TOP_INTERNATIONAL, more: { to: "/competition#wettbewerbe", label: "Alle Top-Ligen" } },
   { label: "Beliebte Nationalteams", slugs: ["deutschland", "deutschland-frauen", "spanien", "frankreich", "england"], more: { to: "/competition#nationalteams", label: "Alle Nationalteams" } },
 ];
-const PRICE_GROUPS = [{ slugs: [...POPULAR.slice(0, 4), "third_bundesliga", ...POPULAR.slice(4), "ligue_1"] }];
+const REGIONS = [["deutschland", "Deutschland"], ["int_wettbewerbe", "Europapokal"], ["int_ligen", "Ligen im Ausland"], ["pokale", "Pokale im Ausland"], ["nationalteams", "Nationalteams"]];
+const PRICE_GROUPS = [
+  { name: "Beliebt", slugs: [...POPULAR.slice(0, 4), "third_bundesliga", ...POPULAR.slice(4), "ligue_1"] },
+  ...REGIONS.map(([key, name]) => ({
+    name,
+    slugs: LEAGUE_CLUSTERS.filter(cluster => cluster.key === key).flatMap(cluster => cluster.leagues.map(league => league.slug)).filter(isInSeason),
+  })),
+];
 const FREE = Object.entries(["bundesliga", "champions_league", "nations_league"].reduce<Record<string, string>>((all, slug) => {
   for (const { channel, text } of GUIDES[slug].free) {
     all[channel] = `${all[channel] ? `${all[channel]}\n` : ""}${LEAGUE_SLUG_TO_NAME[slug]}: ${text}`;
@@ -124,9 +132,9 @@ const Index = () => {
               <Section
                 id="preise"
                 title="Was kostet welcher Wettbewerb?"
-                intro={`Der volle Balken steht für alle Spiele ${CURRENT_SEASON}. Die Farben zeigen, welches Abo welchen Teil davon zeigt.`}
+                intro={`Der volle Balken steht für alle Spiele ${CURRENT_SEASON}, jede Farbe für ein Abo.`}
               >
-                {loading ? wait : <PriceTable leagues={leagues} providers={providers} groups={PRICE_GROUPS} />}
+                {loading ? wait : <PriceTable leagues={leagues} providers={providers} groups={PRICE_GROUPS} filter />}
               </Section>
 
               <Section

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import AdNote from "@/components/AdNote";
 import BillingSwitch from "@/components/BillingSwitch";
@@ -17,8 +17,9 @@ import { FREE_GAMES, isInSeason, recommend, type Combination } from "@/lib/wizar
 interface PriceTableProps {
   leagues: LeagueEnhanced[];
   providers: StreamingProviderEnhanced[];
-  /** Wettbewerbe, auf Wunsch mit Zwischenüberschriften */
-  groups: { name?: string; slugs: string[] }[];
+  groups: { name: string; slugs: string[] }[];
+  /** Zeigt eine Gruppe auf einmal, mit Auswahl darüber. Sonst stehen alle untereinander, jede mit Überschrift. */
+  filter?: boolean;
 }
 
 /** Welches Abo welchen Teil der Spiele zeigt. Zahlen stehen nur da, wenn sich mehrere die Spiele teilen. Ein Pflichttarif steht ohne eigenen Balken in der Legende. */
@@ -29,48 +30,65 @@ const shares = ({ packages, leagues: [league] }: Combination<StreamingProviderEn
 });
 
 /** Was jeder Wettbewerb kostet. Der volle Balken sind alle Spiele, jede Farbe ein Abo. Knöpfe führen direkt zum Abo. */
-const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
+const PriceTable = ({ leagues, providers, groups, filter }: PriceTableProps) => {
   const [billing, setBilling] = useBilling();
-  const tables = useMemo(() => groups.map(({ name, slugs }) => ({
+  const [group, setGroup] = useState(groups[0].name);
+  const tables = useMemo(() => groups.filter(({ name }) => !filter || name === group).map(({ name, slugs }) => ({
     name,
     rows: slugs.flatMap(slug => {
       const league = leagues.find(l => l.league_slug === slug);
       if (!league) return [];
-      const { options: [best], yearlyOnly } = recommend(providers, leagues, [slug], billing);
+      const { options: [best, second], yearlyOnly } = recommend(providers, leagues, [slug], billing);
       const note = !isInSeason(slug) ? `wird ${CURRENT_SEASON} nicht gespielt`
         : best ? (!best.total ? "nur ausgewählte Spiele" : best.covered < best.total ? coverageText(best) + (slug in FREE_GAMES ? ", die übrigen mit Deutschland kostenlos im Fernsehen" : "") : "")
         : yearlyOnly.length ? "nur mit 12 Monaten Laufzeit" : "kein Anbieter bekannt";
-      return [{ slug, best, note, games: league["number of games"] }];
+      // Was die günstigere Stufe bringt: ein Abo statt mehrerer
+      const single = best?.packages.length > 1 && second?.packages.length === 1 ? second : undefined;
+      return [{ slug, best, single, note, games: league["number of games"] }];
     }),
-  })), [groups, providers, leagues, billing]);
+  })), [groups, filter, group, providers, leagues, billing]);
 
   return (
     <div>
-      <BillingSwitch value={billing} onChange={setBilling} />
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        {filter && (
+          // Am Handy seitlich wischbar, bis an den Bildschirmrand
+          <div role="radiogroup" aria-label="Wettbewerbe" className="flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none] sm:flex-wrap">
+            {groups.map(({ name }) => (
+              <label key={name} className={`chip-link shrink-0 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-green-700 has-[:focus-visible]:ring-offset-2 ${name === group ? "border-green-700 bg-green-100 text-green-900" : ""}`}>
+                <input type="radio" name="gruppe" checked={name === group} onChange={() => setGroup(name)} className="sr-only" />
+                {name}
+              </label>
+            ))}
+          </div>
+        )}
+        <BillingSwitch value={billing} onChange={setBilling} />
+      </div>
       {tables.map(({ name, rows }) => rows.length > 0 && (
-        <div key={name ?? ""} className="mt-5">
-          {name && <h3 className="mb-3 mt-10 subheading">{name}</h3>}
+        <div key={name} className="mt-4">
+          {!filter && <h3 className="mb-3 mt-8 subheading">{name}</h3>}
           <div className="card overflow-hidden">
             <table className="w-full table-fixed text-left sm:table-auto" aria-label={name}>
               <thead className="bg-gray-50 text-sm text-gray-600">
                 <tr>
-                  <th scope="col" className="py-2.5 pl-4 pr-4 font-medium sm:w-60 sm:pl-6">Wettbewerb</th>
-                  <th scope="col" className="hidden py-2.5 pr-4 font-medium sm:table-cell">Günstigste Abos für alle Spiele</th>
-                  <th scope="col" className="w-[8.5rem] py-2.5 pr-4 min-[360px]:w-36 text-right font-medium sm:w-28 sm:pr-6">Im Monat</th>
-                  <th scope="col" className="hidden w-52 py-2.5 pr-6 font-medium lg:table-cell">Zum Abo</th>
+                  <th scope="col" className="py-2 pl-4 pr-4 font-medium sm:w-60 sm:pl-5">Wettbewerb</th>
+                  <th scope="col" className="hidden py-2 pr-4 font-medium sm:table-cell">Günstigste Abos für alle Spiele</th>
+                  <th scope="col" className="w-[8.5rem] py-2 pr-4 min-[360px]:w-36 text-right font-medium sm:w-28 sm:pr-5">Im Monat</th>
+                  <th scope="col" className="hidden w-[18.75rem] py-2 pr-5 font-medium lg:table-cell">Zum Abo</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map(({ slug, best, note, games }) => {
+                {rows.map(({ slug, best, single, note, games }) => {
                   const details = (
                     <>
                       {best && <StackBar total={best.total} hideBar={!best.total} parts={shares(best)} />}
+                      {single && <p className="mt-1 text-sm text-gray-600">Nur {single.packages[0].name}: {count(single.covered)} Spiele für {formatEuro(single.price)}</p>}
                       {note && <p className="mt-0.5 text-sm text-gray-600">{note}</p>}
                     </>
                   );
                   return (
-                    <tr key={slug} className="relative border-t border-gray-100 align-top transition-colors hover:bg-green-50">
-                      <th scope="row" className="py-4 pl-4 pr-4 font-normal sm:pl-6">
+                    <tr key={slug} className="relative border-t border-gray-100 align-top lg:align-middle transition-colors hover:bg-green-50">
+                      <th scope="row" className="py-3 pl-4 pr-4 font-normal sm:pl-5">
                         <Link
                           to={`/competition/${slug}${billing === "yearly" ? "?laufzeit=12" : ""}`}
                           className="group font-medium text-gray-900 [hyphens:auto] [hyphenate-limit-chars:10] after:absolute after:inset-0"
@@ -80,17 +98,17 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
                         {isInSeason(slug) && <span className="mt-0.5 block text-sm text-gray-600">{count(games)} Spiele</span>}
                         <div className="mt-2.5 sm:hidden">{details}</div>
                       </th>
-                      <td className="hidden py-4 pr-6 sm:table-cell">
-                        <div className="pt-1.5">{details}</div>
+                      <td className="hidden py-3 pr-6 sm:table-cell">
+                        <div className="max-lg:pt-1.5">{details}</div>
                         {best && <OfferButtons packages={best.packages} fixed className="relative z-10 mt-3 lg:hidden" />}
                       </td>
-                      <td className="whitespace-nowrap py-4 pr-4 price text-right sm:pr-6">{best && (
+                      <td className="whitespace-nowrap py-3 pr-4 price text-right sm:pr-5">{best && (
                         <>
                           {formatEuro(best.price)}
                           <OfferButtons packages={best.packages} className="relative z-10 mt-2.5 flex-col text-center sm:hidden [&_a]:px-1.5" />
                         </>
                       )}</td>
-                      <td className="hidden py-3 pr-6 lg:table-cell">{best && <OfferButtons packages={best.packages} className="relative z-10 flex-col" />}</td>
+                      <td className="hidden py-2 pr-5 lg:table-cell">{best && <OfferButtons packages={best.packages} className="relative z-10" />}</td>
                     </tr>
                   );
                 })}

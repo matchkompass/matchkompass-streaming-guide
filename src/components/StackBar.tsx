@@ -25,7 +25,7 @@ const StackBar = ({ parts, total, hideBar, hideLegend, thin }: StackBarProps) =>
       </div>
     )}
     {parts.length > 0 && !hideLegend && (
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700">
+      <p className={`flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700 ${hideBar ? "" : "mt-2"}`}>
         {parts.map(part => (
           <span key={part.id} className="inline-flex items-center gap-1.5">
             <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: part.color }} />
