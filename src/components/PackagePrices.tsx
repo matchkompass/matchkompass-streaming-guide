@@ -9,7 +9,7 @@ interface PackagePricesProps {
 
 /** Beide Laufzeiten nebeneinander, soweit es sie gibt */
 const PackagePrices = ({ details: { monthly, yearly }, large }: PackagePricesProps) => {
-  const prices = [[monthly, "monatlich kündbar"], [yearly, "bei 12 Monaten Laufzeit"]] as const;
+  const prices = [[monthly, "monatlich kündbar"], [yearly, large ? "bei 12 Monaten Laufzeit" : "12 Monate Laufzeit"]] as const;
   return (
     <dl className={large ? "flex flex-wrap gap-x-12 gap-y-4" : "grid grid-cols-2 gap-x-4"}>
       {prices.map(([price, term]) => price !== null && (

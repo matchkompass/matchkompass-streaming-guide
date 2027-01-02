@@ -7,7 +7,7 @@ const NAV = [
   { name: "Vergleich", href: "/vergleich" },
   { name: "Vereine & Ligen", href: "/competition" },
   { name: "Anbieter", href: "/streaming-provider" },
-  { name: "Deals & News", href: "/deals" },
+  { name: "TV-Rechte", href: "/deals" },
 ];
 
 const Header = () => {

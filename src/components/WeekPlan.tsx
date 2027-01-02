@@ -9,7 +9,11 @@ export interface PlanDay {
 }
 
 /** Sendeplan: Tag, Anstoß, was läuft, bei welchem Sender */
-const WeekPlan = ({ days }: { days: PlanDay[] }) => (
+const WeekPlan = ({ days }: { days: PlanDay[] }) => {
+  // Alles, was läuft, beginnt auf einer Linie. Zwei Anstoßzeiten brauchen mehr Platz.
+  const width = days.some(day => day.slots.some(({ time }) => time && time.length > 5)) ? "sm:w-32" : "sm:w-11";
+
+  return (
   <div className="card divide-y divide-gray-100">
     {days.map(({ day, note, slots }) => (
       <section key={day + (note ?? "")} className="px-5 py-5 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4 sm:px-6">
@@ -21,7 +25,7 @@ const WeekPlan = ({ days }: { days: PlanDay[] }) => (
           {slots.map(({ time, what, on }) => (
             <li key={`${time}-${what}`} className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <p className="min-w-0 flex-1 basis-56 text-gray-700">
-                {time && <span className="mr-3 font-medium tabular-nums text-gray-900">{time}</span>}
+                {time && <span className={`mr-3 font-medium tabular-nums text-gray-900 sm:inline-block ${width}`}>{time}</span>}
                 {what}
               </p>
               <ul aria-label="Sender" className="flex flex-wrap gap-1.5">
@@ -38,6 +42,7 @@ const WeekPlan = ({ days }: { days: PlanDay[] }) => (
       </section>
     ))}
   </div>
-);
+  );
+};
 
 export default WeekPlan;

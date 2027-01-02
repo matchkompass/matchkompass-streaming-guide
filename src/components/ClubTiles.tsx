@@ -32,7 +32,7 @@ const ClubTiles = ({ clubs, label, more, className = "grid-cols-2 sm:grid-cols-3
     })}
     {more && clubs.length > 0 && (
       <li className="flex min-w-0">
-        <Link to={more.to} className={`${BASE} border-transparent text-green-800 max-sm:gap-1 max-sm:pr-0`}>
+        <Link to={more.to} className={`${BASE} justify-between border-transparent text-green-800 max-sm:gap-1`}>
           {more.label}<ChevronRight aria-hidden className="h-4 w-4 shrink-0" />
         </Link>
       </li>

@@ -38,7 +38,7 @@ const AppBreadcrumb: React.FC<AppBreadcrumbProps> = ({ items = [], currentPage }
         'vergleich': 'Anbieter-Vergleich', 
         'detailvergleich': 'Detail-Vergleich',
         'ligen': 'Ligen',
-        'deals': 'Deals & News',
+        'deals': 'TV-Rechte',
         'anbieter': 'Alle Anbieter',
         'club': 'Verein',
         'competition': 'Liga',

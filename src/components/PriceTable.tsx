@@ -21,10 +21,10 @@ interface PriceTableProps {
   groups: { name?: string; slugs: string[] }[];
 }
 
-/** Welches Abo welchen Teil der Spiele zeigt. Ein Pflichttarif steht ohne eigenen Balken in der Legende. */
+/** Welches Abo welchen Teil der Spiele zeigt. Zahlen stehen nur da, wenn sich mehrere die Spiele teilen. Ein Pflichttarif steht ohne eigenen Balken in der Legende. */
 const shares = ({ packages, leagues: [league] }: Combination<StreamingProviderEnhanced>) => packages.map(p => {
   const games = league.parts.find(part => part.package === p)?.games ?? 0;
-  const label = league.partial ? "" : !games ? " (zusätzlich nötig)" : games === league.total ? `: alle ${count(games)} Spiele` : `: ${count(games)} Spiele`;
+  const label = league.partial ? "" : !games ? " (zusätzlich nötig)" : league.parts.length > 1 ? `: ${count(games)}` : "";
   return { id: p.streamer_id, label: p.name + label, color: providerColor(p), value: games };
 });
 
@@ -73,16 +73,16 @@ const PriceTable = ({ leagues, providers, groups }: PriceTableProps) => {
                       <th scope="row" className="py-4 pl-4 pr-4 font-normal sm:pl-6">
                         <Link
                           to={`/competition/${slug}${billing === "yearly" ? "?laufzeit=12" : ""}`}
-                          className="font-medium text-gray-900 underline [hyphens:auto] [hyphenate-limit-chars:10] decoration-gray-300 underline-offset-4 after:absolute after:inset-0 hover:decoration-green-700"
+                          className="group font-medium text-gray-900 [hyphens:auto] [hyphenate-limit-chars:10] after:absolute after:inset-0"
                         >
-                          <LeagueName slug={slug} />
+                          <LeagueName slug={slug} linked />
                         </Link>
                         {isInSeason(slug) && <span className="mt-0.5 block text-sm text-gray-600">{count(games)} Spiele</span>}
                         <div className="mt-2.5 sm:hidden">{details}</div>
                       </th>
                       <td className="hidden py-4 pr-6 sm:table-cell">
                         <div className="pt-1.5">{details}</div>
-                        {best && <OfferButtons packages={best.packages} className="relative z-10 mt-3 max-w-sm lg:hidden" />}
+                        {best && <OfferButtons packages={best.packages} fixed className="relative z-10 mt-3 lg:hidden" />}
                       </td>
                       <td className="whitespace-nowrap py-4 pr-4 price text-right sm:pr-6">{best && (
                         <>

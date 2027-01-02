@@ -30,6 +30,7 @@ const RIGHTS = [
 const Deals = () => {
   const { deals, loading: dealsLoading, error: dealsError } = useDeals();
   const { leagues, providers, loading } = useCatalog();
+  const none = !dealsError && !dealsLoading && deals.length === 0;
   const coverage = useMemo(
     () => new Map(RIGHTS.map(({ slug }) => [slug, recommend(providers, leagues, [slug], "monthly").options[0]?.leagues ?? []])),
     [providers, leagues]);
@@ -43,28 +44,31 @@ const Deals = () => {
       />
       <Header />
       <main className="min-h-[60vh] pb-20">
-        <PageHead title="Deals & News" intro={`Laufende Angebote und wer in der Saison ${CURRENT_SEASON} was überträgt.`} />
+        <PageHead
+          title="TV-Rechte und Angebote"
+          intro={none
+            ? <>Wer in der Saison {CURRENT_SEASON} was überträgt. Laufende Angebote kennen wir gerade keine, die normalen Preise stehen bei den <Link to="/streaming-provider" className="text-link">Anbietern</Link>.</>
+            : `Wer in der Saison ${CURRENT_SEASON} was überträgt, dazu laufende Angebote der Anbieter.`}
+        />
         <div className="wrap space-y-14 pt-10">
-          <section aria-labelledby="angebote">
-            <h2 id="angebote" className="mb-5 heading">Aktuelle Angebote</h2>
-            {dealsError ? <DataError /> : dealsLoading ? (
-              <p role="status" className="text-gray-700">Angebote werden geladen.</p>
-            ) : deals.length > 0 ? <DealList deals={deals} /> : (
-              <p className="card p-5 text-gray-700 sm:p-6">
-                Gerade kennen wir kein laufendes Angebot. Die normalen Preise stehen bei den <Link to="/streaming-provider" className="text-link">Anbietern</Link>.
-              </p>
-            )}
-          </section>
+          {!none && (
+            <section aria-labelledby="angebote">
+              <h2 id="angebote" className="mb-5 heading">Aktuelle Angebote</h2>
+              {dealsError ? <DataError /> : dealsLoading
+                ? <p role="status" className="text-gray-700">Angebote werden geladen.</p>
+                : <DealList deals={deals} />}
+            </section>
+          )}
 
           <section aria-labelledby="rechte">
             <h2 id="rechte" className="heading">Wer überträgt was</h2>
             <p className="mt-2 text-gray-600">Stand {CHECKED}</p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {RIGHTS.map(({ slug, title, text }) => (
-                <article key={slug} className="card p-5 sm:p-6">
+                <article key={slug} className="card flex flex-col p-5 sm:p-6">
                   <h3 className="subheading">{title}</h3>
                   <p className="mb-5 mt-2 text-gray-700">{text}</p>
-                  <div className={loading ? "min-h-[4.5rem]" : ""}><CoverageList leagues={coverage.get(slug) ?? []} linked /></div>
+                  <div className={`mt-auto ${loading ? "min-h-[4.5rem]" : ""}`}><CoverageList leagues={coverage.get(slug) ?? []} linked /></div>
                 </article>
               ))}
               <article className="card p-5 sm:p-6 md:col-span-2">

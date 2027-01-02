@@ -21,9 +21,9 @@ const PageHead = ({ title, intro, breadcrumb, badge, large, children }: PageHead
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
-      className="pointer-events-none absolute right-[3%] top-0 -z-10 hidden h-[26rem] w-[26rem] text-green-700/15 [mask-image:linear-gradient(black_45%,transparent)] md:block"
+      className="pointer-events-none absolute right-[3%] top-0 -z-10 hidden h-[17rem] w-[17rem] text-green-700/15 md:block"
     >
-      <path d="M200 0v400" />
+      <path d="M200 0v240" />
       <circle cx="200" cy="130" r="110" />
       <circle cx="200" cy="130" r="4" fill="currentColor" />
     </svg>

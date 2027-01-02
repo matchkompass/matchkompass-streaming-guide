@@ -33,7 +33,7 @@ export const navItems = [
     page: <Leagues />,
   },
   {
-    title: "Deals & News",
+    title: "TV-Rechte",
     to: "/deals",
     page: <Deals />,
   },

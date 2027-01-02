@@ -32,10 +32,10 @@ const LeaguePicker = ({ leagues, providers, clubLeagues, selected, onChange, wid
     .filter(group => group.leagues.length > 0);
   const extra = selected.filter(slug => !shown.includes(slug)).length;
 
-  const row = ({ slug }: { slug: string }) => {
+  const row = (slug: string, columns = false) => {
     const available = providers.some(p => Number(p[slug as keyof StreamingProviderEnhanced]) > 0);
     return (
-      <label key={slug} className="flex min-h-11 cursor-pointer items-center gap-3 border-b border-gray-100 py-2 last:border-b-0 hover:text-green-900">
+      <label key={slug} className={`flex min-h-11 cursor-pointer items-center gap-3 border-b border-gray-100 py-2 hover:text-green-900 ${columns ? "max-sm:last:border-b-0" : "last:border-b-0"}`}>
         <input
           type="checkbox"
           checked={selected.includes(slug)}
@@ -53,7 +53,7 @@ const LeaguePicker = ({ leagues, providers, clubLeagues, selected, onChange, wid
   return (
     <fieldset>
       <legend className="sr-only">Wettbewerbe</legend>
-      <div className={wide ? "gap-x-10 sm:grid sm:grid-cols-2 lg:grid-cols-3" : ""}>{own.map(row)}</div>
+      <div className={wide ? "gap-x-10 sm:grid sm:grid-cols-2 lg:grid-cols-3" : ""}>{own.map(({ slug }) => row(slug, wide))}</div>
       <details open={open} onToggle={event => setOpen(event.currentTarget.open)} className="mt-1">
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-green-800 hover:underline">
           Weitere Wettbewerbe{extra > 0 && ` (${extra} gewählt)`}
@@ -61,7 +61,7 @@ const LeaguePicker = ({ leagues, providers, clubLeagues, selected, onChange, wid
         {others.map(group => (
           <div key={group.name} className="mb-5">
             <p className="text-sm text-gray-600">{group.name}</p>
-            {group.leagues.map(row)}
+            {group.leagues.map(({ slug }) => row(slug))}
           </div>
         ))}
       </details>

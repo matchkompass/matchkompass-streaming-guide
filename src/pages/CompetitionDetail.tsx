@@ -130,7 +130,7 @@ const CompetitionDetail = () => {
                       </>
                     )}
                   </div>
-                  <aside className="space-y-4">
+                  <aside className="space-y-4 lg:sticky lg:top-6">
                     <div className="card p-5">
                       <h2 className="font-medium text-gray-900">{national ? "Und dein Verein?" : "Dein Verein spielt noch woanders?"}</h2>
                       <p className="mb-4 mt-1 text-gray-700">{national ? "Der Abo-Finder rechnet Nationalteam und Verein zusammen." : "Pokal und Europapokal laufen oft bei anderen Anbietern. Der Abo-Finder rechnet alles zusammen."}</p>
